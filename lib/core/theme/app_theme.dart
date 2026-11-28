@@ -110,7 +110,7 @@ class AppTheme {
   // is drawn from one list instead of each file inventing its own grey.
   static const Color surfaceRaisedDark = Color(0xFF1E232B);
   static const Color surfaceOverlayDark = Color(0xFF252B34);
-  static const Color hairlineDark = Color(0x47FFFFFF); // White @ ~28%
+  static const Color hairlineDark = Color(0x1AFFFFFF); // White @ ~10%
 
   // Finance semantic colors — desaturated, muted tones.
   // Transfer is cyan, not indigo: the brand accent now owns the violet end of
