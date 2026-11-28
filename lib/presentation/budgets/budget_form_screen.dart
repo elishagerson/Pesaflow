@@ -1277,6 +1277,9 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                                           .upcoming,
                                                       keyboardType:
                                                           TextInputType.number,
+                                                      inputFormatters: [
+                                                        ThousandsSeparatorInputFormatter(),
+                                                      ],
                                                       validator: (v) {
                                                         if (_rollover &&
                                                             _rolloverType ==
