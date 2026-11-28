@@ -120,8 +120,9 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
     super.initState();
     if (widget.existingGoal != null) {
       _nameController.text = widget.existingGoal!.name;
-      _amountController.text = (widget.existingGoal!.targetAmount ~/ 100)
-          .toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        (widget.existingGoal!.targetAmount ~/ 100).toString(),
+      );
       _selectedColor = widget.existingGoal!.color;
       _selectedIcon = widget.existingGoal!.icon;
       _selectedDate = widget.existingGoal!.targetDate;
@@ -152,7 +153,9 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
     PesaHaptics.selection();
     setState(() {
       _nameController.text = template['title'] as String;
-      _amountController.text = (template['amount'] as int).toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        (template['amount'] as int).toString(),
+      );
       _selectedColor = template['color'] as String;
       _selectedIcon = template['icon'] as String;
       final months = template['months'] as int;
@@ -165,7 +168,9 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
     final currentCents = CurrencyFormatter.parseToCents(_amountController.text);
     final nextCents = (currentCents + centsDelta).clamp(0, 99999999999);
     setState(() {
-      _amountController.text = (nextCents ~/ 100).toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        (nextCents ~/ 100).toString(),
+      );
     });
   }
 
@@ -711,7 +716,7 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                     TextFormField(
                       controller: _amountController,
                       keyboardType: TextInputType.number,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      inputFormatters: [ThousandsSeparatorInputFormatter()],
                       style: context.ts(
                         17,
                         fontWeight: FontWeight.w700,
