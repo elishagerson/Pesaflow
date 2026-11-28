@@ -341,4 +341,13 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get background_sms_reliability_body =>
       'Weka ukamataji wa SMS uendelee kufanya kazi kwenye Tecno, Infinix, Xiaomi na Samsung';
+
+  @override
+  String get home => 'Nyumbani';
+
+  @override
+  String get retry => 'Jaribu tena';
+
+  @override
+  String get dismiss => 'Ondoa';
 }

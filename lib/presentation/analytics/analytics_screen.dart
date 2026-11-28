@@ -7,6 +7,7 @@ import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
+import 'package:pesaflow/presentation/common/widgets/pesa_segmented_control.dart';
 import 'package:pesaflow/core/utils/scroll_helpers.dart';
 import 'package:pesaflow/presentation/common/widgets/pesa_surface.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
@@ -206,7 +207,6 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen>
     super.build(context);
     ref.listen(scrollToTopProvider, (_, _) => _scrollToTop());
     final theme = Theme.of(context);
-    final appColors = context.appColors;
     return DefaultTabController(
       length: 3,
       child: Scaffold(
@@ -230,21 +230,13 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen>
                   kSpacing6,
                 ),
                 padding: const EdgeInsets.all(kSpacing4),
-                decoration: BoxDecoration(
-                  color: appColors.surfaceContainerHighest.withValues(
-                    alpha: 0.6,
-                  ),
-                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                ),
+                decoration: PesaSegmentedControl.trackDecoration(context),
                 child: TabBar(
                   onTap: (_) => PesaHaptics.selection(),
                   indicatorSize: TabBarIndicatorSize.tab,
                   dividerColor: Colors.transparent,
                   indicatorPadding: EdgeInsets.zero,
-                  indicator: BoxDecoration(
-                    color: theme.colorScheme.surface,
-                    borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                  ),
+                  indicator: PesaSegmentedControl.activePillDecoration(context),
                   labelColor: theme.colorScheme.onSurface,
                   unselectedLabelColor: theme.colorScheme.onSurface.withValues(
                     alpha: 0.55,
@@ -558,7 +550,7 @@ class _OverviewTab extends ConsumerWidget {
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 2),
+                                    const SizedBox(height: kSpacing2),
                                     AmountText(
                                       amountInCents: income,
                                       animate: true,
@@ -605,7 +597,7 @@ class _OverviewTab extends ConsumerWidget {
                                           ),
                                         ],
                                       ),
-                                      const SizedBox(height: 2),
+                                      const SizedBox(height: kSpacing2),
                                       AmountText(
                                         amountInCents: expense,
                                         animate: true,
