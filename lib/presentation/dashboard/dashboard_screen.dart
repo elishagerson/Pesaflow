@@ -271,42 +271,51 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                         ref,
                                         currentName: cardholderName,
                                       ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            _getGreeting(),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: context.ts(
-                                              12,
-                                              fontWeight: FontWeight.w500,
-                                              color: theme
-                                                  .colorScheme
-                                                  .onSurfaceVariant,
+                                      child: ConstrainedBox(
+                                        constraints: const BoxConstraints(
+                                          minHeight: 44,
+                                        ),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              _getGreeting(),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: context.ts(
+                                                12,
+                                                fontWeight: FontWeight.w500,
+                                                color: theme
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
+                                              ),
                                             ),
-                                          ),
-                                          const SizedBox(height: 2),
-                                          Text(
-                                            cardholderName.isNotEmpty &&
-                                                    cardholderName !=
-                                                        'Your accounts' &&
-                                                    cardholderName !=
-                                                        'TOTAL NET WORTH'
-                                                ? cardholderName
-                                                : 'PesaFlow',
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: context.ts(
-                                              20,
-                                              fontWeight: FontWeight.w800,
-                                              color:
-                                                  theme.colorScheme.onSurface,
-                                              letterSpacing: -0.4,
+                                            const SizedBox(height: kSpacing2),
+                                            Text(
+                                              cardholderName.isNotEmpty &&
+                                                      cardholderName !=
+                                                          'Your accounts' &&
+                                                      cardholderName !=
+                                                          'TOTAL NET WORTH'
+                                                  ? cardholderName
+                                                  : 'PesaFlow',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: context.ts(
+                                                20,
+                                                fontWeight: FontWeight.w800,
+                                                color: theme
+                                                    .colorScheme
+                                                    .onSurface,
+                                                letterSpacing: -0.4,
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -411,12 +420,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                                   child: Text(
                                                     '${notificationCounts.total}',
                                                     style: context.ts(
-                                                      9,
+                                                      10,
                                                       color: theme
                                                           .colorScheme
                                                           .onPrimary,
                                                       fontWeight:
                                                           FontWeight.w700,
+                                                      tabular: true,
                                                     ),
                                                   ),
                                                 ),
@@ -478,7 +488,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                               // ── 2b. Account Filter Selector ──
                               if (accounts.isNotEmpty) ...[
                                 SizedBox(
-                                  height: 34,
+                                  height: 44,
                                   child: ListView.builder(
                                     scrollDirection: Axis.horizontal,
                                     physics: const ClampingScrollPhysics(),
@@ -697,79 +707,82 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         ),
 
                         // ── 4. Financial Overview 2x2 Hub Grid ──
-                        FinancialHubGrid(
-                          budgets: budgets,
-                          overallPct: overallPct,
-                          savingsGoals: savingsGoalsAsync.value ?? [],
-                          activeRecurringCount: recsAsync.maybeWhen(
-                            data: (recs) => recs
-                                .where(
-                                  (r) =>
-                                      r.type == 'expense' &&
-                                      r.status == 'active',
-                                )
-                                .length,
-                            orElse: () => 0,
+                        _Inset(
+                          child: FinancialHubGrid(
+                            budgets: budgets,
+                            overallPct: overallPct,
+                            savingsGoals: savingsGoalsAsync.value ?? [],
+                            activeRecurringCount: recsAsync.maybeWhen(
+                              data: (recs) => recs
+                                  .where(
+                                    (r) =>
+                                        r.type == 'expense' &&
+                                        r.status == 'active',
+                                  )
+                                  .length,
+                              orElse: () => 0,
+                            ),
+                            dueCount: dueAsync.maybeWhen(
+                              data: (due) =>
+                                  due.where((d) => d.type == 'expense').length,
+                              orElse: () => 0,
+                            ),
+                            pendingReviewCount: pendingReviewCount,
+                            activeLoansCount: activeLoansAsync.maybeWhen(
+                              data: (loans) => loans.length,
+                              orElse: () => 0,
+                            ),
+                            trackerColor: trackerColor,
                           ),
-                          dueCount: dueAsync.maybeWhen(
-                            data: (due) =>
-                                due.where((d) => d.type == 'expense').length,
-                            orElse: () => 0,
-                          ),
-                          pendingReviewCount: pendingReviewCount,
-                          activeLoansCount: activeLoansAsync.maybeWhen(
-                            data: (loans) => loans.length,
-                            orElse: () => 0,
-                          ),
-                          trackerColor: trackerColor,
                         ),
                         const SizedBox(height: kSpacing24),
 
                         // ── 6. Recent Activity Preview ──
-                        Row(
-                          children: [
-                            // The section title yields; the "See All"
-                            // affordance is the thing being aimed at.
-                            Expanded(
-                              child: Text(
-                                'Recent Activity',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: context.ts(
-                                  15,
-                                  fontWeight: FontWeight.w700,
-                                  color: onSurface,
+                        _Inset(
+                          child: Row(
+                            children: [
+                              // The section title yields; the "See All"
+                              // affordance is the thing being aimed at.
+                              Expanded(
+                                child: Text(
+                                  'RECENT ACTIVITY',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.appTypography.eyebrow.copyWith(
+                                    color: context.appColors.sectionHeader,
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: kSpacing8),
-                            TactileSpringContainer(
-                              onTap: () => context.push('/transactions'),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    'See All',
-                                    style: context.ts(
-                                      12,
-                                      fontWeight: FontWeight.w700,
+                              const SizedBox(width: kSpacing8),
+                              TactileSpringContainer(
+                                onTap: () => context.push('/transactions'),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'See All',
+                                      style: context.ts(
+                                        12,
+                                        fontWeight: FontWeight.w700,
+                                        color: theme.colorScheme.primary,
+                                      ),
+                                    ),
+                                    const SizedBox(width: kSpacing4),
+                                    Icon(
+                                      PesaFlowIcons.chevronRight,
+                                      size: 14,
                                       color: theme.colorScheme.primary,
                                     ),
-                                  ),
-                                  const SizedBox(width: kSpacing4),
-                                  Icon(
-                                    PesaFlowIcons.chevronRight,
-                                    size: 14,
-                                    color: theme.colorScheme.primary,
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                         const SizedBox(height: kSpacing12),
 
-                        SkeletonCrossfade(
+                        _Inset(
+                          child: SkeletonCrossfade(
                           isLoading:
                               recentTransAsync is AsyncLoading &&
                               !recentTransAsync.hasValue,
