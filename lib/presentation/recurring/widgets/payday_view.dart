@@ -49,8 +49,7 @@ class PaydayView extends StatelessWidget {
         child: EmptyState(
           icon: PesaFlowIcons.income,
           title: 'No Payday Schedule',
-          subtitle:
-              'Add your salary or recurring income stream to track your countdown to payday and upcoming bills.',
+          subtitle: 'Add your salary or recurring income stream to track your countdown to payday and upcoming bills.',
           actionLabel: 'Add Payday Income',
           actionIcon: PesaFlowIcons.add,
           onAction: () {

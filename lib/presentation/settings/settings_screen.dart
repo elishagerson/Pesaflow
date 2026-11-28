@@ -245,7 +245,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     showSpringSheet(
       context,
       builder: (ctx) => ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusDialog)),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppTheme.radiusDialog),
+        ),
         child: Container(
           padding: const EdgeInsets.symmetric(
             vertical: kSpacing24,
@@ -540,151 +542,154 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     child: Column(
                       children: [
                         // Active Workspace Row with tap to switch
-                      Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () {
-                            PesaHaptics.light();
-                            showWorkspaceSelectorSheet(context, ref);
-                          },
-                          borderRadius: BorderRadius.circular(
-                            AppTheme.radiusSmall,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: kSpacing2,
+                        Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              PesaHaptics.light();
+                              showWorkspaceSelectorSheet(context, ref);
+                            },
+                            borderRadius: BorderRadius.circular(
+                              AppTheme.radiusSmall,
                             ),
-                            child: Row(
-                              children: [
-                                _buildSquircleIcon(
-                                  context: context,
-                                  icon: PesaFlowIcons.home,
-                                  color: theme.colorScheme.primary,
-                                  size: 19,
-                                ),
-                                const SizedBox(width: kSpacing12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        activeTracker?.name ??
-                                            'Personal Workspace',
-                                        style: context.ts(
-                                          16,
-                                          fontWeight: FontWeight.w700,
-                                          color: theme.colorScheme.onSurface,
-                                        ),
-                                      ),
-                                      const SizedBox(height: kSpacing2),
-                                      Text(
-                                        'Active Offline Workspace',
-                                        style: context.ts(
-                                          12,
-                                          color: context.appColors.textMedium,
-                                        ),
-                                      ),
-                                    ],
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: kSpacing2,
+                              ),
+                              child: Row(
+                                children: [
+                                  _buildSquircleIcon(
+                                    context: context,
+                                    icon: PesaFlowIcons.home,
+                                    color: theme.colorScheme.primary,
+                                    size: 19,
                                   ),
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: kSpacing10,
-                                    vertical: kSpacing4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: context.appColors.incomeColor
-                                        .withValues(alpha: 0.12),
-                                    borderRadius: BorderRadius.circular(
-                                      AppTheme.radiusPill,
-                                    ),
-                                    border: Border.all(
-                                      color: context.appColors.incomeColor
-                                          .withValues(alpha: 0.30),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Container(
-                                        width: 6,
-                                        height: 6,
-                                        decoration: BoxDecoration(
-                                          color: context.appColors.incomeColor,
-                                          borderRadius: BorderRadius.circular(
-                                            AppTheme.squircleRadius(6),
+                                  const SizedBox(width: kSpacing12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          activeTracker?.name ??
+                                              'Personal Workspace',
+                                          style: context.ts(
+                                            16,
+                                            fontWeight: FontWeight.w700,
+                                            color: theme.colorScheme.onSurface,
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(width: kSpacing4),
-                                      Text(
-                                        'Offline',
-                                        style: context.ts(
-                                          11,
-                                          fontWeight: FontWeight.w600,
-                                          color: context.appColors.incomeColor,
+                                        const SizedBox(height: kSpacing2),
+                                        Text(
+                                          'Active Offline Workspace',
+                                          style: context.ts(
+                                            12,
+                                            color: context.appColors.textMedium,
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: kSpacing10,
+                                      vertical: kSpacing4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: context.appColors.incomeColor
+                                          .withValues(alpha: 0.12),
+                                      borderRadius: BorderRadius.circular(
+                                        AppTheme.radiusPill,
+                                      ),
+                                      border: Border.all(
+                                        color: context.appColors.incomeColor
+                                            .withValues(alpha: 0.30),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Container(
+                                          width: 6,
+                                          height: 6,
+                                          decoration: BoxDecoration(
+                                            color:
+                                                context.appColors.incomeColor,
+                                            borderRadius: BorderRadius.circular(
+                                              AppTheme.squircleRadius(6),
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: kSpacing4),
+                                        Text(
+                                          'Offline',
+                                          style: context.ts(
+                                            11,
+                                            fontWeight: FontWeight.w600,
+                                            color:
+                                                context.appColors.incomeColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: kSpacing12),
-                      Divider(
-                        height: 1,
-                        thickness: 0.5,
-                        color: context.appColors.hairline,
-                      ),
-                      const SizedBox(height: kSpacing12),
-                      // 3-Metric Summary Strip
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _buildMetricTile(
-                              context: context,
-                              theme: theme,
-                              icon: PesaFlowIcons.wallet,
-                              color: theme.colorScheme.primary,
-                              label: 'Accounts',
-                              value: '${accounts.length}',
-                              onTap: () => showAccountsManager(context, ref),
+                        const SizedBox(height: kSpacing12),
+                        Divider(
+                          height: 1,
+                          thickness: 0.5,
+                          color: context.appColors.hairline,
+                        ),
+                        const SizedBox(height: kSpacing12),
+                        // 3-Metric Summary Strip
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildMetricTile(
+                                context: context,
+                                theme: theme,
+                                icon: PesaFlowIcons.wallet,
+                                color: theme.colorScheme.primary,
+                                label: 'Accounts',
+                                value: '${accounts.length}',
+                                onTap: () => showAccountsManager(context, ref),
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: kSpacing8),
-                          Expanded(
-                            child: _buildMetricTile(
-                              context: context,
-                              theme: theme,
-                              icon: PesaFlowIcons.category,
-                              color: context.appColors.transferColor,
-                              label: 'Categories',
-                              value: '${categories.length}',
-                              onTap: () => showCategoriesManager(context, ref),
+                            const SizedBox(width: kSpacing8),
+                            Expanded(
+                              child: _buildMetricTile(
+                                context: context,
+                                theme: theme,
+                                icon: PesaFlowIcons.category,
+                                color: context.appColors.transferColor,
+                                label: 'Categories',
+                                value: '${categories.length}',
+                                onTap: () =>
+                                    showCategoriesManager(context, ref),
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: kSpacing8),
-                          Expanded(
-                            child: _buildMetricTile(
-                              context: context,
-                              theme: theme,
-                              icon: PesaFlowIcons.transactions,
-                              color: context.appColors.incomeColor,
-                              label: 'Transactions',
-                              value: '$totalTransactionsCount',
-                              onTap: () => context.push('/transactions'),
+                            const SizedBox(width: kSpacing8),
+                            Expanded(
+                              child: _buildMetricTile(
+                                context: context,
+                                theme: theme,
+                                icon: PesaFlowIcons.transactions,
+                                color: context.appColors.incomeColor,
+                                label: 'Transactions',
+                                value: '$totalTransactionsCount',
+                                onTap: () => context.push('/transactions'),
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
               ),
 
               const SizedBox(height: kSpacing8),

@@ -443,7 +443,9 @@ class _CommandPaletteState extends ConsumerState<CommandPalette> {
                             ),
                             if (searchResults.isLoading)
                               Padding(
-                                padding: const EdgeInsets.only(right: kSpacing6),
+                                padding: const EdgeInsets.only(
+                                  right: kSpacing6,
+                                ),
                                 child: SizedBox(
                                   width: 16,
                                   height: 16,

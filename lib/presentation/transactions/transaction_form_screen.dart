@@ -930,314 +930,335 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                   child: _isLoadingExisting
                       ? const Center(child: CircularProgressIndicator())
                       : Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      // Segmented control
-                      Container(
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: kSpacing32,
-                        ),
-                        height: 44,
-                        decoration: PesaSegmentedControl.trackDecoration(context),
-                        padding: const EdgeInsets.all(kSpacing4),
-                        child: LayoutBuilder(
-                          builder: (context, constraints) {
-                            final tabWidth = constraints.maxWidth / 3;
-                            final selectedIndex = _transactionType == 'Expense'
-                                ? 0
-                                : (_transactionType == 'Income' ? 1 : 2);
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            // Segmented control
+                            Container(
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: kSpacing32,
+                              ),
+                              height: 44,
+                              decoration: PesaSegmentedControl.trackDecoration(
+                                context,
+                              ),
+                              padding: const EdgeInsets.all(kSpacing4),
+                              child: LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final tabWidth = constraints.maxWidth / 3;
+                                  final selectedIndex =
+                                      _transactionType == 'Expense'
+                                      ? 0
+                                      : (_transactionType == 'Income' ? 1 : 2);
 
-                            return Stack(
-                              children: [
-                                AnimatedPositioned(
-                                  duration: MotionTokens.durationNormal,
-                                  curve: Curves.easeOutCubic,
-                                  left: selectedIndex * tabWidth,
-                                  top: 0,
-                                  bottom: 0,
-                                  width: tabWidth,
-                                  child: Container(
-                                    decoration:
-                                        PesaSegmentedControl.activePillDecoration(
-                                          context,
+                                  return Stack(
+                                    children: [
+                                      AnimatedPositioned(
+                                        duration: MotionTokens.durationNormal,
+                                        curve: Curves.easeOutCubic,
+                                        left: selectedIndex * tabWidth,
+                                        top: 0,
+                                        bottom: 0,
+                                        width: tabWidth,
+                                        child: Container(
+                                          decoration:
+                                              PesaSegmentedControl.activePillDecoration(
+                                                context,
+                                              ),
                                         ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          _buildTab(
+                                            'Expense',
+                                            context.appColors.expenseColor,
+                                            theme,
+                                          ),
+                                          _buildTab(
+                                            'Income',
+                                            context.appColors.incomeColor,
+                                            theme,
+                                          ),
+                                          _buildTab(
+                                            'Transfer',
+                                            context.appColors.transferColor,
+                                            theme,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                            ),
+
+                            const Spacer(),
+
+                            // Massive Hero Amount
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: kSpacing24,
+                              ),
+                              child: ShakeWidget(
+                                shaking: _shakeFields,
+                                child: FormField<String>(
+                                  validator: (_) {
+                                    final cents =
+                                        CurrencyFormatter.parseToCents(
+                                          _amountController.text,
+                                        );
+                                    if (cents <= 0)
+                                      return 'Enter a valid amount';
+                                    return null;
+                                  },
+                                  builder: (state) {
+                                    return Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            amt,
+                                            style: context.ts(
+                                              96,
+                                              fontWeight: FontWeight.w900,
+                                              color: amtColor,
+                                              letterSpacing: -2,
+                                            ),
+                                          ),
+                                        ),
+                                        AnimatedSize(
+                                          duration: MotionTokens.durationMicro,
+                                          curve: MotionTokens.curveStandard,
+                                          child: state.hasError
+                                              ? Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                        top: kSpacing8,
+                                                      ),
+                                                  child: Text(
+                                                    state.errorText!,
+                                                    style: context.ts(
+                                                      14,
+                                                      color: theme
+                                                          .colorScheme
+                                                          .error,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                )
+                                              : const SizedBox.shrink(),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(height: kSpacing16),
+
+                            // Category Pill
+                            TactileSpringContainer(
+                              onTap: () => _showCategorySheet(
+                                context,
+                                theme,
+                                categoriesAsync,
+                              ),
+                              selectedColor: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: kSpacing20,
+                                  vertical: kSpacing10,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.surfaceContainerHigh,
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusCard,
+                                  ),
+                                  border: Border.all(
+                                    color: theme.colorScheme.onSurface
+                                        .withValues(alpha: 0.08),
+                                    width: 0.6,
                                   ),
                                 ),
-                                Row(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    _buildTab(
-                                      'Expense',
-                                      context.appColors.expenseColor,
-                                      theme,
-                                    ),
-                                    _buildTab(
-                                      'Income',
-                                      context.appColors.incomeColor,
-                                      theme,
-                                    ),
-                                    _buildTab(
-                                      'Transfer',
-                                      context.appColors.transferColor,
-                                      theme,
+                                    if (selectedCatObj != null) ...[
+                                      Icon(
+                                        getCategoryIcon(selectedCatObj.icon),
+                                        color: hexToColor(selectedCatObj.color),
+                                        size: 18,
+                                      ),
+                                      const SizedBox(width: kSpacing8),
+                                      Text(
+                                        selectedCatObj.name,
+                                        style: context.ts(
+                                          14,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ] else ...[
+                                      Icon(
+                                        PesaFlowIcons.category,
+                                        color:
+                                            theme.colorScheme.onSurfaceVariant,
+                                        size: 18,
+                                      ),
+                                      const SizedBox(width: kSpacing8),
+                                      Text(
+                                        'Category',
+                                        style: context.ts(
+                                          14,
+                                          fontWeight: FontWeight.w600,
+                                          color: theme
+                                              .colorScheme
+                                              .onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ],
+                                    const SizedBox(width: kSpacing4),
+                                    Icon(
+                                      PesaFlowIcons.chevronDown,
+                                      size: 16,
+                                      color: theme.colorScheme.onSurfaceVariant,
                                     ),
                                   ],
                                 ),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
+                              ),
+                            ),
 
-                      const Spacer(),
+                            const SizedBox(height: kSpacing24),
 
-                      // Massive Hero Amount
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: kSpacing24,
-                        ),
-                        child: ShakeWidget(
-                          shaking: _shakeFields,
-                          child: FormField<String>(
-                            validator: (_) {
-                              final cents = CurrencyFormatter.parseToCents(
-                                _amountController.text,
-                              );
-                              if (cents <= 0) return 'Enter a valid amount';
-                              return null;
-                            },
-                            builder: (state) {
-                              return Column(
-                                mainAxisSize: MainAxisSize.min,
+                            // Quick Action Pills
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: kSpacing24,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
                                 children: [
-                                  FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      amt,
-                                      style: context.ts(
-                                        96,
-                                        fontWeight: FontWeight.w900,
-                                        color: amtColor,
-                                        letterSpacing: -2,
-                                      ),
+                                  _buildActionPill(
+                                    context: context,
+                                    icon: PesaFlowIcons.calendar,
+                                    label:
+                                        (_selectedDate.year ==
+                                                DateTime.now().year &&
+                                            _selectedDate.month ==
+                                                DateTime.now().month &&
+                                            _selectedDate.day ==
+                                                DateTime.now().day)
+                                        ? 'Today'
+                                        : DateFormat('MMM d')
+                                              .format(_selectedDate),
+                                    onTap: () => _showDatePickerSheet(context),
+                                    backgroundColor: theme.colorScheme.primary
+                                        .withValues(alpha: 0.08),
+                                    iconColor: theme.colorScheme.primary,
+                                    textColor: theme.colorScheme.primary,
+                                    borderColor: theme.colorScheme.primary
+                                        .withValues(alpha: 0.12),
+                                  ),
+                                  const SizedBox(width: kSpacing8),
+                                  _buildActionPill(
+                                    context: context,
+                                    icon: PesaFlowIcons.label,
+                                    label: _descriptionController.text.isEmpty
+                                        ? 'Note'
+                                        : 'Note Added',
+                                    onTap: () => _showNoteSheet(context, theme),
+                                    backgroundColor:
+                                        _descriptionController.text.isNotEmpty
+                                        ? theme.colorScheme.primary.withValues(
+                                            alpha: 0.12,
+                                          )
+                                        : theme.colorScheme.primary.withValues(
+                                            alpha: 0.08,
+                                          ),
+                                    iconColor: theme.colorScheme.primary,
+                                    textColor: theme.colorScheme.primary,
+                                    borderColor: theme.colorScheme.primary
+                                        .withValues(alpha: 0.12),
+                                  ),
+                                  const SizedBox(width: kSpacing8),
+                                  _buildActionPill(
+                                    context: context,
+                                    icon: PesaFlowIcons.wallet,
+                                    label:
+                                        accounts
+                                            .where(
+                                              (a) => a.id == _selectedAccountId,
+                                            )
+                                            .firstOrNull
+                                            ?.name ??
+                                        'Account',
+                                    onTap: () => _showAccountPickerSheet(
+                                      context,
+                                      accounts,
+                                      isDestination: false,
                                     ),
+                                    backgroundColor: theme.colorScheme.primary
+                                        .withValues(alpha: 0.08),
+                                    iconColor: theme.colorScheme.primary,
+                                    textColor: theme.colorScheme.primary,
+                                    borderColor: theme.colorScheme.primary
+                                        .withValues(alpha: 0.12),
                                   ),
                                   AnimatedSize(
                                     duration: MotionTokens.durationMicro,
                                     curve: MotionTokens.curveStandard,
-                                    child: state.hasError
+                                    child: _transactionType == 'Transfer'
                                         ? Padding(
                                             padding: const EdgeInsets.only(
-                                              top: kSpacing8,
+                                              left: kSpacing8,
                                             ),
-                                            child: Text(
-                                              state.errorText!,
-                                              style: context.ts(
-                                                14,
-                                                color: theme.colorScheme.error,
-                                                fontWeight: FontWeight.w500,
-                                              ),
+                                            child: _buildActionPill(
+                                              context: context,
+                                              icon: PesaFlowIcons.arrowForward,
+                                              label:
+                                                  accounts
+                                                      .where(
+                                                        (a) =>
+                                                            a.id ==
+                                                            _selectedDestinationAccountId,
+                                                      )
+                                                      .firstOrNull
+                                                      ?.name ??
+                                                  'To Account',
+                                              onTap: () =>
+                                                  _showAccountPickerSheet(
+                                                    context,
+                                                    accounts,
+                                                    isDestination: true,
+                                                  ),
+                                              backgroundColor: context
+                                                  .appColors
+                                                  .transferColor
+                                                  .withValues(alpha: 0.08),
+                                              iconColor: context
+                                                  .appColors
+                                                  .transferColor,
+                                              textColor: context
+                                                  .appColors
+                                                  .transferColor,
+                                              borderColor: context
+                                                  .appColors
+                                                  .transferColor
+                                                  .withValues(alpha: 0.12),
                                             ),
                                           )
                                         : const SizedBox.shrink(),
                                   ),
                                 ],
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: kSpacing16),
-
-                      // Category Pill
-                      TactileSpringContainer(
-                        onTap: () =>
-                            _showCategorySheet(context, theme, categoriesAsync),
-                        selectedColor: Theme.of(context).colorScheme.onSurface,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: kSpacing20,
-                            vertical: kSpacing10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainerHigh,
-                            borderRadius: BorderRadius.circular(
-                              AppTheme.radiusCard,
-                            ),
-                            border: Border.all(
-                              color: theme.colorScheme.onSurface.withValues(
-                                alpha: 0.08,
-                              ),
-                              width: 0.6,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (selectedCatObj != null) ...[
-                                Icon(
-                                  getCategoryIcon(selectedCatObj.icon),
-                                  color: hexToColor(selectedCatObj.color),
-                                  size: 18,
-                                ),
-                                const SizedBox(width: kSpacing8),
-                                Text(
-                                  selectedCatObj.name,
-                                  style: context.ts(
-                                    14,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ] else ...[
-                                Icon(
-                                  PesaFlowIcons.category,
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                  size: 18,
-                                ),
-                                const SizedBox(width: kSpacing8),
-                                Text(
-                                  'Category',
-                                  style: context.ts(
-                                    14,
-                                    fontWeight: FontWeight.w600,
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ],
-                              const SizedBox(width: kSpacing4),
-                              Icon(
-                                PesaFlowIcons.chevronDown,
-                                size: 16,
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: kSpacing24),
-
-                      // Quick Action Pills
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: kSpacing24,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            _buildActionPill(
-                              context: context,
-                              icon: PesaFlowIcons.calendar,
-                              label:
-                                  (_selectedDate.year == DateTime.now().year &&
-                                      _selectedDate.month ==
-                                          DateTime.now().month &&
-                                      _selectedDate.day == DateTime.now().day)
-                                  ? 'Today'
-                                  : DateFormat('MMM d').format(_selectedDate),
-                              onTap: () => _showDatePickerSheet(context),
-                              backgroundColor: theme.colorScheme.primary
-                                  .withValues(alpha: 0.08),
-                              iconColor: theme.colorScheme.primary,
-                              textColor: theme.colorScheme.primary,
-                              borderColor: theme.colorScheme.primary.withValues(
-                                alpha: 0.12,
                               ),
                             ),
-                            const SizedBox(width: kSpacing8),
-                            _buildActionPill(
-                              context: context,
-                              icon: PesaFlowIcons.label,
-                              label: _descriptionController.text.isEmpty
-                                  ? 'Note'
-                                  : 'Note Added',
-                              onTap: () => _showNoteSheet(context, theme),
-                              backgroundColor:
-                                  _descriptionController.text.isNotEmpty
-                                  ? theme.colorScheme.primary.withValues(
-                                      alpha: 0.12,
-                                    )
-                                  : theme.colorScheme.primary.withValues(
-                                      alpha: 0.08,
-                                    ),
-                              iconColor: theme.colorScheme.primary,
-                              textColor: theme.colorScheme.primary,
-                              borderColor: theme.colorScheme.primary.withValues(
-                                alpha: 0.12,
-                              ),
-                            ),
-                            const SizedBox(width: kSpacing8),
-                            _buildActionPill(
-                              context: context,
-                              icon: PesaFlowIcons.wallet,
-                              label:
-                                  accounts
-                                      .where((a) => a.id == _selectedAccountId)
-                                      .firstOrNull
-                                      ?.name ??
-                                  'Account',
-                              onTap: () => _showAccountPickerSheet(
-                                context,
-                                accounts,
-                                isDestination: false,
-                              ),
-                              backgroundColor: theme.colorScheme.primary
-                                  .withValues(alpha: 0.08),
-                              iconColor: theme.colorScheme.primary,
-                              textColor: theme.colorScheme.primary,
-                              borderColor: theme.colorScheme.primary.withValues(
-                                alpha: 0.12,
-                              ),
-                            ),
-                            AnimatedSize(
-                              duration: MotionTokens.durationMicro,
-                              curve: MotionTokens.curveStandard,
-                              child: _transactionType == 'Transfer'
-                                  ? Padding(
-                                      padding: const EdgeInsets.only(
-                                        left: kSpacing8,
-                                      ),
-                                      child: _buildActionPill(
-                                        context: context,
-                                        icon: PesaFlowIcons.arrowForward,
-                                        label:
-                                            accounts
-                                                .where(
-                                                  (a) =>
-                                                      a.id ==
-                                                      _selectedDestinationAccountId,
-                                                )
-                                                .firstOrNull
-                                                ?.name ??
-                                            'To Account',
-                                        onTap: () => _showAccountPickerSheet(
-                                          context,
-                                          accounts,
-                                          isDestination: true,
-                                        ),
-                                        backgroundColor: context
-                                            .appColors
-                                            .transferColor
-                                            .withValues(alpha: 0.08),
-                                        iconColor:
-                                            context.appColors.transferColor,
-                                        textColor:
-                                            context.appColors.transferColor,
-                                        borderColor: context
-                                            .appColors
-                                            .transferColor
-                                            .withValues(alpha: 0.12),
-                                      ),
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
+                            const SizedBox(height: kSpacing16),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: kSpacing16),
-                    ],
-                  ),
                 ),
 
                 // BOTTOM HALF: Integrated Numpad

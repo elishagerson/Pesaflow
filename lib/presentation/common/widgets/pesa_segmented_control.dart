@@ -77,12 +77,11 @@ class PesaSegmentedControl<T> extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     return BoxDecoration(
-      color: theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.07 : 0.05),
-      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-      border: Border.all(
-        color: context.appColors.hairline,
-        width: 0.8,
+      color: theme.colorScheme.onSurface.withValues(
+        alpha: isDark ? 0.07 : 0.05,
       ),
+      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+      border: Border.all(color: context.appColors.hairline, width: 0.8),
     );
   }
 
@@ -125,8 +124,7 @@ class PesaSegmentedControl<T> extends StatelessWidget {
               Row(
                 children: segments.map((segment) {
                   final isActive = segment.value == activeSegment.value;
-                  final activeTextColor =
-                      segment.activeColor ?? onSurface;
+                  final activeTextColor = segment.activeColor ?? onSurface;
                   final count = segment.badgeCount ?? 0;
 
                   return Expanded(

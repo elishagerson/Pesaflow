@@ -398,9 +398,7 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
                         child: TextFormField(
                           controller: _incomeController,
                           keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            ThousandsSeparatorInputFormatter(),
-                          ],
+                          inputFormatters: [ThousandsSeparatorInputFormatter()],
                           textAlign: TextAlign.center,
                           style: AppTheme.getMonospaceStyle(
                             context.ts(

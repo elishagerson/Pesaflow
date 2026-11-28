@@ -26,15 +26,15 @@ Future<void> showTransactionFilterSheet(BuildContext context, WidgetRef ref) {
   final minCtl = TextEditingController(
     text: amountMinInitial != null
         ? ThousandsSeparatorInputFormatter.format(
-          (amountMinInitial ~/ 100).toString(),
-        )
+            (amountMinInitial ~/ 100).toString(),
+          )
         : '',
   );
   final maxCtl = TextEditingController(
     text: amountMaxInitial != null
         ? ThousandsSeparatorInputFormatter.format(
-          (amountMaxInitial ~/ 100).toString(),
-        )
+            (amountMaxInitial ~/ 100).toString(),
+          )
         : '',
   );
 

@@ -722,7 +722,9 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                                       ),
                                       const SizedBox(width: kSpacing8),
                                       Text(
-                                        isEditing ? 'Update Loan' : 'Record Loan',
+                                        isEditing
+                                            ? 'Update Loan'
+                                            : 'Record Loan',
                                         style: context.ts(
                                           15,
                                           fontWeight: FontWeight.w700,

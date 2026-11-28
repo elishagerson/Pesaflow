@@ -567,7 +567,10 @@ class _NotificationCenterSheetState
             if (count > 0) ...[
               const SizedBox(width: kSpacing5),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: kSpacing5, vertical: 1),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kSpacing5,
+                  vertical: 1,
+                ),
                 decoration: BoxDecoration(
                   color: isSelected
                       ? accentColor
@@ -614,7 +617,10 @@ class _NotificationCenterSheetState
           ),
           const SizedBox(width: kSpacing6),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: kSpacing5, vertical: 1),
+            padding: const EdgeInsets.symmetric(
+              horizontal: kSpacing5,
+              vertical: 1,
+            ),
             decoration: BoxDecoration(
               color: color.withValues(alpha: context.appColors.badgeFillAlpha),
               borderRadius: BorderRadius.circular(AppTheme.radiusPill),
@@ -1563,8 +1569,7 @@ class _NotificationCenterSheetState
     return EmptyState(
       icon: PesaFlowIcons.check,
       title: 'All Caught Up!',
-      subtitle:
-          'No pending carrier SMS, overdue bills, or budget warnings at this time.',
+      subtitle: 'No pending carrier SMS, overdue bills, or budget warnings at this time.',
       illustration: Container(
         width: 50,
         height: 50,

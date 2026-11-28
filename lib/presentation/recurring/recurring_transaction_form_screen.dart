@@ -412,7 +412,8 @@ class _RecurringTransactionFormScreenState
   }
 
   void _incrementAmount(int delta) {
-    final current = CurrencyFormatter.parseToCents(_amountController.text) ~/ 100;
+    final current =
+        CurrencyFormatter.parseToCents(_amountController.text) ~/ 100;
     final next = (current + delta).clamp(0, 1000000000);
     setState(() {
       _amountController.text = ThousandsSeparatorInputFormatter.format(
@@ -658,7 +659,9 @@ class _RecurringTransactionFormScreenState
                                   alpha: 0.15,
                                 )
                               : theme.colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(AppTheme.radiusCompact),
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.radiusCompact,
+                          ),
                         ),
                         child: Icon(
                           PesaFlowIcons.card,
@@ -777,7 +780,9 @@ class _RecurringTransactionFormScreenState
                             color: isSelected
                                 ? catColor.withValues(alpha: 0.18)
                                 : theme.colorScheme.surfaceContainerHigh,
-                            borderRadius: BorderRadius.circular(AppTheme.radiusInput),
+                            borderRadius: BorderRadius.circular(
+                              AppTheme.radiusInput,
+                            ),
                             border: Border.all(
                               color: isSelected
                                   ? catColor
@@ -795,7 +800,9 @@ class _RecurringTransactionFormScreenState
                                 height: 28,
                                 decoration: BoxDecoration(
                                   color: catColor.withValues(alpha: 0.20),
-                                  borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusSmall,
+                                  ),
                                 ),
                                 child: Icon(
                                   getCategoryIcon(cat.icon),
@@ -1339,7 +1346,9 @@ class _RecurringTransactionFormScreenState
                         height: 28,
                         decoration: BoxDecoration(
                           color: starter.accentColor.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.radiusSmall,
+                          ),
                         ),
                         child: Icon(
                           starter.icon,
@@ -1613,7 +1622,10 @@ class _RecurringTransactionFormScreenState
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: kSpacing8, vertical: kSpacing4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kSpacing8,
+                  vertical: kSpacing4,
+                ),
                 decoration: BoxDecoration(
                   color: typeColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(AppTheme.radiusPill),
@@ -2235,7 +2247,9 @@ class _RecurringTransactionFormScreenState
                           color: theme.colorScheme.primary.withValues(
                             alpha: 0.15,
                           ),
-                          borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.radiusSmall,
+                          ),
                         ),
                         child: Icon(
                           PesaFlowIcons.card,
@@ -2350,7 +2364,9 @@ class _RecurringTransactionFormScreenState
                         height: 32,
                         decoration: BoxDecoration(
                           color: catColor.withValues(alpha: 0.20),
-                          borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.radiusSmall,
+                          ),
                         ),
                         child: Icon(
                           selectedCat != null

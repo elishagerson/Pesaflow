@@ -190,7 +190,9 @@ class _ModernDropdownFieldWidget<T> extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             color: theme.colorScheme.surfaceContainerHigh,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusDialog)),
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(AppTheme.radiusDialog),
+            ),
             border: Border.all(
               color: onSurface.withValues(alpha: 0.1),
               width: 0.5,

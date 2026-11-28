@@ -306,13 +306,11 @@ void main() {
   });
 
   group('Drift Migration Verification', () {
-    test(
-      'onUpgrade handles pre-existing destination_account_id and out-of-order schema versions without duplicate column errors',
-      () async {
-        final migratedDb = AppDatabase(
-          NativeDatabase.memory(
-            setup: (rawDb) {
-              rawDb.execute('''
+    test('onUpgrade handles pre-existing destination_account_id and out-of-order schema versions without duplicate column errors', () async {
+      final migratedDb = AppDatabase(
+        NativeDatabase.memory(
+          setup: (rawDb) {
+            rawDb.execute('''
                 CREATE TABLE transactions (
                   id TEXT NOT NULL PRIMARY KEY,
                   account_id TEXT NOT NULL,
@@ -334,7 +332,7 @@ void main() {
                   updated_at INTEGER NOT NULL
                 );
               ''');
-              rawDb.execute('''
+            rawDb.execute('''
                 CREATE TABLE categories (
                   id TEXT NOT NULL PRIMARY KEY,
                   name TEXT NOT NULL,
@@ -346,7 +344,7 @@ void main() {
                   created_at INTEGER NOT NULL
                 );
               ''');
-              rawDb.execute('''
+            rawDb.execute('''
                 CREATE TABLE budgets (
                   id TEXT NOT NULL PRIMARY KEY,
                   category_id TEXT NULL,
@@ -360,7 +358,7 @@ void main() {
                   created_at INTEGER NOT NULL
                 );
               ''');
-              rawDb.execute('''
+            rawDb.execute('''
                 CREATE TABLE budget_periods (
                   id TEXT NOT NULL PRIMARY KEY,
                   budget_id TEXT NOT NULL,
@@ -373,7 +371,7 @@ void main() {
                   created_at INTEGER NOT NULL
                 );
               ''');
-              rawDb.execute('''
+            rawDb.execute('''
                 CREATE TABLE savings_goal_contributions (
                   id TEXT NOT NULL PRIMARY KEY,
                   savings_goal_id TEXT NOT NULL,
@@ -382,20 +380,19 @@ void main() {
                   created_at INTEGER NOT NULL
                 );
               ''');
-              rawDb.execute('PRAGMA user_version = 4;');
-            },
-          ),
-        );
-        addTearDown(() async => migratedDb.close());
+            rawDb.execute('PRAGMA user_version = 4;');
+          },
+        ),
+      );
+      addTearDown(() async => migratedDb.close());
 
-        final txs = await migratedDb.select(migratedDb.transactions).get();
-        expect(txs, isEmpty);
+      final txs = await migratedDb.select(migratedDb.transactions).get();
+      expect(txs, isEmpty);
 
-        final versionRow = await migratedDb
-            .customSelect('PRAGMA user_version')
-            .getSingle();
-        expect(versionRow.read<int>('user_version'), 16);
-      },
-    );
+      final versionRow = await migratedDb
+          .customSelect('PRAGMA user_version')
+          .getSingle();
+      expect(versionRow.read<int>('user_version'), 16);
+    });
   });
 }

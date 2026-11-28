@@ -260,7 +260,9 @@ class _AffordabilityCheckViewState
                                       onTap: () =>
                                           setState(() => _photoPath = null),
                                       child: Container(
-                                        padding: const EdgeInsets.all(kSpacing2),
+                                        padding: const EdgeInsets.all(
+                                          kSpacing2,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: Colors.black.withValues(
                                             alpha: 0.6,

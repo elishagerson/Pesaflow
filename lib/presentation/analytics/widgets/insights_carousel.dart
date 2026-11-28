@@ -36,14 +36,22 @@ class _InsightsCarouselState extends ConsumerState<InsightsCarousel> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (int rowStart = 0; rowStart < insights.length; rowStart += 2) ...[
+                for (
+                  int rowStart = 0;
+                  rowStart < insights.length;
+                  rowStart += 2
+                ) ...[
                   if (rowStart > 0) const SizedBox(height: kSpacing10),
                   IntrinsicHeight(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Expanded(
-                          child: _buildGridCard(context, insights[rowStart], rowStart),
+                          child: _buildGridCard(
+                            context,
+                            insights[rowStart],
+                            rowStart,
+                          ),
                         ),
                         const SizedBox(width: kSpacing10),
                         Expanded(

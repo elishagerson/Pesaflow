@@ -287,7 +287,8 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   onTap: () {
                                     amountController.text =
                                         ThousandsSeparatorInputFormatter.format(
-                                          ((remainingCents * 0.25).round() / 100)
+                                          ((remainingCents * 0.25).round() /
+                                                  100)
                                               .toStringAsFixed(0),
                                         );
                                     amountController
@@ -331,7 +332,8 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   onTap: () {
                                     amountController.text =
                                         ThousandsSeparatorInputFormatter.format(
-                                          ((remainingCents * 0.75).round() / 100)
+                                          ((remainingCents * 0.75).round() /
+                                                  100)
                                               .toStringAsFixed(0),
                                         );
                                     amountController
@@ -351,9 +353,8 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   onTap: () {
                                     amountController.text =
                                         ThousandsSeparatorInputFormatter.format(
-                                          (remainingCents / 100).toStringAsFixed(
-                                            0,
-                                          ),
+                                          (remainingCents / 100)
+                                              .toStringAsFixed(0),
                                         );
                                     amountController
                                         .selection = TextSelection.fromPosition(

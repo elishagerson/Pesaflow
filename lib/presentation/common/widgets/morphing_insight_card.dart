@@ -258,10 +258,7 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
                           const SizedBox(height: kSpacing10),
                           Text(
                             widget.data.title,
-                            style: context.ts(
-                              14,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style: context.ts(14, fontWeight: FontWeight.w700),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),

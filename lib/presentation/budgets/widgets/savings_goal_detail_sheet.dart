@@ -357,11 +357,10 @@ class _SavingsGoalDetailSheetState
                                                 _amountController.text,
                                               );
                                           _amountController.text =
-                                              ThousandsSeparatorInputFormatter
-                                                  .format(
-                                                    ((cur + 1000000) ~/ 100)
-                                                        .toString(),
-                                                  );
+                                              ThousandsSeparatorInputFormatter.format(
+                                                ((cur + 1000000) ~/ 100)
+                                                    .toString(),
+                                              );
                                           setModalState(() {});
                                         },
                                         theme: theme,
@@ -375,11 +374,10 @@ class _SavingsGoalDetailSheetState
                                                 _amountController.text,
                                               );
                                           _amountController.text =
-                                              ThousandsSeparatorInputFormatter
-                                                  .format(
-                                                    ((cur + 5000000) ~/ 100)
-                                                        .toString(),
-                                                  );
+                                              ThousandsSeparatorInputFormatter.format(
+                                                ((cur + 5000000) ~/ 100)
+                                                    .toString(),
+                                              );
                                           setModalState(() {});
                                         },
                                         theme: theme,
@@ -393,11 +391,10 @@ class _SavingsGoalDetailSheetState
                                                 _amountController.text,
                                               );
                                           _amountController.text =
-                                              ThousandsSeparatorInputFormatter
-                                                  .format(
-                                                    ((cur + 10000000) ~/ 100)
-                                                        .toString(),
-                                                  );
+                                              ThousandsSeparatorInputFormatter.format(
+                                                ((cur + 10000000) ~/ 100)
+                                                    .toString(),
+                                              );
                                           setModalState(() {});
                                         },
                                         theme: theme,
@@ -411,11 +408,10 @@ class _SavingsGoalDetailSheetState
                                                 _amountController.text,
                                               );
                                           _amountController.text =
-                                              ThousandsSeparatorInputFormatter
-                                                  .format(
-                                                    ((cur + 50000000) ~/ 100)
-                                                        .toString(),
-                                                  );
+                                              ThousandsSeparatorInputFormatter.format(
+                                                ((cur + 50000000) ~/ 100)
+                                                    .toString(),
+                                              );
                                           setModalState(() {});
                                         },
                                         theme: theme,
@@ -432,11 +428,9 @@ class _SavingsGoalDetailSheetState
                                                 widget.goal.targetAmount -
                                                 widget.goal.currentAmount;
                                             _amountController.text =
-                                                ThousandsSeparatorInputFormatter
-                                                    .format(
-                                                      (remaining ~/ 100)
-                                                          .toString(),
-                                                    );
+                                                ThousandsSeparatorInputFormatter.format(
+                                                  (remaining ~/ 100).toString(),
+                                                );
                                             setModalState(() {});
                                           },
                                           theme: theme,
@@ -449,13 +443,11 @@ class _SavingsGoalDetailSheetState
                                           accentColor: accentColor,
                                           onTap: () {
                                             _amountController.text =
-                                                ThousandsSeparatorInputFormatter
-                                                    .format(
-                                                      (widget.goal
-                                                                  .currentAmount ~/
-                                                              100)
-                                                          .toString(),
-                                                    );
+                                                ThousandsSeparatorInputFormatter.format(
+                                                  (widget.goal.currentAmount ~/
+                                                          100)
+                                                      .toString(),
+                                                );
                                             setModalState(() {});
                                           },
                                           theme: theme,
@@ -720,11 +712,13 @@ class _SavingsGoalDetailSheetState
                                                 key: const ValueKey('loading'),
                                                 width: 22,
                                                 height: 22,
-                                                child: CircularProgressIndicator(
-                                                  strokeWidth: 2.5,
-                                                  color:
-                                                      context.appColors.onBgColor,
-                                                ),
+                                                child:
+                                                    CircularProgressIndicator(
+                                                      strokeWidth: 2.5,
+                                                      color: context
+                                                          .appColors
+                                                          .onBgColor,
+                                                    ),
                                               )
                                             : Row(
                                                 key: const ValueKey('label'),
@@ -797,7 +791,9 @@ class _SavingsGoalDetailSheetState
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusHero)),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppTheme.radiusHero),
+        ),
       ),
       height: MediaQuery.sizeOf(context).height * 0.85,
       child: Column(

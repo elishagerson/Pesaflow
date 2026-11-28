@@ -184,7 +184,9 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
                         // A 4px plate rather than a pill: the poster language
                         // in this app is all straight edges, and a fully round
                         // chip is the one shape that reads as soft.
-                        borderRadius: BorderRadius.circular(AppTheme.radiusTiny),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusTiny,
+                        ),
                         border: Border.all(
                           color: theme.colorScheme.error.withValues(
                             alpha: 0.35,

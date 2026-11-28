@@ -518,7 +518,9 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                                           AppTheme.radiusCompact,
                                         ),
                                         border: Border.all(
-                                          color: themeCol.withValues(alpha: 0.15),
+                                          color: themeCol.withValues(
+                                            alpha: 0.15,
+                                          ),
                                         ),
                                       ),
                                       child: Row(

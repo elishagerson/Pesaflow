@@ -310,9 +310,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                               style: context.ts(
                                                 20,
                                                 fontWeight: FontWeight.w800,
-                                                color: theme
-                                                    .colorScheme
-                                                    .onSurface,
+                                                color:
+                                                    theme.colorScheme.onSurface,
                                                 letterSpacing: -0.4,
                                               ),
                                             ),
@@ -690,7 +689,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-
                               // ── 3. Quick Action Row ──
                               Row(
                                 children: [
@@ -812,306 +810,330 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
                         _Inset(
                           child: SkeletonCrossfade(
-                          isLoading:
-                              recentTransAsync is AsyncLoading &&
-                              !recentTransAsync.hasValue,
-                          skeleton: const Column(
-                            children: [
-                              SkeletonCard(height: 64),
-                              SizedBox(height: kSpacing8),
-                              SkeletonCard(height: 64),
-                            ],
-                          ),
-                          child: recentTransAsync.when(
-                            data: (transactions) {
-                              final filtered =
-                                  (_selectedAccountId == null
-                                          ? transactions
-                                          : transactions.where(
-                                              (t) =>
-                                                  t.transaction.accountId ==
-                                                  _selectedAccountId,
-                                            ))
-                                      .take(5)
-                                      .toList();
+                            isLoading:
+                                recentTransAsync is AsyncLoading &&
+                                !recentTransAsync.hasValue,
+                            skeleton: const Column(
+                              children: [
+                                SkeletonCard(height: 64),
+                                SizedBox(height: kSpacing8),
+                                SkeletonCard(height: 64),
+                              ],
+                            ),
+                            child: recentTransAsync.when(
+                              data: (transactions) {
+                                final filtered =
+                                    (_selectedAccountId == null
+                                            ? transactions
+                                            : transactions.where(
+                                                (t) =>
+                                                    t.transaction.accountId ==
+                                                    _selectedAccountId,
+                                              ))
+                                        .take(5)
+                                        .toList();
 
-                              if (filtered.isEmpty) {
-                                return Container(
-                                  width: double.infinity,
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: kSpacing28,
-                                    horizontal: kSpacing16,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color:
-                                        theme.colorScheme.surfaceContainerHigh,
-                                    borderRadius: BorderRadius.circular(
-                                      AppTheme.radiusCard,
+                                if (filtered.isEmpty) {
+                                  return Container(
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: kSpacing28,
+                                      horizontal: kSpacing16,
                                     ),
-                                    border: Border.all(
-                                      color: theme.colorScheme.outlineVariant
-                                          .withValues(alpha: 0.25),
-                                      width: 0.8,
+                                    decoration: BoxDecoration(
+                                      color: theme
+                                          .colorScheme
+                                          .surfaceContainerHigh,
+                                      borderRadius: BorderRadius.circular(
+                                        AppTheme.radiusCard,
+                                      ),
+                                      border: Border.all(
+                                        color: theme.colorScheme.outlineVariant
+                                            .withValues(alpha: 0.25),
+                                        width: 0.8,
+                                      ),
                                     ),
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      Container(
-                                        width: 44,
-                                        height: 44,
-                                        decoration: BoxDecoration(
-                                          color: theme
-                                              .colorScheme
-                                              .surfaceContainerHighest
-                                              .withValues(alpha: 0.5),
-                                          borderRadius: BorderRadius.circular(
-                                            AppTheme.squircleRadius(44),
-                                          ),
-                                          border: Border.all(
-                                            color: context.appColors.hairline,
-                                            width: 0.8,
-                                          ),
-                                        ),
-                                        child: Center(
-                                          child: Icon(
-                                            PesaFlowIcons.transactions,
-                                            size: 20,
+                                    child: Column(
+                                      children: [
+                                        Container(
+                                          width: 44,
+                                          height: 44,
+                                          decoration: BoxDecoration(
                                             color: theme
                                                 .colorScheme
-                                                .onSurfaceVariant
-                                                .withValues(alpha: 0.7),
+                                                .surfaceContainerHighest
+                                                .withValues(alpha: 0.5),
+                                            borderRadius: BorderRadius.circular(
+                                              AppTheme.squircleRadius(44),
+                                            ),
+                                            border: Border.all(
+                                              color: context.appColors.hairline,
+                                              width: 0.8,
+                                            ),
+                                          ),
+                                          child: Center(
+                                            child: Icon(
+                                              PesaFlowIcons.transactions,
+                                              size: 20,
+                                              color: theme
+                                                  .colorScheme
+                                                  .onSurfaceVariant
+                                                  .withValues(alpha: 0.7),
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(height: kSpacing10),
-                                      Text(
-                                        _selectedAccountId != null
-                                            ? 'No transactions for this account'
-                                            : 'No recent activity yet',
-                                        style: context.ts(
-                                          13,
-                                          fontWeight: FontWeight.w600,
-                                          color: theme
-                                              .colorScheme
-                                              .onSurfaceVariant,
+                                        const SizedBox(height: kSpacing10),
+                                        Text(
+                                          _selectedAccountId != null
+                                              ? 'No transactions for this account'
+                                              : 'No recent activity yet',
+                                          style: context.ts(
+                                            13,
+                                            fontWeight: FontWeight.w600,
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              }
+                                      ],
+                                    ),
+                                  );
+                                }
 
-                              return GlassListContainer(
-                                child: ListView.separated(
-                                  shrinkWrap: true,
-                                  padding: EdgeInsets.zero,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: filtered.length,
-                                  separatorBuilder: (_, _) => Divider(
-                                    height: 1,
-                                    thickness: 0.5,
-                                    color: context.appColors.hairline,
-                                    indent: 66,
-                                  ),
-                                  itemBuilder: (context, index) {
-                                    final item = filtered[index];
-                                    final trans = item.transaction;
+                                return GlassListContainer(
+                                  child: ListView.separated(
+                                    shrinkWrap: true,
+                                    padding: EdgeInsets.zero,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemCount: filtered.length,
+                                    separatorBuilder: (_, _) => Divider(
+                                      height: 1,
+                                      thickness: 0.5,
+                                      color: context.appColors.hairline,
+                                      indent: 66,
+                                    ),
+                                    itemBuilder: (context, index) {
+                                      final item = filtered[index];
+                                      final trans = item.transaction;
 
-                                    AmountType amtType = AmountType.neutral;
-                                    final typeLower = trans.type.toLowerCase();
-                                    if (typeLower == 'income') {
-                                      amtType = AmountType.income;
-                                    } else if (typeLower == 'expense' ||
-                                        typeLower == 'airtime' ||
-                                        typeLower == 'fee') {
-                                      amtType = AmountType.expense;
-                                    }
+                                      AmountType amtType = AmountType.neutral;
+                                      final typeLower = trans.type
+                                          .toLowerCase();
+                                      if (typeLower == 'income') {
+                                        amtType = AmountType.income;
+                                      } else if (typeLower == 'expense' ||
+                                          typeLower == 'airtime' ||
+                                          typeLower == 'fee') {
+                                        amtType = AmountType.expense;
+                                      }
 
-                                    final catColor = hexToColor(
-                                      item.category.color,
-                                    );
+                                      final catColor = hexToColor(
+                                        item.category.color,
+                                      );
 
-                                    return TactileSpringContainer(
-                                      onTap: () => context.push(
-                                        '/transactions/${trans.id}',
-                                      ),
-                                      highlightOnly: true,
-                                      selectedColor: theme.colorScheme.onSurface,
-                                      child: Hero(
-                                        tag: 'transaction_${trans.id}',
-                                        child: Material(
-                                          type: MaterialType.transparency,
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: kSpacing16,
-                                              vertical: kSpacing12,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                Container(
-                                                  width: 40,
-                                                  height: 40,
-                                                  decoration: BoxDecoration(
-                                                    color: catColor.withValues(
-                                                      alpha: context
-                                                          .appColors
-                                                          .badgeFillAlpha,
-                                                    ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          AppTheme.squircleRadius(
-                                                            40,
+                                      return TactileSpringContainer(
+                                        onTap: () => context.push(
+                                          '/transactions/${trans.id}',
+                                        ),
+                                        highlightOnly: true,
+                                        selectedColor:
+                                            theme.colorScheme.onSurface,
+                                        child: Hero(
+                                          tag: 'transaction_${trans.id}',
+                                          child: Material(
+                                            type: MaterialType.transparency,
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: kSpacing16,
+                                                    vertical: kSpacing12,
+                                                  ),
+                                              child: Row(
+                                                children: [
+                                                  Container(
+                                                    width: 40,
+                                                    height: 40,
+                                                    decoration: BoxDecoration(
+                                                      color: catColor
+                                                          .withValues(
+                                                            alpha: context
+                                                                .appColors
+                                                                .badgeFillAlpha,
                                                           ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            AppTheme.squircleRadius(
+                                                              40,
+                                                            ),
+                                                          ),
+                                                      border: Border.all(
+                                                        color: catColor.withValues(
+                                                          alpha: context
+                                                              .appColors
+                                                              .badgeBorderAlpha,
                                                         ),
-                                                    border: Border.all(
-                                                      color: catColor.withValues(
-                                                        alpha: context
-                                                            .appColors
-                                                            .badgeBorderAlpha,
+                                                        width: 1,
                                                       ),
-                                                      width: 1,
+                                                    ),
+                                                    alignment: Alignment.center,
+                                                    child: Icon(
+                                                      getCategoryIcon(
+                                                        item.category.icon,
+                                                      ),
+                                                      color: catColor,
+                                                      size: 18,
                                                     ),
                                                   ),
-                                                  alignment: Alignment.center,
-                                                  child: Icon(
-                                                    getCategoryIcon(
-                                                      item.category.icon,
-                                                    ),
-                                                    color: catColor,
-                                                    size: 18,
+                                                  const SizedBox(
+                                                    width: kSpacing12,
                                                   ),
-                                                ),
-                                                const SizedBox(width: kSpacing12),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text(
-                                                        trans.description.isNotEmpty
-                                                            ? trans.description
-                                                            : item.category.name,
-                                                        style: context.ts(
-                                                          13,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                          color: onSurface,
+                                                  Expanded(
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          trans
+                                                                  .description
+                                                                  .isNotEmpty
+                                                              ? trans
+                                                                    .description
+                                                              : item
+                                                                    .category
+                                                                    .name,
+                                                          style: context.ts(
+                                                            13,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            color: onSurface,
+                                                          ),
+                                                          maxLines: 1,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
                                                         ),
-                                                        maxLines: 1,
-                                                        overflow:
-                                                            TextOverflow.ellipsis,
-                                                      ),
-                                                      const SizedBox(
-                                                        height: kSpacing2,
-                                                      ),
-                                                      Row(
-                                                        children: [
-                                                          Flexible(
-                                                            child: Text(
-                                                              item.account?.name ??
-                                                                  'Offline',
-                                                              maxLines: 1,
-                                                              overflow: TextOverflow
-                                                                  .ellipsis,
+                                                        const SizedBox(
+                                                          height: kSpacing2,
+                                                        ),
+                                                        Row(
+                                                          children: [
+                                                            Flexible(
+                                                              child: Text(
+                                                                item
+                                                                        .account
+                                                                        ?.name ??
+                                                                    'Offline',
+                                                                maxLines: 1,
+                                                                overflow:
+                                                                    TextOverflow
+                                                                        .ellipsis,
+                                                                style: context.ts(
+                                                                  10,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  color: theme
+                                                                      .colorScheme
+                                                                      .onSurfaceVariant,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            const SizedBox(
+                                                              width: kSpacing6,
+                                                            ),
+                                                            Text(
+                                                              '•',
                                                               style: context.ts(
                                                                 10,
-                                                                fontWeight:
-                                                                    FontWeight.w500,
                                                                 color: theme
                                                                     .colorScheme
                                                                     .onSurfaceVariant,
                                                               ),
                                                             ),
-                                                          ),
-                                                          const SizedBox(
-                                                            width: kSpacing6,
-                                                          ),
-                                                          Text(
-                                                            '•',
-                                                            style: context.ts(
-                                                              10,
-                                                              color: theme
-                                                                  .colorScheme
-                                                                  .onSurfaceVariant,
+                                                            const SizedBox(
+                                                              width: kSpacing6,
                                                             ),
-                                                          ),
-                                                          const SizedBox(
-                                                            width: kSpacing6,
-                                                          ),
-                                                          Text(
-                                                            DateFormat('MMM d')
-                                                                .format(
-                                                                  trans.createdAt,
-                                                                ),
-                                                            style: context.ts(
-                                                              10,
-                                                              color: theme
-                                                                  .colorScheme
-                                                                  .onSurfaceVariant,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                const SizedBox(width: kSpacing14),
-                                                AmountText(
-                                                  amountInCents: trans.amount,
-                                                  type: amtType,
-                                                  animate: false,
-                                                  showDecimals: true,
-                                                  style: context.ts(
-                                                    14,
-                                                    fontWeight: FontWeight.w700,
-                                                    color:
-                                                        amtType == AmountType.income
-                                                        ? context
-                                                              .appColors
-                                                              .incomeColor
-                                                        : (amtType ==
-                                                                  AmountType.expense
-                                                              ? context
-                                                                    .appColors
-                                                                    .expenseColor
-                                                              : theme
+                                                            Text(
+                                                              DateFormat(
+                                                                'MMM d',
+                                                              ).format(
+                                                                trans.createdAt,
+                                                              ),
+                                                              style: context.ts(
+                                                                10,
+                                                                color: theme
                                                                     .colorScheme
-                                                                    .onSurfaceVariant),
+                                                                    .onSurfaceVariant,
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ),
-                                                ),
-                                              ],
+                                                  const SizedBox(
+                                                    width: kSpacing14,
+                                                  ),
+                                                  AmountText(
+                                                    amountInCents: trans.amount,
+                                                    type: amtType,
+                                                    animate: false,
+                                                    showDecimals: true,
+                                                    style: context.ts(
+                                                      14,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      color:
+                                                          amtType ==
+                                                              AmountType.income
+                                                          ? context
+                                                                .appColors
+                                                                .incomeColor
+                                                          : (amtType ==
+                                                                    AmountType
+                                                                        .expense
+                                                                ? context
+                                                                      .appColors
+                                                                      .expenseColor
+                                                                : theme
+                                                                      .colorScheme
+                                                                      .onSurfaceVariant),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    );
-                                  },
+                                      );
+                                    },
+                                  ),
+                                );
+                              },
+                              loading: () => const Padding(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: kSpacing8,
                                 ),
-                              );
-                            },
-                            loading: () => const Padding(
-                              padding: EdgeInsets.symmetric(
-                                vertical: kSpacing8,
+                                child: Column(
+                                  children: [
+                                    SkeletonCard(height: 64),
+                                    SizedBox(height: kSpacing8),
+                                    SkeletonCard(height: 64),
+                                    SizedBox(height: kSpacing8),
+                                    SkeletonCard(height: 64),
+                                  ],
+                                ),
                               ),
-                              child: Column(
-                                children: [
-                                  SkeletonCard(height: 64),
-                                  SizedBox(height: kSpacing8),
-                                  SkeletonCard(height: 64),
-                                  SizedBox(height: kSpacing8),
-                                  SkeletonCard(height: 64),
-                                ],
-                              ),
-                            ),
-                            error: (err, _) => ErrorState(
-                              title: 'Failed to load recent activity',
-                              message: err.toString(),
-                              onRetry: () => ref.invalidate(
-                                recentTransactionsStreamProvider,
+                              error: (err, _) => ErrorState(
+                                title: 'Failed to load recent activity',
+                                message: err.toString(),
+                                onRetry: () => ref.invalidate(
+                                  recentTransactionsStreamProvider,
+                                ),
                               ),
                             ),
                           ),
-                        ),
                         ),
                         const SizedBox(height: kSpacing80),
                       ],
@@ -1279,9 +1301,6 @@ class _Inset extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: context.horizontalPadding,
-      child: child,
-    );
+    return Padding(padding: context.horizontalPadding, child: child);
   }
 }

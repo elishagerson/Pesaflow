@@ -16,8 +16,10 @@ class PesaFlowIllustration extends StatelessWidget {
     this.accentColor,
     this.painter,
     this.painterBuilder,
-  }) : assert(painter != null || painterBuilder != null,
-            'Either painter or painterBuilder must be provided');
+  }) : assert(
+         painter != null || painterBuilder != null,
+         'Either painter or painterBuilder must be provided',
+       );
 
   @override
   Widget build(BuildContext context) {

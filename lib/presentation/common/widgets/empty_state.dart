@@ -35,10 +35,12 @@ class EmptyState extends StatelessWidget {
     final theme = Theme.of(context);
     final isCompact = context.isCompactView;
     final effectiveBadgeSize = badgeSize ?? (isCompact ? 64.0 : 76.0);
-    final effectiveIconSize =
-        iconSize > 36 ? (isCompact ? 28.0 : 32.0) : iconSize;
+    final effectiveIconSize = iconSize > 36
+        ? (isCompact ? 28.0 : 32.0)
+        : iconSize;
 
-    final resolvedIllustration = illustration ??
+    final resolvedIllustration =
+        illustration ??
         Semantics(
           excludeSemantics: true,
           child: Container(
@@ -73,7 +75,8 @@ class EmptyState extends StatelessWidget {
           ),
         );
 
-    final resolvedAction = action ??
+    final resolvedAction =
+        action ??
         (actionLabel != null && onAction != null
             ? TactileSpringContainer(
                 onTap: onAction,

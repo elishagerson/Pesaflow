@@ -104,46 +104,49 @@ class IosListRow extends StatelessWidget {
           vertical: kSpacing12,
         ),
         child: Row(
-        children: [
-          if (leading != null) ...[leading!, const SizedBox(width: kSpacing12)],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                DefaultTextStyle.merge(
-                  style: context.ts(
-                    15,
-                    fontWeight: FontWeight.w500,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                  child: title,
-                ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: kSpacing2),
+          children: [
+            if (leading != null) ...[
+              leading!,
+              const SizedBox(width: kSpacing12),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   DefaultTextStyle.merge(
                     style: context.ts(
-                      12,
-                      color: theme.colorScheme.onSurface.withValues(
-                        alpha: 0.55,
-                      ),
+                      15,
+                      fontWeight: FontWeight.w500,
+                      color: theme.colorScheme.onSurface,
                     ),
-                    child: subtitle!,
+                    child: title,
                   ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: kSpacing2),
+                    DefaultTextStyle.merge(
+                      style: context.ts(
+                        12,
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.55,
+                        ),
+                      ),
+                      child: subtitle!,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-          if (trailing != null) ...[
-            const SizedBox(width: kSpacing8),
-            trailing!,
-          ] else if (onTap != null)
-            Icon(
-              PesaFlowIcons.chevronRight,
-              size: 18,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.40),
-            ),
-        ],
-      ),
+            if (trailing != null) ...[
+              const SizedBox(width: kSpacing8),
+              trailing!,
+            ] else if (onTap != null)
+              Icon(
+                PesaFlowIcons.chevronRight,
+                size: 18,
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.40),
+              ),
+          ],
+        ),
       ),
     );
 

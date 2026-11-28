@@ -635,107 +635,99 @@ class _TopSpendingCategoriesCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final categoriesAsync = ref.watch(topCategoriesProvider);
 
-    return             PesaSurface.bleed(
-              fill: theme.colorScheme.surfaceContainerHigh,
-              radius: AppTheme.radiusCard,
-              padding: const EdgeInsets.all(kSpacing20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return PesaSurface.bleed(
+      fill: theme.colorScheme.surfaceContainerHigh,
+      radius: AppTheme.radiusCard,
+      padding: const EdgeInsets.all(kSpacing20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'TOP SPENDING CATEGORIES',
+            style: context.ts(
+              11,
+              color: context.appColors.textMedium,
+              letterSpacing: 1.2,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: kSpacing20),
+          categoriesAsync.when(
+            data: (cats) {
+              if (cats.isEmpty) {
+                return EmptyState(
+                  icon: PesaFlowIcons.budgets,
+                  title: 'No Spending Data Yet',
+                  subtitle:
+                      'Log some transactions to see your category breakdown.',
+                );
+              }
+              final total = cats.fold<int>(0, (s, c) => s + c.amount);
+              final colors = [
+                theme.colorScheme.primary,
+                context.appColors.transferColor,
+                theme.colorScheme.tertiary,
+                theme.colorScheme.secondary,
+                context.appColors.expenseColor,
+              ];
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(
-                    'TOP SPENDING CATEGORIES',
-                    style: context.ts(
-                      11,
-                      color: context.appColors.textMedium,
-                      letterSpacing: 1.2,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: kSpacing20),
-                  categoriesAsync.when(
-                    data: (cats) {
-                      if (cats.isEmpty) {
-                        return EmptyState(
-                          icon: PesaFlowIcons.budgets,
-                          title: 'No Spending Data Yet',
-                          subtitle: 'Log some transactions to see your category breakdown.',
-                        );
-                      }
-                      final total = cats.fold<int>(0, (s, c) => s + c.amount);
-                      final colors = [
-                        theme.colorScheme.primary,
-                        context.appColors.transferColor,
-                        theme.colorScheme.tertiary,
-                        theme.colorScheme.secondary,
-                        context.appColors.expenseColor,
-                      ];
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
+                  StaggeredFadeSlide(
+                    index: 1,
+                    child: SizedBox(
+                      height: 120,
+                      width: 120,
+                      child: Stack(
+                        alignment: Alignment.center,
                         children: [
-                          StaggeredFadeSlide(
-                            index: 1,
-                            child: SizedBox(
-                              height: 120,
-                              width: 120,
-                              child: Stack(
-                                alignment: Alignment.center,
+                          Semantics(
+                            label:
+                                'Spending by category. Total ${CurrencyFormatter.formatCompact(total)}.',
+                            child: PieChart(
+                              PieChartData(
+                                sectionsSpace: 2,
+                                centerSpaceRadius: 36,
+                                sections: List.generate(cats.length, (i) {
+                                  final cat = cats[i];
+                                  final color = i < colors.length
+                                      ? colors[i]
+                                      : hexToColor(cat.categoryColor);
+                                  return PieChartSectionData(
+                                    value: cat.amount.toDouble(),
+                                    gradient: _categoryGradient(color),
+                                    radius: 14,
+                                    showTitle: false,
+                                  );
+                                }),
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            width: 60,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Semantics(
-                                    label:
-                                        'Spending by category. Total ${CurrencyFormatter.formatCompact(total)}.',
-                                    child: PieChart(
-                                      PieChartData(
-                                        sectionsSpace: 2,
-                                        centerSpaceRadius: 36,
-                                        sections: List.generate(cats.length, (
-                                          i,
-                                        ) {
-                                          final cat = cats[i];
-                                          final color = i < colors.length
-                                              ? colors[i]
-                                              : hexToColor(cat.categoryColor);
-                                          return PieChartSectionData(
-                                            value: cat.amount.toDouble(),
-                                            gradient: _categoryGradient(color),
-                                            radius: 14,
-                                            showTitle: false,
-                                          );
-                                        }),
-                                      ),
+                                  Text(
+                                    'SPENT',
+                                    style: context.ts(
+                                      8,
+                                      fontWeight: FontWeight.w700,
+                                      color: theme.colorScheme.onSurface
+                                          .withValues(alpha: 0.4),
+                                      letterSpacing: 1.0,
                                     ),
                                   ),
-                                  SizedBox(
-                                    width: 60,
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Text(
-                                            'SPENT',
-                                            style: context.ts(
-                                              8,
-                                              fontWeight: FontWeight.w700,
-                                              color: theme.colorScheme.onSurface
-                                                  .withValues(alpha: 0.4),
-                                              letterSpacing: 1.0,
-                                            ),
-                                          ),
-                                          const SizedBox(height: kSpacing2),
-                                          Text(
-                                            CurrencyFormatter.formatCompact(
-                                              total,
-                                            ),
-                                            style: AppTheme.getMonospaceStyle(
-                                              context.ts(
-                                                12,
-                                                fontWeight: FontWeight.bold,
-                                                color:
-                                                    theme.colorScheme.onSurface,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                  const SizedBox(height: kSpacing2),
+                                  Text(
+                                    CurrencyFormatter.formatCompact(total),
+                                    style: AppTheme.getMonospaceStyle(
+                                      context.ts(
+                                        12,
+                                        fontWeight: FontWeight.bold,
+                                        color: theme.colorScheme.onSurface,
                                       ),
                                     ),
                                   ),
@@ -743,130 +735,119 @@ class _TopSpendingCategoriesCard extends ConsumerWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: kSpacing20),
-                          Expanded(
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: kSpacing20),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: List.generate(cats.length, (i) {
+                        final cat = cats[i];
+                        final color = i < colors.length
+                            ? colors[i]
+                            : hexToColor(cat.categoryColor);
+                        final pct = total > 0
+                            ? (cat.amount / total * 100).round()
+                            : 0;
+                        final double pctFactor = total > 0
+                            ? (cat.amount / total)
+                            : 0.0;
+
+                        return StaggeredFadeSlide(
+                          index: i,
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: kSpacing10),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: List.generate(cats.length, (i) {
-                                final cat = cats[i];
-                                final color = i < colors.length
-                                    ? colors[i]
-                                    : hexToColor(cat.categoryColor);
-                                final pct = total > 0
-                                    ? (cat.amount / total * 100).round()
-                                    : 0;
-                                final double pctFactor = total > 0
-                                    ? (cat.amount / total)
-                                    : 0.0;
-
-                                return StaggeredFadeSlide(
-                                  index: i,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(
-                                      bottom: kSpacing10,
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
                                       children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                Container(
-                                                  width: 10,
-                                                  height: 4,
-                                                  decoration: BoxDecoration(
-                                                    gradient: _categoryGradient(
-                                                      color,
-                                                    ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          2,
-                                                        ),
-                                                  ),
-                                                ),
-                                                const SizedBox(
-                                                  width: kSpacing8,
-                                                ),
-                                                Text(
-                                                  cat.categoryName,
-                                                  style: context.ts(
-                                                    12,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                ),
-                                              ],
+                                        Container(
+                                          width: 10,
+                                          height: 4,
+                                          decoration: BoxDecoration(
+                                            gradient: _categoryGradient(color),
+                                            borderRadius: BorderRadius.circular(
+                                              2,
                                             ),
-                                            Text(
-                                              '$pct%',
-                                              style: context.ts(
-                                                11,
-                                                fontWeight: FontWeight.bold,
-                                                color:
-                                                    context.appColors.textLow,
-                                              ),
-                                            ),
-                                          ],
+                                          ),
                                         ),
-                                        const SizedBox(height: kSpacing4),
-                                        // Curved progress track
-                                        ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                            AppTheme.radiusPill,
+                                        const SizedBox(width: kSpacing8),
+                                        Text(
+                                          cat.categoryName,
+                                          style: context.ts(
+                                            12,
+                                            fontWeight: FontWeight.w600,
                                           ),
-                                          child: Container(
-                                            height: 5,
-                                            width: double.infinity,
-                                            color: context.appColors.onBgColor
-                                                .withValues(alpha: 0.06),
-                                            child: Align(
-                                              alignment: Alignment.centerLeft,
-                                              child: FractionallySizedBox(
-                                                widthFactor: pctFactor,
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    gradient: _categoryGradient(
-                                                      color,
-                                                    ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          AppTheme.radiusPill,
-                                                        ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ],
                                     ),
+                                    Text(
+                                      '$pct%',
+                                      style: context.ts(
+                                        11,
+                                        fontWeight: FontWeight.bold,
+                                        color: context.appColors.textLow,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: kSpacing4),
+                                // Curved progress track
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusPill,
                                   ),
-                                );
-                              }),
+                                  child: Container(
+                                    height: 5,
+                                    width: double.infinity,
+                                    color: context.appColors.onBgColor
+                                        .withValues(alpha: 0.06),
+                                    child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: FractionallySizedBox(
+                                        widthFactor: pctFactor,
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            gradient: _categoryGradient(color),
+                                            borderRadius: BorderRadius.circular(
+                                              AppTheme.radiusPill,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      );
-                    },
-                    loading: () => const SizedBox(
-                      height: 120,
-                      child: Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    ),
-                    error: (_, _) => const ErrorState(
-                      title: 'Could not load data',
-                      message: 'Please try again in a moment.',
+                        );
+                      }),
                     ),
                   ),
                 ],
-              ),
-            );
+              );
+            },
+            loading: () => const SizedBox(
+              height: 120,
+              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            ),
+            error: (_, _) => const ErrorState(
+              title: 'Could not load data',
+              message: 'Please try again in a moment.',
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -1339,10 +1320,7 @@ class _TrendsTab extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: kSpacing24),
-            const StaggeredFadeSlide(
-              index: 2,
-              child: MonthlyOverviewSection(),
-            ),
+            const StaggeredFadeSlide(index: 2, child: MonthlyOverviewSection()),
             const SizedBox(height: kSpacing24),
             StaggeredFadeSlide(
               index: 3,

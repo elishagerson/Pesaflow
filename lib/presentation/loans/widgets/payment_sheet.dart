@@ -608,7 +608,8 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   onTap: () {
                                     amountController.text =
                                         ThousandsSeparatorInputFormatter.format(
-                                          ((remainingCents * 0.25).round() / 100)
+                                          ((remainingCents * 0.25).round() /
+                                                  100)
                                               .toStringAsFixed(0),
                                         );
                                     amountController
@@ -652,7 +653,8 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   onTap: () {
                                     amountController.text =
                                         ThousandsSeparatorInputFormatter.format(
-                                          ((remainingCents * 0.75).round() / 100)
+                                          ((remainingCents * 0.75).round() /
+                                                  100)
                                               .toStringAsFixed(0),
                                         );
                                     amountController
@@ -672,9 +674,8 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   onTap: () {
                                     amountController.text =
                                         ThousandsSeparatorInputFormatter.format(
-                                          (remainingCents / 100).toStringAsFixed(
-                                            0,
-                                          ),
+                                          (remainingCents / 100)
+                                              .toStringAsFixed(0),
                                         );
                                     amountController
                                         .selection = TextSelection.fromPosition(
@@ -871,7 +872,9 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                                                 : onSurface,
                                                           ),
                                                     ),
-                                                    const SizedBox(height: kSpacing2),
+                                                    const SizedBox(
+                                                      height: kSpacing2,
+                                                    ),
                                                     Row(
                                                       children: [
                                                         Text(
@@ -898,8 +901,10 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                                           Container(
                                                             padding:
                                                                 const EdgeInsets.symmetric(
-                                                                  horizontal: kSpacing6,
-                                                                  vertical: kSpacing2,
+                                                                  horizontal:
+                                                                      kSpacing6,
+                                                                  vertical:
+                                                                      kSpacing2,
                                                                 ),
                                                             decoration: BoxDecoration(
                                                               color: context
@@ -1151,9 +1156,7 @@ Widget _buildAmountField({
             controller: amountController,
             keyboardType: TextInputType.number,
             autofocus: true,
-            inputFormatters: [
-              ThousandsSeparatorInputFormatter(),
-            ],
+            inputFormatters: [ThousandsSeparatorInputFormatter()],
             style: context.ts(
               28,
               fontWeight: FontWeight.bold,

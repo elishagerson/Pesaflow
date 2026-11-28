@@ -411,7 +411,8 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
         AnimatedSize(
           duration: MotionTokens.durationNormal,
           curve: MotionTokens.curveStandard,
-          child: categories
+          child:
+              categories
                   .where((c) => c.id == _selectedCategoryId)
                   .any((c) => c.name.toLowerCase() == 'emergencies')
               ? Padding(
@@ -420,10 +421,14 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                     margin: const EdgeInsets.symmetric(horizontal: kSpacing16),
                     padding: const EdgeInsets.all(kSpacing10),
                     decoration: BoxDecoration(
-                      color: context.appColors.dangerColor.withValues(alpha: 0.08),
+                      color: context.appColors.dangerColor.withValues(
+                        alpha: 0.08,
+                      ),
                       borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
                       border: Border.all(
-                        color: context.appColors.dangerColor.withValues(alpha: 0.25),
+                        color: context.appColors.dangerColor.withValues(
+                          alpha: 0.25,
+                        ),
                       ),
                     ),
                     child: Row(
@@ -863,7 +868,8 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                                     child: Container(
                                                       padding:
                                                           const EdgeInsets.symmetric(
-                                                            horizontal: kSpacing10,
+                                                            horizontal:
+                                                                kSpacing10,
                                                             vertical: kSpacing5,
                                                           ),
                                                       decoration: BoxDecoration(
@@ -918,7 +924,8 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                                   child: Container(
                                                     padding:
                                                         const EdgeInsets.symmetric(
-                                                          horizontal: kSpacing10,
+                                                          horizontal:
+                                                              kSpacing10,
                                                           vertical: kSpacing5,
                                                         ),
                                                     decoration: BoxDecoration(
@@ -1441,54 +1448,56 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                 duration: MotionTokens.durationFast,
                                 opacity: _isSaving ? 0.7 : 1.0,
                                 child: Container(
-                                width: double.infinity,
-                                height: 50,
-                                alignment: Alignment.center,
-                                decoration: ShapeDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      theme.colorScheme.primary,
-                                      theme.colorScheme.primary.withValues(
-                                        alpha: 0.8,
+                                  width: double.infinity,
+                                  height: 50,
+                                  alignment: Alignment.center,
+                                  decoration: ShapeDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        theme.colorScheme.primary,
+                                        theme.colorScheme.primary.withValues(
+                                          alpha: 0.8,
+                                        ),
+                                      ],
+                                    ),
+                                    shape: const SquircleBorder(
+                                      borderRadius: 24.0,
+                                    ),
+                                    shadows: [
+                                      BoxShadow(
+                                        color: theme.colorScheme.primary
+                                            .withValues(alpha: 0.3),
+                                        blurRadius: 12,
+                                        offset: const Offset(0, 4),
                                       ),
                                     ],
                                   ),
-                                  shape: const SquircleBorder(
-                                    borderRadius: 24.0,
+                                  child: AnimatedSwitcher(
+                                    duration: MotionTokens.durationMicro,
+                                    child: _isSaving
+                                        ? SizedBox(
+                                            key: const ValueKey('loading'),
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color:
+                                                  context.appColors.onBgColor,
+                                            ),
+                                          )
+                                        : Text(
+                                            isEditing
+                                                ? 'Update Budget'
+                                                : 'Create Budget',
+                                            key: const ValueKey('label'),
+                                            style: context.ts(
+                                              14,
+                                              fontWeight: FontWeight.bold,
+                                              color:
+                                                  context.appColors.onBgColor,
+                                            ),
+                                          ),
                                   ),
-                                  shadows: [
-                                    BoxShadow(
-                                      color: theme.colorScheme.primary
-                                          .withValues(alpha: 0.3),
-                                      blurRadius: 12,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                  ],
-                                ),
-                                child: AnimatedSwitcher(
-                                  duration: MotionTokens.durationMicro,
-                                  child: _isSaving
-                                      ? SizedBox(
-                                          key: const ValueKey('loading'),
-                                          width: 20,
-                                          height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: context.appColors.onBgColor,
-                                          ),
-                                        )
-                                      : Text(
-                                          isEditing
-                                              ? 'Update Budget'
-                                              : 'Create Budget',
-                                          key: const ValueKey('label'),
-                                          style: context.ts(
-                                            14,
-                                            fontWeight: FontWeight.bold,
-                                            color: context.appColors.onBgColor,
-                                          ),
-                                        ),
-                                ),
                                 ),
                               ),
                             ),

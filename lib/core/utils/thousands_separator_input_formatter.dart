@@ -47,12 +47,12 @@ class ThousandsSeparatorInputFormatter extends TextInputFormatter {
 
     int digitsBeforeCursor = newValue.selection.baseOffset >= 0
         ? newValue.text
-            .substring(
-              0,
-              newValue.selection.baseOffset.clamp(0, newValue.text.length),
-            )
-            .replaceAll(RegExp(r'[^\d]'), '')
-            .length
+              .substring(
+                0,
+                newValue.selection.baseOffset.clamp(0, newValue.text.length),
+              )
+              .replaceAll(RegExp(r'[^\d]'), '')
+              .length
         : digitsOnly.length;
 
     // Handle backspace when the user deletes a comma separator
@@ -62,7 +62,8 @@ class ThousandsSeparatorInputFormatter extends TextInputFormatter {
         digitsBeforeCursor > 0) {
       // Only a comma was removed by backspace: remove the digit before that comma
       final indexToRemove = digitsBeforeCursor - 1;
-      digitsOnly = digitsOnly.substring(0, indexToRemove) +
+      digitsOnly =
+          digitsOnly.substring(0, indexToRemove) +
           digitsOnly.substring(indexToRemove + 1);
       digitsBeforeCursor--;
     }

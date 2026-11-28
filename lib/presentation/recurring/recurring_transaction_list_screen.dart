@@ -831,10 +831,7 @@ class _RecurringTransactionListScreenState
           label: 'Payday',
           badgeCount: incomeCount,
         ),
-        const PesaSegment(
-          value: _RecurringFilter.check,
-          label: 'Check',
-        ),
+        const PesaSegment(value: _RecurringFilter.check, label: 'Check'),
         PesaSegment(
           value: _RecurringFilter.all,
           label: 'All',
@@ -1265,8 +1262,7 @@ class _RecurringTransactionListScreenState
       child: EmptyState(
         icon: PesaFlowIcons.calendar,
         title: 'No Recurring Flows',
-        subtitle:
-            'Add recurring bills, subscriptions, or income\nstreams to track them automatically.',
+        subtitle: 'Add recurring bills, subscriptions, or income\nstreams to track them automatically.',
         actionLabel: context.l10n.add_recurring_flow,
         actionIcon: PesaFlowIcons.add,
         onAction: () => context.push('/recurring/add'),
@@ -1669,8 +1665,9 @@ class _RecurringTransactionListScreenState
             vertical: kSpacing2,
           ),
           decoration: BoxDecoration(
-            color: context.appColors.warningColor
-                .withValues(alpha: context.appColors.badgeFillAlpha),
+            color: context.appColors.warningColor.withValues(
+              alpha: context.appColors.badgeFillAlpha,
+            ),
             borderRadius: BorderRadius.circular(AppTheme.squircleRadius(14)),
           ),
           child: Text(
@@ -1709,9 +1706,10 @@ class _DueItemPulseState extends State<_DueItemPulse>
       vsync: this,
       duration: const Duration(milliseconds: 1600),
     );
-    _opacity = Tween<double>(begin: 1.0, end: 0.88).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _opacity = Tween<double>(
+      begin: 1.0,
+      end: 0.88,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
