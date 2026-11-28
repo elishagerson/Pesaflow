@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
+import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/presentation/common/widgets/amount_text.dart';
 import 'package:pesaflow/presentation/common/widgets/edit_display_name_dialog.dart';
 import 'package:pesaflow/presentation/common/widgets/error_state.dart';
@@ -40,6 +41,7 @@ class DashboardScreen extends ConsumerStatefulWidget {
 
 class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   String? _selectedAccountId;
+  bool _accountsExpanded = false;
   final HomeWidgetCaptureScheduler _homeWidgetCaptureScheduler =
       HomeWidgetCaptureScheduler();
   final ScrollController _scrollController = ScrollController();
@@ -475,193 +477,219 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                 remainingBudget: remainingBudget,
                                 budgetPct: overallPct,
                                 budgetTotal: budgetTotal,
+                                accountsExpanded: _accountsExpanded,
+                                onTap: accounts.isNotEmpty
+                                    ? () => setState(
+                                        () => _accountsExpanded =
+                                            !_accountsExpanded,
+                                      )
+                                    : null,
                               ),
                             );
                           },
                         ),
-                        const SizedBox(height: kSpacing14),
+                        // ── 2b. Recessed Account Tray (tucked behind hero card) ──
+                        ClipRect(
+                          child: AnimatedSize(
+                            duration: context.motionDuration(
+                              MotionTokens.durationNormal,
+                            ),
+                            curve: MotionTokens.curveEntrance,
+                            alignment: Alignment.topCenter,
+                            child: AnimatedSwitcher(
+                              duration: context.motionDuration(
+                                MotionTokens.durationNormal,
+                              ),
+                              switchInCurve: MotionTokens.curveEntrance,
+                              switchOutCurve: MotionTokens.curveExit,
+                              transitionBuilder: (child, animation) {
+                                final slide = Tween<Offset>(
+                                  begin: const Offset(0, -0.4),
+                                  end: Offset.zero,
+                                ).animate(animation);
+                                return SlideTransition(
+                                  position: slide,
+                                  child: FadeTransition(
+                                    opacity: animation,
+                                    child: child,
+                                  ),
+                                );
+                              },
+                              child: !_accountsExpanded || accounts.isEmpty
+                                  ? const SizedBox.shrink(
+                                      key: ValueKey('accounts_collapsed'),
+                                    )
+                                  : Padding(
+                                      key: const ValueKey('accounts_expanded'),
+                                      padding: context.horizontalPadding,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: kSpacing10,
+                                          horizontal: kSpacing10,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: theme
+                                              .colorScheme
+                                              .surfaceContainer,
+                                          borderRadius:
+                                              const BorderRadius.vertical(
+                                                bottom: Radius.circular(
+                                                  AppTheme.radiusCard,
+                                                ),
+                                              ),
+                                          border: Border(
+                                            left: BorderSide(
+                                              color: context.appColors.hairline,
+                                            ),
+                                            right: BorderSide(
+                                              color: context.appColors.hairline,
+                                            ),
+                                            bottom: BorderSide(
+                                              color: context.appColors.hairline,
+                                            ),
+                                          ),
+                                        ),
+                                        child: SizedBox(
+                                          height: 44,
+                                          child: ListView.builder(
+                                            scrollDirection: Axis.horizontal,
+                                            physics:
+                                                const ClampingScrollPhysics(),
+                                            itemCount: accounts.length,
+                                            itemBuilder: (context, index) {
+                                              final account = accounts[index];
+                                              final isSelected =
+                                                  _selectedAccountId ==
+                                                  account.id;
+
+                                              return Padding(
+                                                padding: const EdgeInsets.only(
+                                                  right: kSpacing8,
+                                                ),
+                                                child: TactileSpringContainer(
+                                                  onTap: () {
+                                                    setState(() {
+                                                      _selectedAccountId =
+                                                          isSelected
+                                                          ? null
+                                                          : account.id;
+                                                    });
+                                                  },
+                                                  child: Center(
+                                                    child: Container(
+                                                      padding:
+                                                          const EdgeInsets.symmetric(
+                                                            horizontal:
+                                                                kSpacing12,
+                                                            vertical: kSpacing6,
+                                                          ),
+                                                      decoration: BoxDecoration(
+                                                        color: isSelected
+                                                            ? theme
+                                                                  .colorScheme
+                                                                  .primary
+                                                                  .withValues(
+                                                                    alpha: 0.16,
+                                                                  )
+                                                            : theme
+                                                                  .colorScheme
+                                                                  .surfaceContainerHigh,
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              AppTheme
+                                                                  .radiusPill,
+                                                            ),
+                                                        border: Border.all(
+                                                          color: isSelected
+                                                              ? theme
+                                                                    .colorScheme
+                                                                    .primary
+                                                              : context
+                                                                    .appColors
+                                                                    .hairline,
+                                                          width: isSelected
+                                                              ? 1.2
+                                                              : 0.8,
+                                                        ),
+                                                      ),
+                                                      child: Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Icon(
+                                                            getAccountIcon(
+                                                              account.icon,
+                                                            ),
+                                                            size: 13,
+                                                            color: isSelected
+                                                                ? theme
+                                                                      .colorScheme
+                                                                      .primary
+                                                                : theme
+                                                                      .colorScheme
+                                                                      .onSurface,
+                                                          ),
+                                                          const SizedBox(
+                                                            width: kSpacing6,
+                                                          ),
+                                                          Text(
+                                                            account.name,
+                                                            style: context.ts(
+                                                              11,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              color: isSelected
+                                                                  ? theme
+                                                                        .colorScheme
+                                                                        .primary
+                                                                  : theme
+                                                                        .colorScheme
+                                                                        .onSurface,
+                                                            ),
+                                                          ),
+                                                          const SizedBox(
+                                                            width: kSpacing6,
+                                                          ),
+                                                          Text(
+                                                            _formatCompact(
+                                                              account.balance,
+                                                            ),
+                                                            style: context.ts(
+                                                              10,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w700,
+                                                              tabular: true,
+                                                              color: isSelected
+                                                                  ? theme
+                                                                        .colorScheme
+                                                                        .primary
+                                                                  : theme
+                                                                        .colorScheme
+                                                                        .onSurfaceVariant,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: kSpacing16),
 
                         _Inset(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              // ── 2b. Account Filter Selector ──
-                              if (accounts.isNotEmpty) ...[
-                                SizedBox(
-                                  height: 44,
-                                  child: ListView.builder(
-                                    scrollDirection: Axis.horizontal,
-                                    physics: const ClampingScrollPhysics(),
-                                    itemCount: accounts.length + 1,
-                                    itemBuilder: (context, index) {
-                                      if (index == 0) {
-                                        final isSelected =
-                                            _selectedAccountId == null;
-                                        return Padding(
-                                          padding: const EdgeInsets.only(
-                                            right: kSpacing8,
-                                          ),
-                                          child: TactileSpringContainer(
-                                            onTap: () {
-                                              setState(() {
-                                                _selectedAccountId = null;
-                                              });
-                                            },
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: kSpacing12,
-                                                    vertical: kSpacing6,
-                                                  ),
-                                              decoration: BoxDecoration(
-                                                color: isSelected
-                                                    ? theme.colorScheme.primary
-                                                          .withValues(
-                                                            alpha: 0.16,
-                                                          )
-                                                    : theme
-                                                          .colorScheme
-                                                          .surfaceContainerHigh,
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                      AppTheme.radiusPill,
-                                                    ),
-                                                border: Border.all(
-                                                  color: isSelected
-                                                      ? theme
-                                                            .colorScheme
-                                                            .primary
-                                                      : context
-                                                            .appColors
-                                                            .hairline,
-                                                  width: isSelected ? 1.2 : 0.8,
-                                                ),
-                                              ),
-                                              child: Center(
-                                                child: Text(
-                                                  'All Accounts',
-                                                  style: context.ts(
-                                                    11,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: isSelected
-                                                        ? theme
-                                                              .colorScheme
-                                                              .primary
-                                                        : theme
-                                                              .colorScheme
-                                                              .onSurface,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                      }
-
-                                      final account = accounts[index - 1];
-                                      final isSelected =
-                                          _selectedAccountId == account.id;
-
-                                      return Padding(
-                                        padding: const EdgeInsets.only(
-                                          right: kSpacing8,
-                                        ),
-                                        child: TactileSpringContainer(
-                                          onTap: () {
-                                            setState(() {
-                                              _selectedAccountId = isSelected
-                                                  ? null
-                                                  : account.id;
-                                            });
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: kSpacing10,
-                                              vertical: kSpacing6,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: isSelected
-                                                  ? theme.colorScheme.primary
-                                                        .withValues(alpha: 0.16)
-                                                  : theme
-                                                        .colorScheme
-                                                        .surfaceContainerHigh,
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                    AppTheme.radiusPill,
-                                                  ),
-                                              border: Border.all(
-                                                color: isSelected
-                                                    ? theme.colorScheme.primary
-                                                    : context
-                                                          .appColors
-                                                          .hairline,
-                                                width: isSelected ? 1.2 : 0.8,
-                                              ),
-                                            ),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                  getAccountIcon(account.icon),
-                                                  size: 13,
-                                                  color: isSelected
-                                                      ? theme
-                                                            .colorScheme
-                                                            .primary
-                                                      : theme
-                                                            .colorScheme
-                                                            .onSurface,
-                                                ),
-                                                const SizedBox(
-                                                  width: kSpacing6,
-                                                ),
-                                                Text(
-                                                  account.name,
-                                                  style: context.ts(
-                                                    11,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: isSelected
-                                                        ? theme
-                                                              .colorScheme
-                                                              .primary
-                                                        : theme
-                                                              .colorScheme
-                                                              .onSurface,
-                                                  ),
-                                                ),
-                                                const SizedBox(
-                                                  width: kSpacing6,
-                                                ),
-                                                Text(
-                                                  _formatCompact(
-                                                    account.balance,
-                                                  ),
-                                                  style: context.ts(
-                                                    10,
-                                                    fontWeight: FontWeight.w700,
-                                                    tabular: true,
-                                                    color: isSelected
-                                                        ? theme
-                                                              .colorScheme
-                                                              .primary
-                                                        : theme
-                                                              .colorScheme
-                                                              .onSurfaceVariant,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                                const SizedBox(height: kSpacing16),
-                              ] else ...[
-                                const SizedBox(height: kSpacing8),
-                              ],
 
                               // ── 3. Quick Action Row ──
                               Row(

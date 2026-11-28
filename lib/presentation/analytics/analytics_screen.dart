@@ -979,31 +979,40 @@ class _OverviewTab extends ConsumerWidget {
                                       ),
                                     ),
                                   ),
-                                  Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        'SPENT',
-                                        style: context.ts(
-                                          8,
-                                          fontWeight: FontWeight.w700,
-                                          color: theme.colorScheme.onSurface
-                                              .withValues(alpha: 0.4),
-                                          letterSpacing: 1.0,
-                                        ),
-                                      ),
-                                      const SizedBox(height: kSpacing2),
-                                      Text(
-                                        CurrencyFormatter.formatCompact(total),
-                                        style: AppTheme.getMonospaceStyle(
-                                          context.ts(
-                                            12,
-                                            fontWeight: FontWeight.bold,
-                                            color: theme.colorScheme.onSurface,
+                                  SizedBox(
+                                    width: 60,
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            'SPENT',
+                                            style: context.ts(
+                                              8,
+                                              fontWeight: FontWeight.w700,
+                                              color: theme.colorScheme.onSurface
+                                                  .withValues(alpha: 0.4),
+                                              letterSpacing: 1.0,
+                                            ),
                                           ),
-                                        ),
+                                          const SizedBox(height: kSpacing2),
+                                          Text(
+                                            CurrencyFormatter.formatCompact(
+                                              total,
+                                            ),
+                                            style: AppTheme.getMonospaceStyle(
+                                              context.ts(
+                                                12,
+                                                fontWeight: FontWeight.bold,
+                                                color:
+                                                    theme.colorScheme.onSurface,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ],
+                                    ),
                                   ),
                                 ],
                               ),
