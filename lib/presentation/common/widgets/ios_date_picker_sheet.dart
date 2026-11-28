@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/theme/app_colors_theme.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
+import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/presentation/common/widgets/spring_sheet_route.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
@@ -97,6 +98,7 @@ Future<DateTime?> showIosDatePicker(
                   minimumDate: firstDate,
                   maximumDate: lastDate,
                   onDateTimeChanged: (DateTime newDate) {
+                    PesaHaptics.selection();
                     selectedDate = newDate;
                   },
                 ),

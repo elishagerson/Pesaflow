@@ -70,6 +70,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   static final Map<String, String?> _lastCategoryByType = {};
 
   bool _isEditMode = false;
+  bool _isLoadingExisting = false;
   bool _isSaving = false;
   bool _isDirty = false;
   bool _shakeFields = false;
@@ -90,6 +91,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     });
     _isEditMode = widget.transactionId != null;
     if (_isEditMode) {
+      _isLoadingExisting = true;
       _loadExistingTransaction();
     } else {
       if (widget.initialType != null) {
@@ -181,8 +183,10 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
       _selectedDate = match.transaction.createdAt;
 
       if (!mounted) return;
+      setState(() => _isLoadingExisting = false);
     } catch (e) {
       if (!mounted) return;
+      setState(() => _isLoadingExisting = false);
       CustomToast.show(
         context,
         message: 'Failed to load transaction',
@@ -198,7 +202,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
 
     if (!_formKey.currentState!.validate()) {
       setState(() => _shakeFields = true);
-      Future.delayed(MotionTokens.durationDelayedNav, () {
+      Future.delayed(MotionTokens.durationSlow, () {
         if (mounted) setState(() => _shakeFields = false);
       });
       return;
@@ -918,7 +922,9 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                 ),
                 // TOP HALF: Display & Context
                 Expanded(
-                  child: Column(
+                  child: _isLoadingExisting
+                      ? const Center(child: CircularProgressIndicator())
+                      : Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       // Segmented control
