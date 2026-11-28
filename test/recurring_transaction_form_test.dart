@@ -162,7 +162,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Verify amount
-        expect(find.text('50000'), findsOneWidget);
+        expect(find.text('50,000'), findsOneWidget);
         // Description field
         expect(find.text('LUKU Electricity'), findsWidgets);
         // Projected monthly impact (Tsh 50,000)
@@ -183,17 +183,17 @@ void main() {
         // Tap +25K
         await tester.tap(find.text('+25K'));
         await tester.pumpAndSettle();
-        expect(find.text('25000'), findsOneWidget);
+        expect(find.text('25,000'), findsOneWidget);
 
         // Tap +50K -> total 75000
         await tester.tap(find.text('+50K'));
         await tester.pumpAndSettle();
-        expect(find.text('75000'), findsOneWidget);
+        expect(find.text('75,000'), findsOneWidget);
 
         // Tap Clear (close icon button on amount field)
         await tester.tap(find.byIcon(PesaFlowIcons.close));
         await tester.pumpAndSettle();
-        expect(find.text('75000'), findsNothing);
+        expect(find.text('75,000'), findsNothing);
       },
     );
 

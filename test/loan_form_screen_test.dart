@@ -98,7 +98,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Verify autofilled amount (50,000)
-        expect(find.text('50000'), findsOneWidget);
+        expect(find.text('50,000'), findsOneWidget);
         // Verify lender name autofilled
         expect(find.text('Vodacom M-Pesa'), findsOneWidget);
         // Verify purpose autofilled
@@ -119,17 +119,17 @@ void main() {
         // Tap +50K
         await tester.tap(find.text('+50K'));
         await tester.pumpAndSettle();
-        expect(find.text('50000'), findsOneWidget);
+        expect(find.text('50,000'), findsOneWidget);
 
         // Tap +100K -> total 150000
         await tester.tap(find.text('+100K'));
         await tester.pumpAndSettle();
-        expect(find.text('150000'), findsOneWidget);
+        expect(find.text('150,000'), findsOneWidget);
 
         // Tap Clear
         await tester.tap(find.text('Clear'));
         await tester.pumpAndSettle();
-        expect(find.text('150000'), findsNothing);
+        expect(find.text('150,000'), findsNothing);
       },
     );
 

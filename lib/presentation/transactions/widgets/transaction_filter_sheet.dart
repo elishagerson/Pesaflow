@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
+import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
 import 'package:pesaflow/data/database/app_database.dart';
@@ -23,12 +25,16 @@ Future<void> showTransactionFilterSheet(BuildContext context, WidgetRef ref) {
   final amountMaxInitial = ref.read(transactionAmountMaxProvider);
   final minCtl = TextEditingController(
     text: amountMinInitial != null
-        ? (amountMinInitial / 100).toStringAsFixed(0)
+        ? ThousandsSeparatorInputFormatter.format(
+          (amountMinInitial ~/ 100).toString(),
+        )
         : '',
   );
   final maxCtl = TextEditingController(
     text: amountMaxInitial != null
-        ? (amountMaxInitial / 100).toStringAsFixed(0)
+        ? ThousandsSeparatorInputFormatter.format(
+          (amountMaxInitial ~/ 100).toString(),
+        )
         : '',
   );
 
@@ -177,6 +183,9 @@ class _TransactionFilterSheetContent extends ConsumerWidget {
                           child: TextField(
                             controller: minCtl,
                             keyboardType: TextInputType.number,
+                            inputFormatters: [
+                              ThousandsSeparatorInputFormatter(),
+                            ],
                             decoration: context
                                 .inputDecoration(
                                   labelText: 'Min',
@@ -206,10 +215,13 @@ class _TransactionFilterSheetContent extends ConsumerWidget {
                           child: TextField(
                             controller: maxCtl,
                             keyboardType: TextInputType.number,
+                            inputFormatters: [
+                              ThousandsSeparatorInputFormatter(),
+                            ],
                             decoration: context
                                 .inputDecoration(
                                   labelText: 'Max',
-                                  hintText: '1000000',
+                                  hintText: '1,000,000',
                                   prefixText: 'TSh ',
                                   contentPadding: const EdgeInsets.symmetric(
                                     horizontal: kSpacing12,
@@ -458,26 +470,18 @@ class _TransactionFilterSheetContent extends ConsumerWidget {
                       final maxText = maxCtl.text.trim();
 
                       if (minText.isNotEmpty) {
-                        final parsed = double.tryParse(minText);
-                        if (parsed != null) {
-                          ref
-                              .read(transactionAmountMinProvider.notifier)
-                              .state = (parsed * 100)
-                              .round();
-                        }
+                        final cents = CurrencyFormatter.parseToCents(minText);
+                        ref.read(transactionAmountMinProvider.notifier).state =
+                            cents > 0 ? cents : null;
                       } else {
                         ref.read(transactionAmountMinProvider.notifier).state =
                             null;
                       }
 
                       if (maxText.isNotEmpty) {
-                        final parsed = double.tryParse(maxText);
-                        if (parsed != null) {
-                          ref
-                              .read(transactionAmountMaxProvider.notifier)
-                              .state = (parsed * 100)
-                              .round();
-                        }
+                        final cents = CurrencyFormatter.parseToCents(maxText);
+                        ref.read(transactionAmountMaxProvider.notifier).state =
+                            cents > 0 ? cents : null;
                       } else {
                         ref.read(transactionAmountMaxProvider.notifier).state =
                             null;

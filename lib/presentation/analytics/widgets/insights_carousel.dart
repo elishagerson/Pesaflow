@@ -26,49 +26,69 @@ class _InsightsCarouselState extends ConsumerState<InsightsCarousel> {
         if (insights.isEmpty) {
           return const SizedBox.shrink();
         }
-        // Height follows the content so large system text can grow the cards
-        // instead of being clipped by a fixed 114/176px viewport.
+        // 2-column grid layout that grows naturally with content (even at
+        // large system text scales) and matches heights per row.
         return AnimatedSize(
           duration: MotionTokens.durationNormal,
           curve: Curves.easeInOut,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 114),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              clipBehavior: Clip.none,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (int i = 0; i < insights.length; i++) ...[
-                    if (i > 0) const SizedBox(width: kSpacing10),
-                    MorphingInsightCard(
-                      data: insights[i],
-                      index: i,
-                      expanded: _expandedIndices.contains(i),
-                      onTap: () {
-                        final route = insights[i].route;
-                        if (route != null) {
-                          context.push(route);
-                          return;
-                        }
-                        setState(() {
-                          if (_expandedIndices.contains(i)) {
-                            _expandedIndices.remove(i);
-                          } else {
-                            _expandedIndices.add(i);
-                          }
-                        });
-                      },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (int rowStart = 0; rowStart < insights.length; rowStart += 2) ...[
+                  if (rowStart > 0) const SizedBox(height: kSpacing10),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _buildGridCard(context, insights[rowStart], rowStart),
+                        ),
+                        const SizedBox(width: kSpacing10),
+                        Expanded(
+                          child: rowStart + 1 < insights.length
+                              ? _buildGridCard(
+                                  context,
+                                  insights[rowStart + 1],
+                                  rowStart + 1,
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
           ),
         );
       },
       loading: () => const SizedBox.shrink(),
       error: (e, stack) => const SizedBox.shrink(),
+    );
+  }
+
+  Widget _buildGridCard(BuildContext context, InsightData insight, int index) {
+    return MorphingInsightCard(
+      data: insight,
+      index: index,
+      compactGrid: true,
+      expanded: _expandedIndices.contains(index),
+      onTap: () {
+        final route = insight.route;
+        if (route != null) {
+          context.push(route);
+          return;
+        }
+        setState(() {
+          if (_expandedIndices.contains(index)) {
+            _expandedIndices.remove(index);
+          } else {
+            _expandedIndices.add(index);
+          }
+        });
+      },
     );
   }
 }

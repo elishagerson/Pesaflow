@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
@@ -13,6 +15,9 @@ class MorphingInsightCard extends StatefulWidget {
   final int index;
   final bool? expanded;
   final VoidCallback? onTap;
+  final double? width;
+  final EdgeInsetsGeometry? margin;
+  final bool compactGrid;
 
   const MorphingInsightCard({
     super.key,
@@ -20,6 +25,9 @@ class MorphingInsightCard extends StatefulWidget {
     this.index = 0,
     this.expanded,
     this.onTap,
+    this.width,
+    this.margin,
+    this.compactGrid = false,
   });
 
   @override
@@ -57,16 +65,21 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
   }
 
   bool _counterStarted = false;
+  Timer? _counterTimer;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_counterStarted) {
       _counterStarted = true;
-      if (context.isReducedMotion) {
-        _counterController.value = 1.0;
+      if (context.isReducedMotion || widget.index == 0) {
+        if (context.isReducedMotion) {
+          _counterController.value = 1.0;
+        } else {
+          _counterController.forward();
+        }
       } else {
-        Future.delayed(Duration(milliseconds: widget.index * 80), () {
+        _counterTimer = Timer(Duration(milliseconds: widget.index * 80), () {
           if (mounted) _counterController.forward();
         });
       }
@@ -96,6 +109,7 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
 
   @override
   void dispose() {
+    _counterTimer?.cancel();
     _expandController.dispose();
     _counterController.dispose();
     super.dispose();
@@ -140,8 +154,12 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
           final glowOpacity = 0.08 + _expandAnimation.value * 0.12;
 
           return Container(
-            width: 280,
-            margin: const EdgeInsets.only(right: kSpacing12),
+            width: widget.width ?? (widget.compactGrid ? double.infinity : 280),
+            margin:
+                widget.margin ??
+                (widget.compactGrid
+                    ? EdgeInsets.zero
+                    : const EdgeInsets.only(right: kSpacing12)),
             decoration: BoxDecoration(
               color: context.appColors.surfaceHigh,
               borderRadius: BorderRadius.circular(AppTheme.radiusCard),
@@ -178,75 +196,142 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.all(kSpacing16),
+                    padding: EdgeInsets.all(
+                      widget.compactGrid ? kSpacing14 : kSpacing16,
+                    ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(kSpacing6),
-                              decoration: BoxDecoration(
-                                color: color.withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(
-                                  AppTheme.radiusSmall,
-                                ),
-                              ),
-                              child: PulseIcon(
-                                icon: widget.data.icon,
-                                color: color,
-                                size: 18,
-                              ),
-                            ),
-                            const SizedBox(width: kSpacing8),
-                            Expanded(
-                              child: Text(
-                                widget.data.title,
-                                style: context.ts(
-                                  14,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            // Severity badge
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: kSpacing6,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color: _severityColor(severity)
-                                    .withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(
-                                  AppTheme.radiusSmall,
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    _severityIcon(severity),
-                                    size: 10,
-                                    color: _severityColor(severity),
+                        if (widget.compactGrid) ...[
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(kSpacing6),
+                                decoration: BoxDecoration(
+                                  color: color.withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusSmall,
                                   ),
-                                  const SizedBox(width: kSpacing4),
-                                  Text(
-                                    _severityLabel(severity),
-                                    style: context.ts(
-                                      9,
-                                      fontWeight: FontWeight.w700,
+                                ),
+                                child: PulseIcon(
+                                  icon: widget.data.icon,
+                                  color: color,
+                                  size: 18,
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: kSpacing6,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: _severityColor(severity)
+                                      .withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusSmall,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      _severityIcon(severity),
+                                      size: 10,
                                       color: _severityColor(severity),
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(width: kSpacing4),
+                                    Text(
+                                      _severityLabel(severity),
+                                      style: context.ts(
+                                        9,
+                                        fontWeight: FontWeight.w700,
+                                        color: _severityColor(severity),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
+                            ],
+                          ),
+                          const SizedBox(height: kSpacing10),
+                          Text(
+                            widget.data.title,
+                            style: context.ts(
+                              14,
+                              fontWeight: FontWeight.w700,
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: kSpacing8),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: kSpacing4),
+                        ] else ...[
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(kSpacing6),
+                                decoration: BoxDecoration(
+                                  color: color.withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusSmall,
+                                  ),
+                                ),
+                                child: PulseIcon(
+                                  icon: widget.data.icon,
+                                  color: color,
+                                  size: 18,
+                                ),
+                              ),
+                              const SizedBox(width: kSpacing8),
+                              Expanded(
+                                child: Text(
+                                  widget.data.title,
+                                  style: context.ts(
+                                    14,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              // Severity badge
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: kSpacing6,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: _severityColor(severity)
+                                      .withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusSmall,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      _severityIcon(severity),
+                                      size: 10,
+                                      color: _severityColor(severity),
+                                    ),
+                                    const SizedBox(width: kSpacing4),
+                                    Text(
+                                      _severityLabel(severity),
+                                      style: context.ts(
+                                        9,
+                                        fontWeight: FontWeight.w700,
+                                        color: _severityColor(severity),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: kSpacing8),
+                        ],
                         AnimatedSize(
                           duration: MotionTokens.durationEntrance,
                           curve: MotionTokens.curveEntrance,
@@ -256,7 +341,7 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
                               Text(
                                 widget.data.subtitle,
                                 style: context.ts(
-                                  13,
+                                  widget.compactGrid ? 12 : 13,
                                   color: theme.colorScheme.onSurface.withValues(
                                     alpha: 0.7,
                                   ),
@@ -264,8 +349,6 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
                                 maxLines: _expanded ? 5 : 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                              // Hardcoded detail rows removed: they were identical for every
-                              // insight type and misled users. Navigation is handled by onTap.
                             ],
                           ),
                         ),

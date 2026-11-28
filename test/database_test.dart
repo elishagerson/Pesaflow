@@ -8,24 +8,23 @@ import 'package:pesaflow/data/database/daos/transaction_dao.dart';
 import 'package:pesaflow/data/database/daos/tracker_dao.dart';
 
 void main() {
-  late AppDatabase database;
-  late AccountDao accountDao;
-  late CategoryDao categoryDao;
-  late TransactionDao transactionDao;
-
-  setUp(() {
-    // Open in-memory SQLite connection for testing
-    database = AppDatabase(NativeDatabase.memory());
-    accountDao = AccountDao(database);
-    categoryDao = CategoryDao(database);
-    transactionDao = TransactionDao(database);
-  });
-
-  tearDown(() async {
-    await database.close();
-  });
-
   group('Drift Local Database & DAOs Verification', () {
+    late AppDatabase database;
+    late AccountDao accountDao;
+    late CategoryDao categoryDao;
+    late TransactionDao transactionDao;
+
+    setUp(() {
+      // Open in-memory SQLite connection for testing
+      database = AppDatabase(NativeDatabase.memory());
+      accountDao = AccountDao(database);
+      categoryDao = CategoryDao(database);
+      transactionDao = TransactionDao(database);
+    });
+
+    tearDown(() async {
+      await database.close();
+    });
     test('Default tracker "Personal" is seeded on creation', () async {
       final list = await database.select(database.trackers).get();
       expect(list.length, 1);
