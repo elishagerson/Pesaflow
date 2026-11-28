@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
+import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/presentation/common/widgets/amount_text.dart';
 import 'package:pesaflow/presentation/common/widgets/edit_display_name_dialog.dart';
@@ -227,6 +228,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 color: theme.colorScheme.primary,
                 backgroundColor: theme.colorScheme.surface,
                 onRefresh: () async {
+                  PesaHaptics.light();
                   ref.invalidate(monthlyTotalsProvider);
                   ref.invalidate(netWorthProvider);
                   ref.invalidate(accountsStreamProvider);
@@ -872,6 +874,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                       onTap: () => context.push(
                                         '/transactions/${trans.id}',
                                       ),
+                                      highlightOnly: true,
+                                      selectedColor: theme.colorScheme.onSurface,
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: kSpacing16,

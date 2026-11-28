@@ -6,6 +6,7 @@ import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/presentation/common/widgets/pesa_surface.dart';
+import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
 
 class DashboardBalanceHeader extends StatefulWidget {
   final int balance;
@@ -206,32 +207,22 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
                   Semantics(
                     button: true,
                     label: _isHidden ? 'Show balance' : 'Hide balance',
-                    child: InkWell(
+                    child: TactileSpringContainer(
                       onTap: () {
-                        PesaHaptics.light();
                         setState(() {
                           _isHidden = !_isHidden;
                         });
                       },
-                      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          minWidth: 48,
-                          minHeight: 48,
-                        ),
-                        child: Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(kSpacing6),
-                            child: Icon(
-                              _isHidden
-                                  ? PesaFlowIcons.visibilityOff
-                                  : PesaFlowIcons.visibility,
-                              color: theme.colorScheme.onSurface.withValues(
-                                alpha: 0.55,
-                              ),
-                              size: 18,
-                            ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(kSpacing6),
+                        child: Icon(
+                          _isHidden
+                              ? PesaFlowIcons.visibilityOff
+                              : PesaFlowIcons.visibility,
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.55,
                           ),
+                          size: 18,
                         ),
                       ),
                     ),

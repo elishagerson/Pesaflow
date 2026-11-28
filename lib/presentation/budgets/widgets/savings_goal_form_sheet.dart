@@ -493,45 +493,54 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                               ),
                             ],
                           ),
-                          if (paceInsight.isNotEmpty) ...[
-                            const SizedBox(height: kSpacing12),
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 7,
-                              ),
-                              decoration: BoxDecoration(
-                                color: themeCol.withValues(alpha: 0.08),
-                                borderRadius: BorderRadius.circular(
-                                  AppTheme.radiusCompact,
-                                ),
-                                border: Border.all(
-                                  color: themeCol.withValues(alpha: 0.15),
-                                ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    PesaFlowIcons.income,
-                                    size: 13,
-                                    color: themeCol,
-                                  ),
-                                  const SizedBox(width: kSpacing6),
-                                  Expanded(
-                                    child: Text(
-                                      paceInsight,
-                                      style: context.ts(
-                                        11,
-                                        fontWeight: FontWeight.w600,
-                                        color: theme.colorScheme.onSurface,
+                          AnimatedSize(
+                            duration: MotionTokens.durationNormal,
+                            curve: MotionTokens.curveStandard,
+                            child: paceInsight.isNotEmpty
+                                ? Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: kSpacing12,
+                                    ),
+                                    child: Container(
+                                      width: double.infinity,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: kSpacing10,
+                                        vertical: kSpacing6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: themeCol.withValues(alpha: 0.08),
+                                        borderRadius: BorderRadius.circular(
+                                          AppTheme.radiusCompact,
+                                        ),
+                                        border: Border.all(
+                                          color: themeCol.withValues(alpha: 0.15),
+                                        ),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            PesaFlowIcons.income,
+                                            size: 13,
+                                            color: themeCol,
+                                          ),
+                                          const SizedBox(width: kSpacing6),
+                                          Expanded(
+                                            child: Text(
+                                              paceInsight,
+                                              style: context.ts(
+                                                11,
+                                                fontWeight: FontWeight.w600,
+                                                color:
+                                                    theme.colorScheme.onSurface,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
                         ],
                       ),
                     ),
@@ -1110,37 +1119,42 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                               ),
                             ],
                           ),
-                          child: _isLoading
-                              ? SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color:
-                                        ThemeData.estimateBrightnessForColor(
-                                              themeCol,
-                                            ) ==
-                                            Brightness.dark
-                                        ? Colors.white
-                                        : Colors.black,
+                          child: AnimatedSwitcher(
+                            duration: MotionTokens.durationMicro,
+                            child: _isLoading
+                                ? SizedBox(
+                                    key: const ValueKey('loading'),
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color:
+                                          ThemeData.estimateBrightnessForColor(
+                                                themeCol,
+                                              ) ==
+                                              Brightness.dark
+                                          ? Colors.white
+                                          : Colors.black,
+                                    ),
+                                  )
+                                : Text(
+                                    isEditing
+                                        ? 'Update Savings Goal'
+                                        : 'Create Savings Goal',
+                                    key: const ValueKey('label'),
+                                    style: context.ts(
+                                      15,
+                                      fontWeight: FontWeight.w700,
+                                      color:
+                                          ThemeData.estimateBrightnessForColor(
+                                                themeCol,
+                                              ) ==
+                                              Brightness.dark
+                                          ? Colors.white
+                                          : Colors.black,
+                                    ),
                                   ),
-                                )
-                              : Text(
-                                  isEditing
-                                      ? 'Update Savings Goal'
-                                      : 'Create Savings Goal',
-                                  style: context.ts(
-                                    15,
-                                    fontWeight: FontWeight.w700,
-                                    color:
-                                        ThemeData.estimateBrightnessForColor(
-                                              themeCol,
-                                            ) ==
-                                            Brightness.dark
-                                        ? Colors.white
-                                        : Colors.black,
-                                  ),
-                                ),
+                          ),
                         ),
                       ),
                     ),

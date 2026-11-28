@@ -543,78 +543,108 @@ class _SavingsGoalDetailSheetState
                                           ],
                                         ),
                                       ),
-                                      if (_deductFromWallet) ...[
-                                        Divider(
-                                          height: 0.5,
-                                          thickness: 0.5,
-                                          color: onSurface.withValues(
-                                            alpha: 0.07,
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                            vertical: 8,
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              Icon(
-                                                PesaFlowIcons.wallet,
-                                                size: 18,
-                                                color: onSurface.withValues(
-                                                  alpha: 0.38,
-                                                ),
-                                              ),
-                                              const SizedBox(width: kSpacing10),
-                                              Expanded(
-                                                child: Text(
-                                                  'Source Account',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodyMedium!
-                                                      .copyWith(
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                ),
-                                              ),
-                                              DropdownButton<String>(
-                                                value: _selectedAccountId,
-                                                dropdownColor:
-                                                    theme.colorScheme.surface,
-                                                underline: const SizedBox(),
-                                                icon: Icon(
-                                                  PesaFlowIcons.chevronDown,
-                                                  size: 20,
-                                                  color: onSurface.withValues(
-                                                    alpha: 0.5,
-                                                  ),
-                                                ),
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .titleSmall!
-                                                    .copyWith(color: onSurface),
-                                                items: accounts.map((acc) {
-                                                  return DropdownMenuItem<
-                                                    String
-                                                  >(
-                                                    value: acc.id,
-                                                    child: Text(
-                                                      '${acc.name} (${CurrencyFormatter.formatCents(acc.balance)})',
+                                      AnimatedSize(
+                                        duration: MotionTokens.durationNormal,
+                                        curve: MotionTokens.curveStandard,
+                                        child: _deductFromWallet
+                                            ? Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Divider(
+                                                    height: 0.5,
+                                                    thickness: 0.5,
+                                                    color: onSurface.withValues(
+                                                      alpha: 0.07,
                                                     ),
-                                                  );
-                                                }).toList(),
-                                                onChanged: (v) {
-                                                  PesaHaptics.selection();
-                                                  setModalState(() {
-                                                    _selectedAccountId = v;
-                                                  });
-                                                },
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
+                                                  ),
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal:
+                                                              kSpacing16,
+                                                          vertical: kSpacing8,
+                                                        ),
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(
+                                                          PesaFlowIcons.wallet,
+                                                          size: 18,
+                                                          color: onSurface
+                                                              .withValues(
+                                                                alpha: 0.38,
+                                                              ),
+                                                        ),
+                                                        const SizedBox(
+                                                          width: kSpacing10,
+                                                        ),
+                                                        Expanded(
+                                                          child: Text(
+                                                            'Source Account',
+                                                            style:
+                                                                Theme.of(
+                                                                      context,
+                                                                    )
+                                                                    .textTheme
+                                                                    .bodyMedium!
+                                                                    .copyWith(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500,
+                                                                    ),
+                                                          ),
+                                                        ),
+                                                        DropdownButton<String>(
+                                                          value:
+                                                              _selectedAccountId,
+                                                          dropdownColor: theme
+                                                              .colorScheme
+                                                              .surface,
+                                                          underline:
+                                                              const SizedBox(),
+                                                          icon: Icon(
+                                                            PesaFlowIcons
+                                                                .chevronDown,
+                                                            size: 20,
+                                                            color: onSurface
+                                                                .withValues(
+                                                                  alpha: 0.5,
+                                                                ),
+                                                          ),
+                                                          style:
+                                                              Theme.of(context)
+                                                                  .textTheme
+                                                                  .titleSmall!
+                                                                  .copyWith(
+                                                                    color:
+                                                                        onSurface,
+                                                                  ),
+                                                          items: accounts.map((
+                                                            acc,
+                                                          ) {
+                                                            return DropdownMenuItem<
+                                                              String
+                                                            >(
+                                                              value: acc.id,
+                                                              child: Text(
+                                                                '${acc.name} (${CurrencyFormatter.formatCents(acc.balance)})',
+                                                              ),
+                                                            );
+                                                          }).toList(),
+                                                          onChanged: (v) {
+                                                            PesaHaptics.selection();
+                                                            setModalState(() {
+                                                              _selectedAccountId =
+                                                                  v;
+                                                            });
+                                                          },
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ],
+                                              )
+                                            : const SizedBox.shrink(),
+                                      ),
                                     ],
                                   ),
                                 ),
