@@ -17,14 +17,14 @@ class PesaFlowIcons {
   static const IconData savings = Icons.savings_rounded;
   static const IconData loans = Icons.account_balance_rounded;
   static const IconData subscriptions = Icons.repeat_rounded;
-  static const IconData settings = Icons.tune_rounded;
+  static const IconData settings = Icons.settings_rounded;
   static const IconData analytics = Icons.leaderboard_rounded;
 
   // Actions
   static const IconData add = Icons.add_circle_rounded;
   static const IconData edit = Icons.edit_rounded;
   static const IconData delete = Icons.delete_rounded;
-  static const IconData close = Icons.close;
+  static const IconData close = Icons.close_rounded;
   static const IconData back = Icons.arrow_back_rounded;
   static const IconData more = Icons.more_horiz_rounded;
   static const IconData search = Icons.search_rounded;

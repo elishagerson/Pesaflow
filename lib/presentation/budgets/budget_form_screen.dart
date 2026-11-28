@@ -749,8 +749,14 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                   categoriesAsync.when(
                                     data: (cats) =>
                                         _buildCategorySelector(cats, theme),
-                                    loading: () =>
-                                        const LinearProgressIndicator(),
+                                    loading: () => const SizedBox(
+                                      height: 48,
+                                      child: Center(
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                        ),
+                                      ),
+                                    ),
                                     error: (e, _) => ErrorState(
                                       title: 'Could not load categories',
                                       message: '$e',
