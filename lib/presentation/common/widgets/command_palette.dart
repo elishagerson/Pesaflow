@@ -457,6 +457,7 @@ class _CommandPaletteState extends ConsumerState<CommandPalette> {
                               )
                             else if (query.isNotEmpty)
                               GestureDetector(
+                                behavior: HitTestBehavior.opaque,
                                 onTap: () {
                                   _searchController.clear();
                                   ref
@@ -464,21 +465,30 @@ class _CommandPaletteState extends ConsumerState<CommandPalette> {
                                       .clear();
                                   setState(() => _selectedIndex = 0);
                                 },
-                                child: Container(
-                                  padding: const EdgeInsets.all(kSpacing4),
-                                  decoration: BoxDecoration(
-                                    color: theme
-                                        .colorScheme
-                                        .surfaceContainerHighest
-                                        .withValues(alpha: 0.6),
-                                    borderRadius: BorderRadius.circular(
-                                      AppTheme.squircleRadius(22),
-                                    ),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minWidth: 44,
+                                    minHeight: 44,
                                   ),
-                                  child: Icon(
-                                    PesaFlowIcons.close,
-                                    size: 14,
-                                    color: theme.colorScheme.onSurfaceVariant,
+                                  child: Center(
+                                    child: Container(
+                                      padding: const EdgeInsets.all(kSpacing4),
+                                      decoration: BoxDecoration(
+                                        color: theme
+                                            .colorScheme
+                                            .surfaceContainerHighest
+                                            .withValues(alpha: 0.6),
+                                        borderRadius: BorderRadius.circular(
+                                          AppTheme.squircleRadius(22),
+                                        ),
+                                      ),
+                                      child: Icon(
+                                        PesaFlowIcons.close,
+                                        size: 14,
+                                        color:
+                                            theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               )
