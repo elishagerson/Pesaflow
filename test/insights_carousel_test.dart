@@ -77,4 +77,38 @@ void main() {
       expect(carouselSize.height, greaterThanOrEqualTo(114));
     },
   );
+
+  testWidgets(
+    'InsightsCarousel lays out cleanly inside unbounded vertical ScrollView',
+    (WidgetTester tester) async {
+      final insights = [
+        const InsightData(
+          title: 'Spending Insight',
+          subtitle: 'Works inside a Column inside SingleChildScrollView',
+          icon: Icons.fastfood,
+          color: Colors.orange,
+        ),
+      ];
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            dynamicInsightsProvider.overrideWith((ref) async => insights),
+          ],
+          child: const MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Column(children: [InsightsCarousel()]),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(find.text('Spending Insight'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

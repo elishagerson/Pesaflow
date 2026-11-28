@@ -16,6 +16,7 @@ import 'package:pesaflow/data/repositories/recurring_transaction_repository.dart
 import 'package:pesaflow/data/repositories/transaction_repository.dart';
 import 'package:pesaflow/presentation/common/widgets/spring_sheet_route.dart';
 import 'package:pesaflow/presentation/common/widgets/custom_toast.dart';
+import 'package:pesaflow/presentation/state/state_providers.dart';
 import 'package:go_router/go_router.dart';
 
 Future<void> showMarkRecurringPaymentSheet({
@@ -478,7 +479,9 @@ Future<void> showMarkRecurringPaymentSheet({
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Deduct from $accountName',
+                                        recurring.type.toLowerCase() == 'income'
+                                            ? 'Add to $accountName'
+                                            : 'Deduct from $accountName',
                                         style: context.ts(
                                           14,
                                           fontWeight: FontWeight.w600,
@@ -487,7 +490,10 @@ Future<void> showMarkRecurringPaymentSheet({
                                       const SizedBox(height: kSpacing2),
                                       Text(
                                         deductBalance
-                                            ? 'Records regular transaction and reduces account balance'
+                                            ? (recurring.type.toLowerCase() ==
+                                                      'income'
+                                                  ? 'Records income transaction and increases account balance'
+                                                  : 'Records regular transaction and reduces account balance')
                                             : 'Marks cycle without modifying account balance',
                                         style: context.ts(
                                           11,
@@ -534,7 +540,6 @@ Future<void> showMarkRecurringPaymentSheet({
                               onPressed: isProcessing || amountCents <= 0
                                   ? null
                                   : () async {
-                                      PesaHaptics.success();
                                       setSheetState(() => isProcessing = true);
                                       try {
                                         await _confirmMarkPaid(
@@ -567,7 +572,9 @@ Future<void> showMarkRecurringPaymentSheet({
                                 isProcessing
                                     ? 'Processing…'
                                     : amountCents > 0
-                                    ? 'Confirm Payment of ${CurrencyFormatter.formatCents(amountCents)}'
+                                    ? (recurring.type.toLowerCase() == 'income'
+                                          ? 'Confirm Receipt of ${CurrencyFormatter.formatCents(amountCents)}'
+                                          : 'Confirm Payment of ${CurrencyFormatter.formatCents(amountCents)}')
                                     : 'Enter an amount',
                               ),
                             ),
@@ -607,15 +614,28 @@ Future<void> _confirmMarkPaid({
   required int amountCents,
 }) async {
   final now = DateTime.now();
+  final resolvedTrackerId =
+      recurring.trackerId ?? ref.read(activeTrackerIdProvider);
+
+  String resolvedCategoryId = recurring.categoryId ?? '';
+  if (resolvedCategoryId.isEmpty) {
+    final categories = await ref.read(categoriesFutureProvider.future);
+    final match = categories
+        .where((c) => c.type.toLowerCase() == recurring.type.toLowerCase())
+        .firstOrNull;
+    resolvedCategoryId =
+        match?.id ?? (categories.isNotEmpty ? categories.first.id : '');
+  }
+
   final transaction = Transaction(
     id: const Uuid().v4(),
     accountId: recurring.accountId,
-    categoryId: recurring.categoryId ?? '',
+    categoryId: resolvedCategoryId,
     amount: amountCents,
     type: recurring.type,
     description: recurring.description ?? 'Recurring ${recurring.type}',
     source: 'manual',
-    trackerId: recurring.id,
+    trackerId: resolvedTrackerId,
     createdAt: now,
     updatedAt: now,
   );
@@ -628,11 +648,15 @@ Future<void> _confirmMarkPaid({
     deductBalance: deductBalance,
   );
 
+  ref.invalidate(monthlyTotalsProvider);
+  ref.invalidate(budgetProgressProvider);
+
   if (context.mounted) {
-    PesaHaptics.success();
     CustomToast.show(
       context,
-      message: 'Payment recorded',
+      message: recurring.type.toLowerCase() == 'income'
+          ? 'Payday settled & recorded'
+          : 'Bill payment recorded',
       type: ToastType.success,
     );
   }

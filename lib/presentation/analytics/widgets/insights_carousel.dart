@@ -33,37 +33,36 @@ class _InsightsCarouselState extends ConsumerState<InsightsCarousel> {
           curve: Curves.easeInOut,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 114),
-            child: ListView.separated(
-              shrinkWrap: true,
+            child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,
-              itemCount: insights.length,
-              separatorBuilder: (_, _) => const SizedBox(width: kSpacing10),
-              itemBuilder: (_, i) {
-                final isExpanded = _expandedIndices.contains(i);
-                return Align(
-                  alignment: Alignment.topCenter,
-                  child: MorphingInsightCard(
-                    data: insights[i],
-                    index: i,
-                    expanded: isExpanded,
-                    onTap: () {
-                      final route = insights[i].route;
-                      if (route != null) {
-                        context.push(route);
-                        return;
-                      }
-                      setState(() {
-                        if (isExpanded) {
-                          _expandedIndices.remove(i);
-                        } else {
-                          _expandedIndices.add(i);
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (int i = 0; i < insights.length; i++) ...[
+                    if (i > 0) const SizedBox(width: kSpacing10),
+                    MorphingInsightCard(
+                      data: insights[i],
+                      index: i,
+                      expanded: _expandedIndices.contains(i),
+                      onTap: () {
+                        final route = insights[i].route;
+                        if (route != null) {
+                          context.push(route);
+                          return;
                         }
-                      });
-                    },
-                  ),
-                );
-              },
+                        setState(() {
+                          if (_expandedIndices.contains(i)) {
+                            _expandedIndices.remove(i);
+                          } else {
+                            _expandedIndices.add(i);
+                          }
+                        });
+                      },
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         );

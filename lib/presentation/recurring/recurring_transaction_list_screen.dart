@@ -1550,7 +1550,7 @@ class _RecurringTransactionListScreenState
                             ),
                             const SizedBox(width: kSpacing6),
                             Text(
-                              'Mark Paid',
+                              isExpense ? 'Mark Paid' : 'Settle Payday',
                               style: context.ts(
                                 11,
                                 fontWeight: FontWeight.w700,

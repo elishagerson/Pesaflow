@@ -31,19 +31,6 @@ class SkeletonCrossfade extends StatelessWidget {
       duration: MotionTokens.durationNormal,
       switchInCurve: MotionTokens.curveEntrance,
       switchOutCurve: MotionTokens.curveExit,
-      transitionBuilder: (child, animation) {
-        final isContent = child.key != const ValueKey('skeleton');
-        if (isContent) {
-          return FadeTransition(
-            opacity: animation,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.99, end: 1.0).animate(animation),
-              child: child,
-            ),
-          );
-        }
-        return FadeTransition(opacity: animation, child: child);
-      },
       child: isLoading
           ? KeyedSubtree(key: const ValueKey('skeleton'), child: skeleton)
           : KeyedSubtree(key: const ValueKey('content'), child: child),
