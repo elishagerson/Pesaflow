@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
@@ -137,7 +138,9 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
         _nameController.text = widget.prefillName!;
       }
       if (widget.prefillTargetCents != null && widget.prefillTargetCents! > 0) {
-        _amountController.text = (widget.prefillTargetCents! ~/ 100).toString();
+        _amountController.text = ThousandsSeparatorInputFormatter.format(
+          (widget.prefillTargetCents! ~/ 100).toString(),
+        );
       }
     }
   }
@@ -161,7 +164,9 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
     if (goal != null && mounted) {
       setState(() {
         _nameController.text = goal.name;
-        _amountController.text = (goal.targetAmount ~/ 100).toString();
+        _amountController.text = ThousandsSeparatorInputFormatter.format(
+          (goal.targetAmount ~/ 100).toString(),
+        );
         _selectedColor = goal.color;
         _selectedIcon = goal.icon;
         _selectedDate = goal.targetDate;
@@ -175,7 +180,9 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
       _nameController.text = preset['title'] as String;
       _selectedIcon = preset['icon'] as String;
       _selectedColor = preset['color'] as String;
-      _amountController.text = preset['amount'] as String;
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        preset['amount'] as String,
+      );
       _selectedDate = DateTime.now().add(Duration(days: preset['days'] as int));
     });
   }
@@ -186,7 +193,9 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
     final curTsh = curCents ~/ 100;
     final newTsh = curTsh + addTsh;
     setState(() {
-      _amountController.text = newTsh.toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        newTsh.toString(),
+      );
     });
   }
 
@@ -662,7 +671,7 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
                                   controller: _amountController,
                                   keyboardType: TextInputType.number,
                                   inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
+                                    ThousandsSeparatorInputFormatter(),
                                   ],
                                   style: context.ts(
                                     16,
