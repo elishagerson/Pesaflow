@@ -856,15 +856,34 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                   ),
                                   child: Column(
                                     children: [
-                                      Icon(
-                                        PesaFlowIcons.transactions,
-                                        size: 32,
-                                        color: theme
-                                            .colorScheme
-                                            .onSurfaceVariant
-                                            .withValues(alpha: 0.4),
+                                      Container(
+                                        width: 44,
+                                        height: 44,
+                                        decoration: BoxDecoration(
+                                          color: theme
+                                              .colorScheme
+                                              .surfaceContainerHighest
+                                              .withValues(alpha: 0.5),
+                                          borderRadius: BorderRadius.circular(
+                                            AppTheme.squircleRadius(44),
+                                          ),
+                                          border: Border.all(
+                                            color: context.appColors.hairline,
+                                            width: 0.8,
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: Icon(
+                                            PesaFlowIcons.transactions,
+                                            size: 20,
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant
+                                                .withValues(alpha: 0.7),
+                                          ),
+                                        ),
                                       ),
-                                      const SizedBox(height: kSpacing8),
+                                      const SizedBox(height: kSpacing10),
                                       Text(
                                         _selectedAccountId != null
                                             ? 'No transactions for this account'
@@ -918,145 +937,151 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                       ),
                                       highlightOnly: true,
                                       selectedColor: theme.colorScheme.onSurface,
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: kSpacing16,
-                                          vertical: kSpacing12,
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Container(
-                                              width: 38,
-                                              height: 38,
-                                              decoration: BoxDecoration(
-                                                color: catColor.withValues(
-                                                  alpha: context
-                                                      .appColors
-                                                      .badgeFillAlpha,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(
-                                                      AppTheme.squircleRadius(
-                                                        38,
-                                                      ),
-                                                    ),
-                                                border: Border.all(
-                                                  color: catColor.withValues(
-                                                    alpha: context
-                                                        .appColors
-                                                        .badgeBorderAlpha,
-                                                  ),
-                                                  width: 1,
-                                                ),
-                                              ),
-                                              alignment: Alignment.center,
-                                              child: Icon(
-                                                getCategoryIcon(
-                                                  item.category.icon,
-                                                ),
-                                                color: catColor,
-                                                size: 18,
-                                              ),
+                                      child: Hero(
+                                        tag: 'transaction_${trans.id}',
+                                        child: Material(
+                                          type: MaterialType.transparency,
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: kSpacing16,
+                                              vertical: kSpacing12,
                                             ),
-                                            const SizedBox(width: kSpacing12),
-                                            Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    trans.description.isNotEmpty
-                                                        ? trans.description
-                                                        : item.category.name,
-                                                    style: context.ts(
-                                                      13,
-                                                      fontWeight:
-                                                          FontWeight.w700,
-                                                      color: onSurface,
+                                            child: Row(
+                                              children: [
+                                                Container(
+                                                  width: 40,
+                                                  height: 40,
+                                                  decoration: BoxDecoration(
+                                                    color: catColor.withValues(
+                                                      alpha: context
+                                                          .appColors
+                                                          .badgeFillAlpha,
                                                     ),
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                  const SizedBox(
-                                                    height: kSpacing2,
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      Flexible(
-                                                        child: Text(
-                                                          item.account?.name ??
-                                                              'Offline',
-                                                          maxLines: 1,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                          style: context.ts(
-                                                            10,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            color: theme
-                                                                .colorScheme
-                                                                .onSurfaceVariant,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          AppTheme.squircleRadius(
+                                                            40,
                                                           ),
                                                         ),
+                                                    border: Border.all(
+                                                      color: catColor.withValues(
+                                                        alpha: context
+                                                            .appColors
+                                                            .badgeBorderAlpha,
                                                       ),
-                                                      const SizedBox(
-                                                        width: kSpacing6,
-                                                      ),
+                                                      width: 1,
+                                                    ),
+                                                  ),
+                                                  alignment: Alignment.center,
+                                                  child: Icon(
+                                                    getCategoryIcon(
+                                                      item.category.icon,
+                                                    ),
+                                                    color: catColor,
+                                                    size: 18,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: kSpacing12),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    children: [
                                                       Text(
-                                                        '•',
+                                                        trans.description.isNotEmpty
+                                                            ? trans.description
+                                                            : item.category.name,
                                                         style: context.ts(
-                                                          10,
-                                                          color: theme
-                                                              .colorScheme
-                                                              .onSurfaceVariant,
+                                                          13,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color: onSurface,
                                                         ),
+                                                        maxLines: 1,
+                                                        overflow:
+                                                            TextOverflow.ellipsis,
                                                       ),
                                                       const SizedBox(
-                                                        width: kSpacing6,
+                                                        height: kSpacing2,
                                                       ),
-                                                      Text(
-                                                        DateFormat('MMM d')
-                                                            .format(
-                                                              trans.createdAt,
+                                                      Row(
+                                                        children: [
+                                                          Flexible(
+                                                            child: Text(
+                                                              item.account?.name ??
+                                                                  'Offline',
+                                                              maxLines: 1,
+                                                              overflow: TextOverflow
+                                                                  .ellipsis,
+                                                              style: context.ts(
+                                                                10,
+                                                                fontWeight:
+                                                                    FontWeight.w500,
+                                                                color: theme
+                                                                    .colorScheme
+                                                                    .onSurfaceVariant,
+                                                              ),
                                                             ),
-                                                        style: context.ts(
-                                                          10,
-                                                          color: theme
-                                                              .colorScheme
-                                                              .onSurfaceVariant,
-                                                        ),
+                                                          ),
+                                                          const SizedBox(
+                                                            width: kSpacing6,
+                                                          ),
+                                                          Text(
+                                                            '•',
+                                                            style: context.ts(
+                                                              10,
+                                                              color: theme
+                                                                  .colorScheme
+                                                                  .onSurfaceVariant,
+                                                            ),
+                                                          ),
+                                                          const SizedBox(
+                                                            width: kSpacing6,
+                                                          ),
+                                                          Text(
+                                                            DateFormat('MMM d')
+                                                                .format(
+                                                                  trans.createdAt,
+                                                                ),
+                                                            style: context.ts(
+                                                              10,
+                                                              color: theme
+                                                                  .colorScheme
+                                                                  .onSurfaceVariant,
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
                                                     ],
                                                   ),
-                                                ],
-                                              ),
+                                                ),
+                                                const SizedBox(width: kSpacing14),
+                                                AmountText(
+                                                  amountInCents: trans.amount,
+                                                  type: amtType,
+                                                  animate: false,
+                                                  showDecimals: true,
+                                                  style: context.ts(
+                                                    14,
+                                                    fontWeight: FontWeight.w700,
+                                                    color:
+                                                        amtType == AmountType.income
+                                                        ? context
+                                                              .appColors
+                                                              .incomeColor
+                                                        : (amtType ==
+                                                                  AmountType.expense
+                                                              ? context
+                                                                    .appColors
+                                                                    .expenseColor
+                                                              : theme
+                                                                    .colorScheme
+                                                                    .onSurfaceVariant),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                            const SizedBox(width: kSpacing8),
-                                            AmountText(
-                                              amountInCents: trans.amount,
-                                              type: amtType,
-                                              animate: false,
-                                              showDecimals: true,
-                                              style: context.ts(
-                                                14,
-                                                fontWeight: FontWeight.w700,
-                                                color:
-                                                    amtType == AmountType.income
-                                                    ? context
-                                                          .appColors
-                                                          .incomeColor
-                                                    : (amtType ==
-                                                              AmountType.expense
-                                                          ? context
-                                                                .appColors
-                                                                .expenseColor
-                                                          : theme
-                                                                .colorScheme
-                                                                .onSurfaceVariant),
-                                              ),
-                                            ),
-                                          ],
+                                          ),
                                         ),
                                       ),
                                     );

@@ -290,34 +290,15 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
     return EmptyState(
       icon: PesaFlowIcons.savings,
       title: 'No Savings Goals Yet',
-      subtitle: 'Set a savings target and track your progress.\nEvery journey starts with a goal.',
+      subtitle:
+          'Set a savings target and track your progress.\nEvery journey starts with a goal.',
       illustration: PesaFlowIllustration.emptyGoals(),
-      action: TactileSpringContainer(
-        onTap: () {
-          PesaHaptics.medium();
-          context.push('/savings-goals/add');
-        },
-        selectedColor: theme.colorScheme.onSurface,
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: kSpacing28,
-            vertical: kSpacing14,
-          ),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                theme.colorScheme.primary,
-                theme.colorScheme.primary.withValues(alpha: 0.8),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-          ),
-          child: Text(
-            'Set Your First Goal',
-            style: context.ts(14, color: theme.colorScheme.onPrimary),
-          ),
-        ),
-      ),
+      actionLabel: 'Set Your First Goal',
+      actionIcon: PesaFlowIcons.add,
+      onAction: () {
+        PesaHaptics.medium();
+        context.push('/savings-goals/add');
+      },
     );
   }
 
@@ -563,17 +544,21 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: kSpacing14),
-      child: PesaSurface.bleed(
-        fill: theme.colorScheme.surfaceContainerHigh,
-        radius: AppTheme.radiusHero,
-        child: TactileSpringContainer(
-          onTap: () {
-            pushHeroCard(
-              context,
-              SavingsGoalDetailScreen(goalId: goal.id),
-              'goal_${goal.id}',
-            );
-          },
+      child: Hero(
+        tag: 'goal_${goal.id}',
+        child: Material(
+          type: MaterialType.transparency,
+          child: PesaSurface.bleed(
+            fill: theme.colorScheme.surfaceContainerHigh,
+            radius: AppTheme.radiusHero,
+            child: TactileSpringContainer(
+              onTap: () {
+                pushHeroCard(
+                  context,
+                  SavingsGoalDetailScreen(goalId: goal.id),
+                  'goal_${goal.id}',
+                );
+              },
           child: Padding(
             padding: const EdgeInsets.all(kSpacing16),
             child: Column(
@@ -942,8 +927,9 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildStrategyInsightCard(
     BuildContext context,

@@ -78,11 +78,13 @@ class TransactionTile extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(width: kSpacing14),
           Text(
             '${isCredit ? '+' : '-'}${CurrencyFormatter.formatCents(tx.amount)}',
             style: context.ts(
               13,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
+              tabular: true,
               color: amountColor,
             ),
           ),

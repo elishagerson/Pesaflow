@@ -1742,52 +1742,15 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
             title: 'Emergency Reserves & Goals',
             subtitle: 'Set visual targets for big purchases, safety vaults, or long-term dreams. Log progress with optional account wallet deductions.',
             illustration: PesaFlowIllustration.emptyGoals(),
-            action: TactileSpringContainer(
-              haptic: HapticType.soft,
-              onTap: () {
-                showSpringSheet(
-                  context,
-                  isScrollControlled: true,
-                  builder: (context) => const SavingsGoalFormSheet(),
-                );
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: kSpacing24,
-                  vertical: kSpacing14,
-                ),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.primary,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                  boxShadow: [
-                    BoxShadow(
-                      color: theme.colorScheme.primary.withValues(alpha: 0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      PesaFlowIcons.add,
-                      color: theme.colorScheme.onPrimary,
-                      size: 20,
-                    ),
-                    const SizedBox(width: kSpacing8),
-                    Text(
-                      'Set First Savings Goal',
-                      style: context.ts(
-                        12,
-                        fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.onPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            actionLabel: 'Set First Savings Goal',
+            actionIcon: PesaFlowIcons.add,
+            onAction: () {
+              showSpringSheet(
+                context,
+                isScrollControlled: true,
+                builder: (context) => const SavingsGoalFormSheet(),
+              );
+            },
           );
         }
 

@@ -578,116 +578,74 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                                           : 'Start logging your offline financial transactions to track your spending habits.',
                                       illustration:
                                           PesaFlowIllustration.emptyTransactions(),
-                                      action: TactileSpringContainer(
-                                        onTap: () {
-                                          if (isFiltered) {
-                                            ref
-                                                    .read(
-                                                      transactionTypeFilterProvider
-                                                          .notifier,
-                                                    )
-                                                    .state =
-                                                'All';
-                                            ref
-                                                    .read(
-                                                      transactionAccountFilterProvider
-                                                          .notifier,
-                                                    )
-                                                    .state =
-                                                null;
-                                            ref
-                                                    .read(
-                                                      transactionCategoryFilterProvider
-                                                          .notifier,
-                                                    )
-                                                    .state =
-                                                null;
-                                            ref
-                                                    .read(
-                                                      transactionSearchQueryProvider
-                                                          .notifier,
-                                                    )
-                                                    .state =
-                                                '';
-                                            ref
-                                                    .read(
-                                                      transactionAmountMinProvider
-                                                          .notifier,
-                                                    )
-                                                    .state =
-                                                null;
-                                            ref
-                                                    .read(
-                                                      transactionAmountMaxProvider
-                                                          .notifier,
-                                                    )
-                                                    .state =
-                                                null;
-                                            ref
-                                                    .read(
-                                                      transactionDateFromProvider
-                                                          .notifier,
-                                                    )
-                                                    .state =
-                                                null;
-                                            ref
-                                                    .read(
-                                                      transactionDateToProvider
-                                                          .notifier,
-                                                    )
-                                                    .state =
-                                                null;
-                                          } else {
-                                            context.push('/transactions/add');
-                                          }
-                                        },
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: kSpacing24,
-                                            vertical: kSpacing14,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: theme.colorScheme.primary,
-                                            borderRadius: BorderRadius.circular(
-                                              AppTheme.radiusPill,
-                                            ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: theme.colorScheme.primary
-                                                    .withValues(alpha: 0.3),
-                                                blurRadius: 12,
-                                                offset: const Offset(0, 4),
-                                              ),
-                                            ],
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Icon(
-                                                isFiltered
-                                                    ? PesaFlowIcons.clearAll
-                                                    : PesaFlowIcons.add,
-                                                color:
-                                                    theme.colorScheme.onPrimary,
-                                                size: 20,
-                                              ),
-                                              const SizedBox(width: kSpacing8),
-                                              Text(
-                                                isFiltered
-                                                    ? 'Clear Filters'
-                                                    : 'Add First Transaction',
-                                                style: context.ts(
-                                                  14,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: theme
-                                                      .colorScheme
-                                                      .onPrimary,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
+                                      actionLabel: isFiltered
+                                          ? 'Clear Filters'
+                                          : 'Add First Transaction',
+                                      actionIcon: isFiltered
+                                          ? PesaFlowIcons.clearAll
+                                          : PesaFlowIcons.add,
+                                      onAction: () {
+                                        if (isFiltered) {
+                                          ref
+                                                  .read(
+                                                    transactionTypeFilterProvider
+                                                        .notifier,
+                                                  )
+                                                  .state =
+                                              'All';
+                                          ref
+                                                  .read(
+                                                    transactionAccountFilterProvider
+                                                        .notifier,
+                                                  )
+                                                  .state =
+                                              null;
+                                          ref
+                                                  .read(
+                                                    transactionCategoryFilterProvider
+                                                        .notifier,
+                                                  )
+                                                  .state =
+                                              null;
+                                          ref
+                                                  .read(
+                                                    transactionSearchQueryProvider
+                                                        .notifier,
+                                                  )
+                                                  .state =
+                                              '';
+                                          ref
+                                                  .read(
+                                                    transactionAmountMinProvider
+                                                        .notifier,
+                                                  )
+                                                  .state =
+                                              null;
+                                          ref
+                                                  .read(
+                                                    transactionAmountMaxProvider
+                                                        .notifier,
+                                                  )
+                                                  .state =
+                                              null;
+                                          ref
+                                                  .read(
+                                                    transactionDateFromProvider
+                                                        .notifier,
+                                                  )
+                                                  .state =
+                                              null;
+                                          ref
+                                                  .read(
+                                                    transactionDateToProvider
+                                                        .notifier,
+                                                  )
+                                                  .state =
+                                              null;
+                                        } else {
+                                          context.push('/transactions/add');
+                                        }
+                                      },
                                     ),
                                   ),
                                 ),
@@ -975,8 +933,8 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                                                   child: Row(
                                                     children: [
                                                       Container(
-                                                        width: 38,
-                                                        height: 38,
+                                                        width: 40,
+                                                        height: 40,
                                                         alignment:
                                                             Alignment.center,
                                                         decoration: BoxDecoration(
@@ -987,7 +945,7 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                                                           borderRadius:
                                                               BorderRadius.circular(
                                                                 AppTheme.squircleRadius(
-                                                                  38,
+                                                                  40,
                                                                 ),
                                                               ),
                                                         ),
@@ -1139,7 +1097,7 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                                                         ),
                                                       ),
                                                       const SizedBox(
-                                                        width: kSpacing12,
+                                                        width: kSpacing14,
                                                       ),
                                                       // Amount & Time
                                                       Column(

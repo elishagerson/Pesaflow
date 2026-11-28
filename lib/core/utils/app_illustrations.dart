@@ -1,83 +1,100 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:pesaflow/core/theme/app_theme.dart';
 
 class PesaFlowIllustration extends StatelessWidget {
   final double size;
-  final Color primaryColor;
-  final Color accentColor;
-  final CustomPainter painter;
+  final Color? color;
+  final Color? accentColor;
+  final CustomPainter? painter;
+  final CustomPainter Function(Color primary, Color accent)? painterBuilder;
 
   const PesaFlowIllustration({
     super.key,
     this.size = 120,
-    Color? color,
-    Color? accentColor,
-    required this.painter,
-  }) : primaryColor = color ?? AppTheme.brandPrimaryLight,
-       accentColor = accentColor ?? const Color(0xFFD4942D);
+    this.color,
+    this.accentColor,
+    this.painter,
+    this.painterBuilder,
+  }) : assert(painter != null || painterBuilder != null,
+            'Either painter or painterBuilder must be provided');
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final primary = color ?? theme.colorScheme.primary;
+    final accent = accentColor ?? const Color(0xFFD4942D);
+    final activePainter = painter ?? painterBuilder!(primary, accent);
+
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(painter: painter, size: Size(size, size)),
+      child: CustomPaint(painter: activePainter, size: Size(size, size)),
     );
   }
-
-  static const Color _accent = AppTheme.brandPrimaryLight;
-  static const Color _gold = Color(0xFFD4942D);
 
   factory PesaFlowIllustration.emptyTransactions({
     double size = 120,
     Color? color,
+    Color? accentColor,
   }) {
-    final p = color ?? _accent;
     return PesaFlowIllustration(
       size: size,
       color: color,
-      painter: _TransactionsPainter(p, _gold),
+      accentColor: accentColor,
+      painterBuilder: (p, a) => _TransactionsPainter(p, a),
     );
   }
 
-  factory PesaFlowIllustration.emptyBudgets({double size = 120, Color? color}) {
-    final p = color ?? _accent;
+  factory PesaFlowIllustration.emptyBudgets({
+    double size = 120,
+    Color? color,
+    Color? accentColor,
+  }) {
     return PesaFlowIllustration(
       size: size,
       color: color,
-      painter: _BudgetsPainter(p, _gold),
+      accentColor: accentColor,
+      painterBuilder: (p, a) => _BudgetsPainter(p, a),
     );
   }
 
-  factory PesaFlowIllustration.emptyGoals({double size = 120, Color? color}) {
-    final p = color ?? _accent;
+  factory PesaFlowIllustration.emptyGoals({
+    double size = 120,
+    Color? color,
+    Color? accentColor,
+  }) {
     return PesaFlowIllustration(
       size: size,
       color: color,
-      painter: _GoalsPainter(p, _gold),
+      accentColor: accentColor,
+      painterBuilder: (p, a) => _GoalsPainter(p, a),
     );
   }
 
-  factory PesaFlowIllustration.emptyLoans({double size = 120, Color? color}) {
-    final p = color ?? _accent;
+  factory PesaFlowIllustration.emptyLoans({
+    double size = 120,
+    Color? color,
+    Color? accentColor,
+  }) {
     return PesaFlowIllustration(
       size: size,
       color: color,
-      painter: _LoansPainter(p, _gold),
+      accentColor: accentColor,
+      painterBuilder: (p, a) => _LoansPainter(p, a),
     );
   }
 
   factory PesaFlowIllustration.emptySubscriptions({
     double size = 120,
     Color? color,
+    Color? accentColor,
   }) {
-    final p = color ?? _accent;
     return PesaFlowIllustration(
       size: size,
       color: color,
-      painter: _SubscriptionsPainter(p, _gold),
+      accentColor: accentColor,
+      painterBuilder: (p, a) => _SubscriptionsPainter(p, a),
     );
   }
 }

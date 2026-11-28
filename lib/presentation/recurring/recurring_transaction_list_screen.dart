@@ -1265,12 +1265,11 @@ class _RecurringTransactionListScreenState
       child: EmptyState(
         icon: PesaFlowIcons.calendar,
         title: 'No Recurring Flows',
-        subtitle: 'Add recurring bills, subscriptions, or income\nstreams to track them automatically.',
-        action: FilledButton.icon(
-          onPressed: () => context.push('/recurring/add'),
-          icon: const Icon(PesaFlowIcons.add, size: 18),
-          label: Text(context.l10n.add_recurring_flow),
-        ),
+        subtitle:
+            'Add recurring bills, subscriptions, or income\nstreams to track them automatically.',
+        actionLabel: context.l10n.add_recurring_flow,
+        actionIcon: PesaFlowIcons.add,
+        onAction: () => context.push('/recurring/add'),
       ),
     );
   }
