@@ -13,7 +13,7 @@ class SkeletonCard extends StatelessWidget {
     super.key,
     this.height = 100,
     this.width = double.infinity,
-    this.borderRadius = 20,
+    this.borderRadius = AppTheme.radiusCard,
   });
 
   @override
@@ -69,7 +69,7 @@ class SkeletonCard extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: theme.colorScheme.onSurface.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(AppTheme.radiusTiny),
       ),
     );
   }
@@ -91,7 +91,7 @@ class SkeletonTransactionRow extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: bar,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(AppTheme.radiusTiny),
       ),
     );
 

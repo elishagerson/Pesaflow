@@ -4,6 +4,7 @@ import 'package:pesaflow/core/utils/scroll_helpers.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/presentation/common/widgets/pesa_progress_bar.dart';
+import 'package:pesaflow/presentation/common/widgets/floating_top_bar.dart';
 import 'package:pesaflow/presentation/common/widgets/pesa_surface.dart';
 import 'package:pesaflow/presentation/common/widgets/motion/haptic_pattern.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -98,32 +99,18 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
               scrollController: _scrollController,
               actions: [
                 if (activeTab == 0) ...[
-                  TactileSpringContainer(
-                    haptic: HapticType.soft,
-                    onTap: () {
-                      context.push('/budgets/setup');
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(kSpacing10),
-                      decoration: BoxDecoration(
-                        color: context.appColors.onBgColor.withValues(
-                          alpha: 0.1,
-                        ),
-                        borderRadius: BorderRadius.circular(
-                          AppTheme.squircleRadius(40),
-                        ),
-                      ),
-                      child: Icon(
-                        PesaFlowIcons.settings,
-                        color: context.appColors.onBgColor,
-                        size: 20,
-                      ),
-                    ),
+                  TopBarIconButton(
+                    icon: PesaFlowIcons.settings,
+                    semanticLabel: 'Budget Setup',
+                    onTap: () => context.push('/budgets/setup'),
                   ),
                   const SizedBox(width: kSpacing8),
                 ],
-                TactileSpringContainer(
-                  haptic: HapticType.soft,
+                TopBarIconButton(
+                  icon: PesaFlowIcons.add,
+                  semanticLabel: activeTab == 0
+                      ? 'Add Budget'
+                      : 'Add Savings Goal',
                   onTap: () {
                     if (activeTab == 0) {
                       context.push('/budgets/add');
@@ -135,20 +122,6 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                       );
                     }
                   },
-                  child: Container(
-                    padding: const EdgeInsets.all(kSpacing10),
-                    decoration: BoxDecoration(
-                      color: context.appColors.onBgColor.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(
-                        AppTheme.squircleRadius(42),
-                      ),
-                    ),
-                    child: Icon(
-                      PesaFlowIcons.add,
-                      color: context.appColors.onBgColor,
-                      size: 22,
-                    ),
-                  ),
                 ),
               ],
             ),
