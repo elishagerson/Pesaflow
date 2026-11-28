@@ -139,7 +139,10 @@ class _TrackRingState extends State<TrackRing>
                   : Center(
                       child: Padding(
                         padding: EdgeInsets.all(widget.thickness + kRingPad),
-                        child: widget.child,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: widget.child!,
+                        ),
                       ),
                     ),
             ),

@@ -290,26 +290,39 @@ class BudgetGroupDetailScreen extends ConsumerWidget {
                                           ),
                                         ),
                                         builder: (context, value, _) {
-                                          return CircularProgressIndicator(
-                                            value: value,
-                                            strokeWidth: 7,
-                                            strokeCap: StrokeCap.round,
-                                            backgroundColor: onSurface
-                                                .withValues(alpha: 0.05),
-                                            color:
-                                                groupData.totalSpent >
-                                                    groupData.totalAllocated
-                                                ? context.appColors.expenseColor
-                                                : groupColor,
+                                          return SizedBox.expand(
+                                            child: CircularProgressIndicator(
+                                              value: value,
+                                              strokeWidth: 7,
+                                              strokeCap: StrokeCap.round,
+                                              backgroundColor: onSurface
+                                                  .withValues(alpha: 0.14),
+                                              color:
+                                                  groupData.totalSpent >
+                                                      groupData.totalAllocated
+                                                  ? context
+                                                        .appColors
+                                                        .expenseColor
+                                                  : groupColor,
+                                            ),
                                           );
                                         },
                                       ),
-                                      Text(
-                                        '${(groupData.percentage * 100).round().clamp(0, 999)}%',
-                                        style: context.ts(
-                                          16,
-                                          fontWeight: FontWeight.w800,
-                                          color: onSurface,
+                                      Padding(
+                                        padding: const EdgeInsets.all(
+                                          kSpacing12,
+                                        ),
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            '${(groupData.percentage * 100).round().clamp(0, 999)}%',
+                                            style: context.ts(
+                                              15,
+                                              fontWeight: FontWeight.w800,
+                                              color: onSurface,
+                                              tabular: true,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -776,7 +789,7 @@ class _SubBudgetCard extends ConsumerWidget {
                 PesaProgressBar(
                   value: pct,
                   color: paceColor,
-                  trackColor: onSurface.withValues(alpha: 0.05),
+                  trackColor: onSurface.withValues(alpha: 0.12),
                   height: 6,
                   growOnMount: true,
                   semanticsLabel: 'Spending pace',

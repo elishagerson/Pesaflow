@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
-import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/presentation/common/widgets/motion/haptic_pattern.dart';
@@ -23,7 +23,6 @@ class ModernNumpad extends StatelessWidget {
   });
 
   void _onKeyPress(String value) {
-    PesaHaptics.light();
     if (controller.text.length >= maxLength) return;
 
     if (controller.text == '0' && value != '.') {
@@ -34,7 +33,6 @@ class ModernNumpad extends StatelessWidget {
   }
 
   void _onBackspace() {
-    PesaHaptics.light();
     if (controller.text.isNotEmpty) {
       controller.text = controller.text.substring(
         0,
@@ -50,22 +48,30 @@ class ModernNumpad extends StatelessWidget {
     Widget buildKey(
       String label, {
       VoidCallback? onTap,
+      VoidCallback? onLongPress,
       Widget? icon,
       Color? color,
       Color? textColor,
+      BoxBorder? border,
+      BorderRadiusGeometry? borderRadius,
     }) {
       return Expanded(
         child: Padding(
           padding: const EdgeInsets.all(kSpacing4),
           child: TactileSpringContainer(
+            haptic: HapticType.soft,
             onTap: onTap ?? () => _onKeyPress(label),
+            onLongPress: onLongPress,
             child: Container(
-              height: 80,
+              width: double.infinity,
+              height: 72,
               decoration: BoxDecoration(
                 color:
                     color ??
                     theme.colorScheme.onSurface.withValues(alpha: 0.04),
-                shape: BoxShape.circle,
+                borderRadius:
+                    borderRadius ?? BorderRadius.circular(AppTheme.radiusPill),
+                border: border,
               ),
               alignment: Alignment.center,
               child:
@@ -73,7 +79,7 @@ class ModernNumpad extends StatelessWidget {
                   Text(
                     label,
                     style: context.ts(
-                      36,
+                      32,
                       fontWeight: FontWeight.w400,
                       color: textColor ?? theme.colorScheme.onSurface,
                     ),
@@ -85,6 +91,7 @@ class ModernNumpad extends StatelessWidget {
     }
 
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(kSpacing16),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLow.withValues(alpha: 0.5),
@@ -101,9 +108,20 @@ class ModernNumpad extends StatelessWidget {
               buildKey(
                 '⌫',
                 onTap: _onBackspace,
+                onLongPress: () => controller.clear(),
+                color: context.appColors.expenseColor.withValues(
+                  alpha: context.appColors.badgeFillAlpha,
+                ),
+                border: Border.all(
+                  color: context.appColors.expenseColor.withValues(
+                    alpha: context.appColors.badgeBorderAlpha,
+                  ),
+                  width: 1,
+                ),
+                borderRadius: BorderRadius.circular(AppTheme.radiusHero),
                 icon: Icon(
                   PesaFlowIcons.delete,
-                  color: theme.colorScheme.onSurfaceVariant,
+                  color: context.appColors.expenseColor,
                 ),
               ),
               buildKey('0'),
@@ -119,7 +137,8 @@ class ModernNumpad extends StatelessWidget {
                       }
                     },
                     child: Container(
-                      height: 80,
+                      width: double.infinity,
+                      height: 72,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
@@ -129,7 +148,9 @@ class ModernNumpad extends StatelessWidget {
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
-                        shape: BoxShape.circle,
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusHero,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: theme.colorScheme.primary.withValues(
@@ -152,7 +173,7 @@ class ModernNumpad extends StatelessWidget {
                             )
                           : Icon(
                               PesaFlowIcons.check,
-                              size: 36,
+                              size: 32,
                               color: theme.colorScheme.onPrimary,
                             ),
                     ),

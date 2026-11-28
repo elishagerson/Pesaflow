@@ -886,12 +886,19 @@ class _SavingsGoalDetailSheetState
                                   ],
                                 ),
                               ),
-                              Text(
-                                '$percentInt%',
-                                style: context.ts(
-                                  15,
-                                  fontWeight: FontWeight.w700,
-                                  color: goalColor,
+                              Padding(
+                                padding: const EdgeInsets.all(kSpacing8),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    '$percentInt%',
+                                    style: context.ts(
+                                      15,
+                                      fontWeight: FontWeight.w700,
+                                      color: goalColor,
+                                      tabular: true,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],

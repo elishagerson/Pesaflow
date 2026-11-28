@@ -45,17 +45,17 @@ class LoanProgressRing extends StatelessWidget {
     return Row(
       children: [
         SizedBox(
-          width: 64,
-          height: 64,
+          width: 72,
+          height: 72,
           child: TrackRing(
             value: paidFraction,
-            size: 64,
+            size: 72,
             thickness: 5,
             color: context.appColors.incomeColor,
             trackColor: onSurface.withValues(alpha: 0.14),
             child: Text(
               '${(paidFraction * 100).round()}%',
-              style: context.ts(13, fontWeight: FontWeight.w700, tabular: true),
+              style: context.ts(12, fontWeight: FontWeight.w700, tabular: true),
             ),
           ),
         ),

@@ -4,10 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pesaflow/data/database/app_database.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
+import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
+import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
 import 'package:pesaflow/presentation/common/widgets/track_ring.dart';
 import 'package:pesaflow/presentation/dashboard/widgets/dashboard_balance_header.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
@@ -25,6 +27,8 @@ class DashboardHeroStrip extends ConsumerWidget {
   final int remainingBudget;
   final double budgetPct;
   final int budgetTotal;
+  final VoidCallback? onTap;
+  final bool accountsExpanded;
 
   const DashboardHeroStrip({
     super.key,
@@ -35,6 +39,8 @@ class DashboardHeroStrip extends ConsumerWidget {
     required this.remainingBudget,
     required this.budgetPct,
     required this.budgetTotal,
+    this.onTap,
+    this.accountsExpanded = false,
   });
 
   @override
@@ -52,7 +58,7 @@ class DashboardHeroStrip extends ConsumerWidget {
         ? context.appColors.textMedium
         : context.appColors.brandColor;
 
-    return DashboardBalanceHeader(
+    final header = DashboardBalanceHeader(
       balance: remainingBudget,
       label: 'SAFE TO SPEND',
       heroBadge: TrackRing(
@@ -87,10 +93,26 @@ class DashboardHeroStrip extends ConsumerWidget {
           ),
           const _CellDivider(),
           Expanded(
-            child: _NetWorthCell(amount: balance, label: label),
+            child: _NetWorthCell(
+              amount: balance,
+              label: label,
+              accountsExpanded: accountsExpanded,
+              showExpandChevron: onTap != null,
+            ),
           ),
         ],
       ),
+    );
+
+    if (onTap == null) return header;
+
+    return TactileSpringContainer(
+      onTap: onTap,
+      scaleFactor: 0.985,
+      semanticLabel: accountsExpanded
+          ? 'Hide accounts tray'
+          : 'Reveal accounts tray',
+      child: header,
     );
   }
 
@@ -227,13 +249,27 @@ class _NextUpCell extends StatelessWidget {
 class _NetWorthCell extends StatelessWidget {
   final int amount;
   final String label;
+  final bool accountsExpanded;
+  final bool showExpandChevron;
 
-  const _NetWorthCell({required this.amount, required this.label});
+  const _NetWorthCell({
+    required this.amount,
+    required this.label,
+    this.accountsExpanded = false,
+    this.showExpandChevron = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isNegative = amount < 0;
+
+    final normalizedLabel = label.trim().toUpperCase();
+    final eyebrowText = normalizedLabel.isEmpty
+        ? 'NET WORTH'
+        : normalizedLabel == 'TOTAL NET WORTH'
+        ? 'TOTAL NET WORTH'
+        : 'NET WORTH · $normalizedLabel';
 
     return Semantics(
       label: 'Net worth ${CurrencyFormatter.formatCents(amount)}',
@@ -241,15 +277,34 @@ class _NetWorthCell extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            label.trim().isEmpty
-                ? 'NET WORTH'
-                : 'NET WORTH · ${label.toUpperCase()}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.appTypography.eyebrow.copyWith(
-              color: context.appColors.textMedium,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  eyebrowText,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.appTypography.eyebrow.copyWith(
+                    color: context.appColors.textMedium,
+                  ),
+                ),
+              ),
+              if (showExpandChevron) ...[
+                const SizedBox(width: kSpacing4),
+                AnimatedRotation(
+                  turns: accountsExpanded ? 0.5 : 0.0,
+                  duration: context.motionDuration(
+                    MotionTokens.durationNormal,
+                  ),
+                  curve: MotionTokens.curveStandard,
+                  child: Icon(
+                    PesaFlowIcons.chevronDown,
+                    size: 12,
+                    color: context.appColors.textMedium,
+                  ),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: kSpacing6),
           Flexible(

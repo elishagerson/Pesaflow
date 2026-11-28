@@ -473,7 +473,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
           PesaProgressBar(
             value: overallPct,
             color: context.appColors.incomeColor,
-            trackColor: onSurface.withValues(alpha: 0.06),
+            trackColor: onSurface.withValues(alpha: 0.12),
             growOnMount: true,
             semanticsLabel: 'Overall savings progress',
           ),

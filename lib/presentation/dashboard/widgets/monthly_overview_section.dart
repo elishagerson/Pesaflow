@@ -309,16 +309,23 @@ class _BudgetPulseDonutState extends State<_BudgetPulseDonut>
       ),
     );
 
-    final label = Text(
-      widget.netSavings >= 0
-          ? '+${widget.savingsPct}%'
-          : '-${widget.savingsPct.abs()}%',
-      style: context.ts(
-        10,
-        fontWeight: FontWeight.w700,
-        color: widget.netSavings >= 0
-            ? widget.incomeColor
-            : widget.expenseColor,
+    final label = Padding(
+      padding: const EdgeInsets.all(kSpacing8),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          widget.netSavings >= 0
+              ? '+${widget.savingsPct}%'
+              : '-${widget.savingsPct.abs()}%',
+          style: context.ts(
+            10,
+            fontWeight: FontWeight.w700,
+            color: widget.netSavings >= 0
+                ? widget.incomeColor
+                : widget.expenseColor,
+            tabular: true,
+          ),
+        ),
       ),
     );
 
