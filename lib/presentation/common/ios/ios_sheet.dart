@@ -44,12 +44,14 @@ class IosBottomSheet extends StatelessWidget {
       expand: false,
       builder: (context, scrollController) {
         return ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppTheme.radiusHero),
+          ),
           child: Container(
             decoration: BoxDecoration(
               color: theme.colorScheme.surfaceContainerHigh,
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(20),
+                top: Radius.circular(AppTheme.radiusHero),
               ),
             ),
             child: Column(
