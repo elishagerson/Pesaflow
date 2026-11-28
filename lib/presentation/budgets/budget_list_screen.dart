@@ -300,6 +300,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
     final budgetRule = budgetRuleAsync.value;
 
     Future<void> onRefresh() async {
+      PesaHaptics.light();
       ref.invalidate(budgetGroupsProvider);
       ref.invalidate(standaloneBudgetsProvider);
       ref.invalidate(budgetProgressProvider);
@@ -1880,6 +1881,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
           color: theme.colorScheme.primary,
           backgroundColor: theme.scaffoldBackgroundColor,
           onRefresh: () async {
+            PesaHaptics.light();
             ref.invalidate(budgetProgressProvider);
             ref.invalidate(savingsGoalsStreamProvider);
             ref.invalidate(categoriesFutureProvider);
@@ -2228,8 +2230,9 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                                                         vertical: kSpacing2,
                                                       ),
                                                   decoration: BoxDecoration(
-                                                    color: AppTheme
-                                                        .transferColorDark
+                                                    color: context
+                                                        .appColors
+                                                        .transferColor
                                                         .withValues(
                                                           alpha: 0.12,
                                                         ),
@@ -2244,8 +2247,9 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                                                       10,
                                                       fontWeight:
                                                           FontWeight.bold,
-                                                      color: AppTheme
-                                                          .transferColorDark,
+                                                      color: context
+                                                          .appColors
+                                                          .transferColor,
                                                     ),
                                                   ),
                                                 )
