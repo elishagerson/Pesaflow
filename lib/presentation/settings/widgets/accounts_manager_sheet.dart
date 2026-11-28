@@ -60,8 +60,8 @@ void showAccountsManager(BuildContext context, WidgetRef ref) {
                     selectedColor: theme.colorScheme.onSurface,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
+                        horizontal: kSpacing14,
+                        vertical: kSpacing8,
                       ),
                       decoration: BoxDecoration(
                         color: theme.colorScheme.primary.withValues(alpha: 0.1),

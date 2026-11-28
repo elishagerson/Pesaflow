@@ -52,7 +52,7 @@ class FloatingTopBar extends StatelessWidget {
                   TopBarIconButton(
                     icon: PesaFlowIcons.back,
                     color: effectiveColor,
-                    semanticLabel: 'Back',
+                    semanticLabel: context.l10n.back,
                     onTap: () => context.pop(),
                   ),
                   if (title != null) const SizedBox(width: kSpacing12),

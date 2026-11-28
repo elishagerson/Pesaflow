@@ -327,7 +327,7 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                           color: theme.colorScheme.onSurface,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: kSpacing2),
                       Text(
                         isEditing
                             ? 'Adjust target parameters & visual theme'
@@ -441,7 +441,7 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                                         color: theme.colorScheme.onSurface,
                                       ),
                                     ),
-                                    const SizedBox(height: 2),
+                                    const SizedBox(height: kSpacing2),
                                     Text(
                                       'Target: $_targetAmountFormatted',
                                       style: AppTheme.getMonospaceStyle(
@@ -457,8 +457,8 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                               ),
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
+                                  horizontal: kSpacing8,
+                                  vertical: kSpacing4,
                                 ),
                                 decoration: BoxDecoration(
                                   color: theme.colorScheme.surface,
@@ -587,8 +587,8 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                               onTap: () => _applyTemplate(tmpl),
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 6,
+                                  horizontal: kSpacing10,
+                                  vertical: kSpacing6,
                                 ),
                                 decoration: BoxDecoration(
                                   color: theme.colorScheme.surfaceContainerHigh,
@@ -720,8 +720,8 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                         hintText: '0',
                         prefixIcon: Padding(
                           padding: const EdgeInsets.only(
-                            left: 14,
-                            right: 8,
+                            left: kSpacing14,
+                            right: kSpacing8,
                             top: 13,
                           ),
                           child: Text(
@@ -1047,8 +1047,8 @@ class _SavingsGoalFormSheetState extends ConsumerState<SavingsGoalFormSheet> {
                                     ),
                                     if (isSel)
                                       Positioned(
-                                        right: 2,
-                                        bottom: 2,
+                                        right: kSpacing2,
+                                        bottom: kSpacing2,
                                         child: Container(
                                           width: 13,
                                           height: 13,

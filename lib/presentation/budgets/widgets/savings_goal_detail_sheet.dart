@@ -268,8 +268,8 @@ class _SavingsGoalDetailSheetState
                                     ),
                                   ),
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 4,
+                                    horizontal: kSpacing16,
+                                    vertical: kSpacing4,
                                   ),
                                   child: Row(
                                     children: [
@@ -308,8 +308,8 @@ class _SavingsGoalDetailSheetState
                                             hintText: '0',
                                             contentPadding:
                                                 const EdgeInsets.symmetric(
-                                                  horizontal: 16,
-                                                  vertical: 12,
+                                                  horizontal: kSpacing16,
+                                                  vertical: kSpacing12,
                                                 ),
                                           ),
                                         ),
@@ -467,8 +467,8 @@ class _SavingsGoalDetailSheetState
                                     ),
 
                                     contentPadding: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                      vertical: 14,
+                                      horizontal: kSpacing16,
+                                      vertical: kSpacing14,
                                     ),
                                   ),
                                 ),
@@ -489,8 +489,8 @@ class _SavingsGoalDetailSheetState
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 16,
-                                          vertical: 12,
+                                          horizontal: kSpacing16,
+                                          vertical: kSpacing12,
                                         ),
                                         child: Row(
                                           children: [
@@ -691,7 +691,7 @@ class _SavingsGoalDetailSheetState
                                             .withValues(alpha: 0.05),
                                         elevation: 0,
                                         padding: const EdgeInsets.symmetric(
-                                          vertical: 14,
+                                          vertical: kSpacing14,
                                         ),
                                       ),
                                       child: AnimatedSwitcher(
@@ -778,7 +778,7 @@ class _SavingsGoalDetailSheetState
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusHero)),
       ),
       height: MediaQuery.sizeOf(context).height * 0.85,
       child: Column(
@@ -879,7 +879,7 @@ class _SavingsGoalDetailSheetState
                                     ),
                                     PieChartSectionData(
                                       value: (1.0 - pct) * 100,
-                                      color: goalColor.withValues(alpha: 0.12),
+                                      color: goalColor.withValues(alpha: 0.18),
                                       radius: 6,
                                       showTitle: false,
                                     ),

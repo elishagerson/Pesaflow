@@ -222,8 +222,8 @@ class TransactionDetailScreen extends ConsumerWidget {
                 index: 0,
                 child: GlassCard(
                   padding: const EdgeInsets.symmetric(
-                    vertical: 32,
-                    horizontal: 24,
+                    vertical: kSpacing32,
+                    horizontal: kSpacing24,
                   ),
                   borderRadius: AppTheme.radiusCard,
                   child: SizedBox(
@@ -275,8 +275,8 @@ class TransactionDetailScreen extends ConsumerWidget {
                         // Transaction Type Pill
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 5,
+                            horizontal: kSpacing12,
+                            vertical: kSpacing5,
                           ),
                           decoration: BoxDecoration(
                             color: amountColor.withValues(alpha: 0.115),
@@ -415,8 +415,8 @@ class TransactionDetailScreen extends ConsumerWidget {
                           padding: const EdgeInsets.only(top: kSpacing20),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 5,
+                              horizontal: kSpacing10,
+                              vertical: kSpacing5,
                             ),
                             decoration: BoxDecoration(
                               color: theme.colorScheme.primary.withValues(

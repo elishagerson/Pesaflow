@@ -1710,7 +1710,7 @@ class _LegendRow extends StatelessWidget {
                     height: 8,
                     decoration: BoxDecoration(
                       color: item.color,
-                      borderRadius: BorderRadius.circular(2),
+                      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                     ),
                   ),
                   const SizedBox(width: kSpacing4),

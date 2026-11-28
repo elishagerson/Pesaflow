@@ -177,8 +177,8 @@ class _OnboardingOverlayState extends State<OnboardingOverlay> {
                               .colorScheme
                               .onPrimary,
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 40,
-                            vertical: 16,
+                            horizontal: kSpacing40,
+                            vertical: kSpacing16,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(

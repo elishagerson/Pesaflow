@@ -130,7 +130,7 @@ class _BackgroundProtectionContentState
                       'Background Reliability',
                       style: context.ts(20, fontWeight: FontWeight.bold),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       'Keep SMS capture alive when screen is off',
                       style: context.ts(

@@ -470,8 +470,8 @@ class _SliderTrack extends StatelessWidget {
                 Positioned(
                   left: 0,
                   right: 0,
-                  top: 14,
-                  bottom: 14,
+                  top: kSpacing14,
+                  bottom: kSpacing14,
                   child: Container(
                     decoration: BoxDecoration(
                       color: context.appColors.glassFill,
@@ -482,8 +482,8 @@ class _SliderTrack extends StatelessWidget {
                 // Track fill
                 Positioned(
                   left: 0,
-                  top: 14,
-                  bottom: 14,
+                  top: kSpacing14,
+                  bottom: kSpacing14,
                   width: math.max(0, thumbX),
                   child: Container(
                     decoration: BoxDecoration(
@@ -502,7 +502,7 @@ class _SliderTrack extends StatelessWidget {
                 // Thumb
                 Positioned(
                   left: thumbX - thumbRadius,
-                  top: 20 - thumbRadius,
+                  top: kSpacing20 - thumbRadius,
                   child: _GlassThumb(
                     radius: thumbRadius,
                     isDragging: isDragging,

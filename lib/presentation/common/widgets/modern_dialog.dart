@@ -34,7 +34,7 @@ class ModernDialog extends StatelessWidget {
     return showGeneralDialog<T>(
       context: context,
       barrierDismissible: barrierDismissible,
-      barrierLabel: 'Dismiss',
+      barrierLabel: context.l10n.dismiss,
       barrierColor: Colors.black.withValues(alpha: 0.6),
       transitionDuration: reduced
           ? MotionTokens.durationFast
@@ -79,7 +79,7 @@ class ModernDialog extends StatelessWidget {
     return showGeneralDialog<T>(
       context: context,
       barrierDismissible: barrierDismissible,
-      barrierLabel: 'Dismiss',
+      barrierLabel: context.l10n.dismiss,
       barrierColor: Colors.black.withValues(alpha: 0.6),
       transitionDuration: reduced
           ? MotionTokens.durationFast

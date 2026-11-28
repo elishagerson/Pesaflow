@@ -89,7 +89,7 @@ class _ErrorStateState extends State<ErrorState> {
                       borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                     ),
                     child: Text(
-                      'Retry',
+                      context.l10n.retry,
                       style: context.ts(
                         14,
                         fontWeight: FontWeight.bold,

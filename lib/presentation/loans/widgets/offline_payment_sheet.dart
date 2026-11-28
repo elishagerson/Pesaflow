@@ -174,8 +174,8 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                       )
                                     : null,
                                 contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 16,
+                                  horizontal: kSpacing16,
+                                  vertical: kSpacing16,
                                 ),
                               ),
                               onChanged: (val) {
@@ -208,8 +208,8 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                         ),
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
-                                            horizontal: 10,
-                                            vertical: 5,
+                                            horizontal: kSpacing10,
+                                            vertical: kSpacing5,
                                           ),
                                           decoration: BoxDecoration(
                                             color: theme
@@ -251,8 +251,8 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                       ),
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
+                                          horizontal: kSpacing10,
+                                          vertical: kSpacing5,
                                         ),
                                         decoration: BoxDecoration(
                                           color: theme.colorScheme.error
@@ -379,8 +379,8 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   color: onSurface.withValues(alpha: 0.32),
                                 ),
                                 contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 14,
+                                  horizontal: kSpacing16,
+                                  vertical: kSpacing14,
                                 ),
                               ),
                             ),
@@ -474,7 +474,7 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   ),
                                   elevation: 0,
                                   padding: const EdgeInsets.symmetric(
-                                    vertical: 14,
+                                    vertical: kSpacing14,
                                   ),
                                 ),
                                 child: sheetIsProcessing

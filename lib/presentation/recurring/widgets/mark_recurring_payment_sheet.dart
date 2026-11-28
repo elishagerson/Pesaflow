@@ -200,7 +200,7 @@ Future<void> showMarkRecurringPaymentSheet({
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                           ),
-                                          const SizedBox(height: 2),
+                                          const SizedBox(height: kSpacing2),
                                           Text(
                                             'Category: $categoryName • From: $accountName',
                                             style: context.ts(
@@ -270,7 +270,7 @@ Future<void> showMarkRecurringPaymentSheet({
                                                 fontWeight: FontWeight.w600,
                                               ),
                                             ),
-                                            const SizedBox(height: 2),
+                                            const SizedBox(height: kSpacing2),
                                             Text(
                                               '${recurring.nextDate.day}/${recurring.nextDate.month}/${recurring.nextDate.year}',
                                               style: context.ts(
@@ -314,7 +314,7 @@ Future<void> showMarkRecurringPaymentSheet({
                                                 fontWeight: FontWeight.w600,
                                               ),
                                             ),
-                                            const SizedBox(height: 2),
+                                            const SizedBox(height: kSpacing2),
                                             Text(
                                               '${projectedNextDate.day}/${projectedNextDate.month}/${projectedNextDate.year}',
                                               style: context.ts(
@@ -384,9 +384,9 @@ Future<void> showMarkRecurringPaymentSheet({
                             decoration: InputDecoration(
                               prefixIcon: Padding(
                                 padding: const EdgeInsets.only(
-                                  left: 14,
-                                  right: 8,
-                                  top: 12,
+                                  left: kSpacing14,
+                                  right: kSpacing8,
+                                  top: kSpacing12,
                                 ),
                                 child: Text(
                                   'TSh',
@@ -484,7 +484,7 @@ Future<void> showMarkRecurringPaymentSheet({
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
-                                      const SizedBox(height: 2),
+                                      const SizedBox(height: kSpacing2),
                                       Text(
                                         deductBalance
                                             ? 'Records regular transaction and reduces account balance'

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
+import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/presentation/dashboard/widgets/dashboard_balance_header.dart';
 import 'package:pesaflow/presentation/dashboard/widgets/dashboard_widgets.dart';
 
@@ -53,7 +54,7 @@ void main() {
       expect(find.text('••••••'), findsNothing);
 
       // Tap the eye toggle button
-      await tester.tap(find.byType(InkWell).first);
+      await tester.tap(find.byIcon(PesaFlowIcons.visibility));
       await tester.pumpAndSettle();
 
       // Obfuscated dots should now appear

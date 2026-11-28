@@ -268,7 +268,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
           ),
         ),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: kSpacing2),
           decoration: BoxDecoration(
             color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(AppTheme.radiusPill),
@@ -617,7 +617,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: kSpacing2),
                           Text(
                             '$countdownLabel • by ${goal.targetDate.day}/${goal.targetDate.month}/${goal.targetDate.year}',
                             style: context.ts(
@@ -927,7 +927,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                             color: context.appColors.textMedium,
                           ),
                         ),
-                        const SizedBox(width: 2),
+                        const SizedBox(width: kSpacing2),
                         Icon(
                           PesaFlowIcons.chevronRight,
                           size: 13,
@@ -1266,7 +1266,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: kSpacing2),
                           Text(
                             s['subtitle'] as String,
                             style: context.ts(

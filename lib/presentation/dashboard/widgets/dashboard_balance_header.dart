@@ -106,7 +106,7 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
         children: [
           // Ambient glow behind the balance number
           Positioned(
-            left: 10,
+            left: kSpacing10,
             top: 36,
             child: IgnorePointer(
               child: Container(
@@ -176,15 +176,15 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
                     const SizedBox(width: kSpacing8),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
+                        horizontal: kSpacing6,
+                        vertical: kSpacing2,
                       ),
                       decoration: BoxDecoration(
                         color: theme.colorScheme.error.withValues(alpha: 0.12),
                         // A 4px plate rather than a pill: the poster language
                         // in this app is all straight edges, and a fully round
                         // chip is the one shape that reads as soft.
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(AppTheme.radiusTiny),
                         border: Border.all(
                           color: theme.colorScheme.error.withValues(
                             alpha: 0.35,

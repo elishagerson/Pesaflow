@@ -212,8 +212,8 @@ Future<Category?> showAddCategoryDialog(
                             // ── Selected checkmark badge ──
                             if (isSelected)
                               Positioned(
-                                right: 2,
-                                bottom: 2,
+                                right: kSpacing2,
+                                bottom: kSpacing2,
                                 child: Container(
                                   width: 14,
                                   height: 14,

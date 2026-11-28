@@ -607,7 +607,7 @@ class _RecurringTransactionFormScreenState
                   color: theme.colorScheme.onSurfaceVariant.withValues(
                     alpha: 0.3,
                   ),
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                 ),
               ),
             ),
@@ -654,7 +654,7 @@ class _RecurringTransactionFormScreenState
                                   alpha: 0.15,
                                 )
                               : theme.colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppTheme.radiusCompact),
                         ),
                         child: Icon(
                           PesaFlowIcons.card,
@@ -677,7 +677,7 @@ class _RecurringTransactionFormScreenState
                                 color: theme.colorScheme.onSurface,
                               ),
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(height: kSpacing2),
                             Text(
                               CurrencyFormatter.formatCents(account.balance),
                               style: context.ts(
@@ -732,7 +732,7 @@ class _RecurringTransactionFormScreenState
                   color: theme.colorScheme.onSurfaceVariant.withValues(
                     alpha: 0.3,
                   ),
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                 ),
               ),
             ),
@@ -773,7 +773,7 @@ class _RecurringTransactionFormScreenState
                             color: isSelected
                                 ? catColor.withValues(alpha: 0.18)
                                 : theme.colorScheme.surfaceContainerHigh,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppTheme.radiusInput),
                             border: Border.all(
                               color: isSelected
                                   ? catColor
@@ -791,7 +791,7 @@ class _RecurringTransactionFormScreenState
                                 height: 28,
                                 decoration: BoxDecoration(
                                   color: catColor.withValues(alpha: 0.20),
-                                  borderRadius: BorderRadius.circular(8),
+                                  borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
                                 ),
                                 child: Icon(
                                   getCategoryIcon(cat.icon),
@@ -1335,7 +1335,7 @@ class _RecurringTransactionFormScreenState
                         height: 28,
                         decoration: BoxDecoration(
                           color: starter.accentColor.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
                         ),
                         child: Icon(
                           starter.icon,
@@ -1346,8 +1346,8 @@ class _RecurringTransactionFormScreenState
                       const Spacer(),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
+                          horizontal: kSpacing6,
+                          vertical: kSpacing2,
                         ),
                         decoration: BoxDecoration(
                           color: starter.accentColor.withValues(alpha: 0.12),
@@ -1420,7 +1420,7 @@ class _RecurringTransactionFormScreenState
                 height: 44,
                 decoration: BoxDecoration(
                   color: typeColor.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusInput),
                   border: Border.all(
                     color: typeColor.withValues(alpha: 0.3),
                     width: 1,
@@ -1587,7 +1587,7 @@ class _RecurringTransactionFormScreenState
                 height: 32,
                 decoration: BoxDecoration(
                   color: typeColor.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
                 ),
                 child: Icon(
                   PesaFlowIcons.subscriptions,
@@ -1608,7 +1608,7 @@ class _RecurringTransactionFormScreenState
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: kSpacing8, vertical: kSpacing4),
                 decoration: BoxDecoration(
                   color: typeColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(AppTheme.radiusPill),
@@ -1645,7 +1645,7 @@ class _RecurringTransactionFormScreenState
               color: theme.colorScheme.surfaceContainerHighest.withValues(
                 alpha: 0.6,
               ),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppTheme.radiusCompact),
             ),
             child: Row(
               children: [
@@ -1692,7 +1692,7 @@ class _RecurringTransactionFormScreenState
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
@@ -1729,7 +1729,7 @@ class _RecurringTransactionFormScreenState
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
@@ -1822,7 +1822,7 @@ class _RecurringTransactionFormScreenState
                   color: isSelected
                       ? activeColor.withValues(alpha: 0.16)
                       : Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppTheme.radiusCompact),
                   border: isSelected
                       ? Border.all(color: activeColor, width: 1.5)
                       : null,
@@ -1959,7 +1959,7 @@ class _RecurringTransactionFormScreenState
                                 size: 12,
                                 color: theme.colorScheme.primary,
                               ),
-                              const SizedBox(width: 4),
+                              const SizedBox(width: kSpacing4),
                             ],
                             Text(
                               kw,
@@ -1994,7 +1994,7 @@ class _RecurringTransactionFormScreenState
                         'Flexible / Utility Bill',
                         style: context.ts(13, fontWeight: FontWeight.w700),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: kSpacing2),
                       Text(
                         'For variable bills (LUKU, DAWASA). Amount acts as monthly budget.',
                         style: context.ts(
@@ -2110,7 +2110,7 @@ class _RecurringTransactionFormScreenState
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              const SizedBox(height: 2),
+                              const SizedBox(height: kSpacing2),
                               Text(
                                 tx.reference != null && tx.reference!.isNotEmpty
                                     ? '$dateStr · Ref: ${tx.reference}'
@@ -2127,8 +2127,8 @@ class _RecurringTransactionFormScreenState
                         if (tx.source == 'sms_auto')
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
+                              horizontal: kSpacing6,
+                              vertical: kSpacing2,
                             ),
                             decoration: BoxDecoration(
                               color: theme.colorScheme.primary.withValues(
@@ -2230,7 +2230,7 @@ class _RecurringTransactionFormScreenState
                           color: theme.colorScheme.primary.withValues(
                             alpha: 0.15,
                           ),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
                         ),
                         child: Icon(
                           PesaFlowIcons.card,
@@ -2345,7 +2345,7 @@ class _RecurringTransactionFormScreenState
                         height: 32,
                         decoration: BoxDecoration(
                           color: catColor.withValues(alpha: 0.20),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
                         ),
                         child: Icon(
                           selectedCat != null

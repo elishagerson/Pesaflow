@@ -285,8 +285,8 @@ class _ImportCsvSheetState extends State<_ImportCsvSheet> {
               labelText: 'Assign to Account',
               prefixIcon: const Icon(PesaFlowIcons.wallet, size: 20),
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 14,
+                horizontal: kSpacing16,
+                vertical: kSpacing14,
               ),
             ),
             items: [
@@ -311,8 +311,8 @@ class _ImportCsvSheetState extends State<_ImportCsvSheet> {
               labelText: 'Default Category',
               prefixIcon: const Icon(PesaFlowIcons.category, size: 20),
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 14,
+                horizontal: kSpacing16,
+                vertical: kSpacing14,
               ),
             ),
             items: widget.categories

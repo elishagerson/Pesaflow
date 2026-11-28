@@ -309,7 +309,7 @@ class _HandleBar extends StatelessWidget {
             color: theme.colorScheme.onSurface.withValues(
               alpha: 0.25 + dragOpacity,
             ),
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: BorderRadius.circular(AppTheme.radiusPill),
           ),
         ),
       ),

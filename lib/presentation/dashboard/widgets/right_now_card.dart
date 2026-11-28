@@ -113,7 +113,7 @@ class RightNowCard extends ConsumerWidget {
               ),
               const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: kSpacing6, vertical: kSpacing2),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.error.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(AppTheme.radiusPill),
@@ -181,7 +181,7 @@ class RightNowCard extends ConsumerWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                              const SizedBox(height: 2),
+                              const SizedBox(height: kSpacing2),
                               Text(
                                 item.subtitle,
                                 style: context.ts(

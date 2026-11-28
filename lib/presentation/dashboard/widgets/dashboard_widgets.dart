@@ -243,8 +243,8 @@ class _HubCard extends StatelessWidget {
                 if (badgeCount != null && badgeCount! > 0)
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
+                      horizontal: kSpacing6,
+                      vertical: kSpacing2,
                     ),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.error,

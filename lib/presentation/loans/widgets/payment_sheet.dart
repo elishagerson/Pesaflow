@@ -52,10 +52,10 @@ class LoanProgressRing extends StatelessWidget {
             size: 64,
             thickness: 5,
             color: context.appColors.incomeColor,
-            trackColor: onSurface.withValues(alpha: 0.07),
+            trackColor: onSurface.withValues(alpha: 0.14),
             child: Text(
               '${(paidFraction * 100).round()}%',
-              style: context.ts(13, fontWeight: FontWeight.w700),
+              style: context.ts(13, fontWeight: FontWeight.w700, tabular: true),
             ),
           ),
         ),
@@ -248,7 +248,7 @@ class LoanPayoffSimulatorCard extends StatelessWidget {
                     'Paid: ${(currentFraction * 100).round()}%',
                     style: context.ts(11, color: context.appColors.textMedium),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: kSpacing2),
                   Text(
                     CurrencyFormatter.formatCents(currentPaid),
                     style: context.ts(
@@ -275,7 +275,7 @@ class LoanPayoffSimulatorCard extends StatelessWidget {
                         color: context.appColors.textMedium,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       CurrencyFormatter.formatCents(projectedRemaining),
                       style: context.ts(
@@ -299,7 +299,7 @@ class LoanPayoffSimulatorCard extends StatelessWidget {
                         color: context.appColors.textMedium,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       CurrencyFormatter.formatCents(currentRemaining),
                       style: context.ts(
@@ -524,8 +524,8 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                         ),
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
-                                            horizontal: 10,
-                                            vertical: 5,
+                                            horizontal: kSpacing10,
+                                            vertical: kSpacing5,
                                           ),
                                           decoration: BoxDecoration(
                                             color: theme
@@ -567,8 +567,8 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                       ),
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
+                                          horizontal: kSpacing10,
+                                          vertical: kSpacing5,
                                         ),
                                         decoration: BoxDecoration(
                                           color: theme.colorScheme.error
@@ -861,7 +861,7 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                                                 : onSurface,
                                                           ),
                                                     ),
-                                                    const SizedBox(height: 2),
+                                                    const SizedBox(height: kSpacing2),
                                                     Row(
                                                       children: [
                                                         Text(
@@ -888,8 +888,8 @@ void showPaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                                           Container(
                                                             padding:
                                                                 const EdgeInsets.symmetric(
-                                                                  horizontal: 6,
-                                                                  vertical: 2,
+                                                                  horizontal: kSpacing6,
+                                                                  vertical: kSpacing2,
                                                                 ),
                                                             decoration: BoxDecoration(
                                                               color: context

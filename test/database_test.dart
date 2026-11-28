@@ -305,4 +305,98 @@ void main() {
       expect(account?.balance, 10000000);
     });
   });
+
+  group('Drift Migration Verification', () {
+    test(
+      'onUpgrade handles pre-existing destination_account_id and out-of-order schema versions without duplicate column errors',
+      () async {
+        final migratedDb = AppDatabase(
+          NativeDatabase.memory(
+            setup: (rawDb) {
+              rawDb.execute('''
+                CREATE TABLE transactions (
+                  id TEXT NOT NULL PRIMARY KEY,
+                  account_id TEXT NOT NULL,
+                  destination_account_id TEXT NULL,
+                  category_id TEXT NULL,
+                  tracker_id TEXT NULL,
+                  amount INTEGER NOT NULL,
+                  type TEXT NOT NULL,
+                  description TEXT NULL,
+                  provider TEXT NULL,
+                  sender TEXT NULL,
+                  recipient TEXT NULL,
+                  reference TEXT NULL,
+                  raw_sms TEXT NULL,
+                  sms_timestamp INTEGER NULL,
+                  balance_after INTEGER NULL,
+                  source TEXT NOT NULL DEFAULT 'manual',
+                  created_at INTEGER NOT NULL,
+                  updated_at INTEGER NOT NULL
+                );
+              ''');
+              rawDb.execute('''
+                CREATE TABLE categories (
+                  id TEXT NOT NULL PRIMARY KEY,
+                  name TEXT NOT NULL,
+                  icon TEXT NOT NULL,
+                  color TEXT NOT NULL,
+                  type TEXT NOT NULL,
+                  is_system INTEGER NOT NULL DEFAULT 0,
+                  sort_order INTEGER NOT NULL DEFAULT 0,
+                  created_at INTEGER NOT NULL
+                );
+              ''');
+              rawDb.execute('''
+                CREATE TABLE budgets (
+                  id TEXT NOT NULL PRIMARY KEY,
+                  category_id TEXT NULL,
+                  name TEXT NOT NULL,
+                  amount INTEGER NOT NULL,
+                  period_type TEXT NOT NULL,
+                  start_date INTEGER NOT NULL,
+                  tracker_id TEXT NULL,
+                  group_id TEXT NULL,
+                  is_active INTEGER NOT NULL DEFAULT 1,
+                  created_at INTEGER NOT NULL
+                );
+              ''');
+              rawDb.execute('''
+                CREATE TABLE budget_periods (
+                  id TEXT NOT NULL PRIMARY KEY,
+                  budget_id TEXT NOT NULL,
+                  period_start INTEGER NOT NULL,
+                  period_end INTEGER NOT NULL,
+                  allocated_amount INTEGER NOT NULL,
+                  spent_amount INTEGER NOT NULL DEFAULT 0,
+                  rollover_amount INTEGER NOT NULL DEFAULT 0,
+                  is_closed INTEGER NOT NULL DEFAULT 0,
+                  created_at INTEGER NOT NULL
+                );
+              ''');
+              rawDb.execute('''
+                CREATE TABLE savings_goal_contributions (
+                  id TEXT NOT NULL PRIMARY KEY,
+                  savings_goal_id TEXT NOT NULL,
+                  transaction_id TEXT NULL,
+                  amount INTEGER NOT NULL,
+                  created_at INTEGER NOT NULL
+                );
+              ''');
+              rawDb.execute('PRAGMA user_version = 4;');
+            },
+          ),
+        );
+        addTearDown(() async => migratedDb.close());
+
+        final txs = await migratedDb.select(migratedDb.transactions).get();
+        expect(txs, isEmpty);
+
+        final versionRow = await migratedDb
+            .customSelect('PRAGMA user_version')
+            .getSingle();
+        expect(versionRow.read<int>('user_version'), 16);
+      },
+    );
+  });
 }

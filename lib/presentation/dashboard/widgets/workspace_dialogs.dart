@@ -30,14 +30,14 @@ void showWorkspaceSelectorSheet(BuildContext context, WidgetRef ref) {
       final activeTrackerId = ref.watch(activeTrackerIdProvider);
 
       return ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusDialog)),
         child: LiquidGlassOverlay(
           grainSeed: 0xA8B9,
           child: Container(
             decoration: BoxDecoration(
               color: theme.colorScheme.surface.withValues(alpha: 0.60),
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(24.0),
+                top: Radius.circular(AppTheme.radiusDialog),
               ),
             ),
             padding: const EdgeInsets.symmetric(

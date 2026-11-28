@@ -32,6 +32,7 @@ import 'package:pesaflow/presentation/common/widgets/app_fab.dart';
 import 'package:pesaflow/presentation/common/widgets/staggered_animation.dart';
 import 'package:pesaflow/presentation/common/widgets/staggered_list.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
+import 'package:pesaflow/presentation/common/widgets/pesa_segmented_control.dart';
 import 'package:pesaflow/presentation/common/widgets/undo_delete.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 import 'package:pesaflow/presentation/transactions/transaction_detail_screen.dart';
@@ -379,8 +380,8 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 10,
+                            horizontal: kSpacing14,
+                            vertical: kSpacing10,
                           ),
                           child: Icon(
                             PesaFlowIcons.search,
@@ -461,79 +462,35 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
             ),
 
             // ── TYPE FILTER BAR (Compact iOS Segmented Control) ──
-            Container(
-              height: 38,
+            PesaSegmentedControl<String>(
+              height: 40,
               margin: const EdgeInsets.fromLTRB(
                 kSpacing16,
                 kSpacing2,
                 kSpacing16,
                 kSpacing6,
               ),
-              padding: const EdgeInsets.all(kSpacing4),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest.withValues(
-                  alpha: 0.45,
+              selectedValue: activeType,
+              onChanged: (type) =>
+                  ref.read(transactionTypeFilterProvider.notifier).state = type,
+              segments: [
+                const PesaSegment(value: 'All', label: 'All'),
+                PesaSegment(
+                  value: 'Income',
+                  label: 'Income',
+                  activeColor: context.appColors.incomeColor,
                 ),
-                borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-              ),
-              child: Row(
-                children: ['All', 'Income', 'Expense', 'Transfer'].map((type) {
-                  final isSelected = activeType == type;
-                  final Color typeColor = switch (type) {
-                    'Income' => context.appColors.incomeColor,
-                    'Expense' => context.appColors.expenseColor,
-                    'Transfer' => context.appColors.transferColor,
-                    _ => theme.colorScheme.onSurface,
-                  };
-                  return Expanded(
-                    child: TactileSpringContainer(
-                      onTap: () {
-                        PesaHaptics.selection();
-                        ref.read(transactionTypeFilterProvider.notifier).state =
-                            type;
-                      },
-                      child: AnimatedContainer(
-                        duration: MotionTokens.durationFast,
-                        curve: Curves.easeOutCubic,
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? theme.colorScheme.surface
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(
-                            AppTheme.radiusPill,
-                          ),
-                          boxShadow: isSelected
-                              ? [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.08),
-                                    blurRadius: 4,
-                                    offset: const Offset(0, 1),
-                                  ),
-                                ]
-                              : null,
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          type,
-                          style: context.ts(
-                            12.5,
-                            color: isSelected
-                                ? (type == 'All'
-                                      ? theme.colorScheme.onSurface
-                                      : typeColor)
-                                : theme.colorScheme.onSurfaceVariant.withValues(
-                                    alpha: 0.7,
-                                  ),
-                            fontWeight: isSelected
-                                ? FontWeight.w700
-                                : FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
+                PesaSegment(
+                  value: 'Expense',
+                  label: 'Expense',
+                  activeColor: context.appColors.expenseColor,
+                ),
+                PesaSegment(
+                  value: 'Transfer',
+                  label: 'Transfer',
+                  activeColor: context.appColors.transferColor,
+                ),
+              ],
             ),
 
             // ── ACTIVE SECONDARY FILTERS BAR ──
@@ -686,8 +643,8 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                                         },
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
-                                            horizontal: 24,
-                                            vertical: 14,
+                                            horizontal: kSpacing24,
+                                            vertical: kSpacing14,
                                           ),
                                           decoration: BoxDecoration(
                                             color: theme.colorScheme.primary,
@@ -1505,7 +1462,7 @@ class _FilterChip extends StatelessWidget {
           TactileSpringContainer(
             onTap: onDeleted,
             child: Padding(
-              padding: const EdgeInsets.all(2),
+              padding: const EdgeInsets.all(kSpacing2),
               child: Icon(
                 PesaFlowIcons.clear,
                 size: 12,

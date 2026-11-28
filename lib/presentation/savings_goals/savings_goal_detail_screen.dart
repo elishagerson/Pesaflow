@@ -201,13 +201,13 @@ class _SavingsGoalDetailScreenState
           builder: (context, scrollController) {
             return ClipRRect(
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(24),
+                top: Radius.circular(AppTheme.radiusDialog),
               ),
               child: Container(
                 decoration: BoxDecoration(
                   color: theme.colorScheme.surface.withValues(alpha: 0.94),
                   borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(24),
+                    top: Radius.circular(AppTheme.radiusDialog),
                   ),
                 ),
                 child: StatefulBuilder(

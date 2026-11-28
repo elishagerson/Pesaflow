@@ -622,7 +622,7 @@ class _SmsReviewScreenState extends ConsumerState<SmsReviewScreen> {
                                                         height: 22,
                                                         margin:
                                                             const EdgeInsets.only(
-                                                              top: 2,
+                                                              top: kSpacing2,
                                                               right: kSpacing10,
                                                             ),
                                                         decoration: BoxDecoration(
@@ -1442,7 +1442,7 @@ class _ActionPill extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: kSpacing10,
-          vertical: 5,
+          vertical: kSpacing5,
         ),
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.10),

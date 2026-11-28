@@ -111,7 +111,9 @@ class _TrackRingState extends State<TrackRing>
   Widget build(BuildContext context) {
     final appColors = context.appColors;
     final fill = widget.color ?? appColors.brandColor;
-    final track = widget.trackColor ?? appColors.surfaceContainerHighest;
+    final track =
+        widget.trackColor ??
+        Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.14);
     final diameter = widget.size ?? (widget.thickness * 8);
 
     return Semantics(

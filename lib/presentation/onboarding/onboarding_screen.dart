@@ -318,8 +318,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               selectedColor: theme.colorScheme.onSurface,
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 28,
-                                  vertical: 14,
+                                  horizontal: kSpacing28,
+                                  vertical: kSpacing14,
                                 ),
                                 decoration: BoxDecoration(
                                   gradient: LinearGradient(

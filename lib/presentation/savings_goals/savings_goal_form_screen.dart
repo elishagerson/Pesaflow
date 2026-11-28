@@ -686,9 +686,9 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
                                     hintText: 'e.g. 1,500,000',
                                     prefixIcon: Padding(
                                       padding: const EdgeInsets.only(
-                                        left: 14,
-                                        right: 8,
-                                        top: 14,
+                                        left: kSpacing14,
+                                        right: kSpacing8,
+                                        top: kSpacing14,
                                       ),
                                       child: Text(
                                         'TSh',
@@ -725,8 +725,8 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
                                       onTap: () => _adjustAmount(amt),
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
+                                          horizontal: kSpacing10,
+                                          vertical: kSpacing5,
                                         ),
                                         decoration: BoxDecoration(
                                           color: theme
@@ -756,8 +756,8 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
                                       onTap: _clearAmount,
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
+                                          horizontal: kSpacing10,
+                                          vertical: kSpacing5,
                                         ),
                                         decoration: BoxDecoration(
                                           color: theme.colorScheme.error
@@ -825,8 +825,8 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
                                       onTap: () => _setDateHorizon(days),
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
+                                          horizontal: kSpacing10,
+                                          vertical: kSpacing5,
                                         ),
                                         decoration: BoxDecoration(
                                           color: isSelected
@@ -1046,8 +1046,8 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
                                               ),
                                               if (isSelected)
                                                 Positioned(
-                                                  right: 2,
-                                                  bottom: 2,
+                                                  right: kSpacing2,
+                                                  bottom: kSpacing2,
                                                   child: Container(
                                                     width: 14,
                                                     height: 14,

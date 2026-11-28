@@ -140,5 +140,8 @@
   "edit_category": "Hariri Kundi",
   "add_custom_category": "Ongeza Kundi Maalum",
   "background_sms_reliability": "Uaminifu wa SMS ya Mandharinyuma",
-  "background_sms_reliability_body": "Weka ukamataji wa SMS uendelee kufanya kazi kwenye Tecno, Infinix, Xiaomi na Samsung"
+  "background_sms_reliability_body": "Weka ukamataji wa SMS uendelee kufanya kazi kwenye Tecno, Infinix, Xiaomi na Samsung",
+  "home": "Nyumbani",
+  "retry": "Jaribu tena",
+  "dismiss": "Ondoa"
 }

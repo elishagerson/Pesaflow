@@ -154,7 +154,7 @@ Future<void> showQuickDepositSheet(
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(height: kSpacing2),
                             Text(
                               remainingCents > 0
                                   ? '${CurrencyFormatter.formatCents(remainingCents)} remaining to target'
@@ -261,7 +261,7 @@ Future<void> showQuickDepositSheet(
                                     color: sheetCtx.appColors.textMedium,
                                   ),
                                 ),
-                                const SizedBox(height: 2),
+                                const SizedBox(height: kSpacing2),
                                 Text(
                                   CurrencyFormatter.formatCents(currentAmt),
                                   style: sheetCtx.ts(
@@ -290,7 +290,7 @@ Future<void> showQuickDepositSheet(
                                       color: sheetCtx.appColors.textMedium,
                                     ),
                                   ),
-                                  const SizedBox(height: 2),
+                                  const SizedBox(height: kSpacing2),
                                   Text(
                                     CurrencyFormatter.formatCents(projectedAmt),
                                     style: sheetCtx.ts(
@@ -312,7 +312,7 @@ Future<void> showQuickDepositSheet(
                                       color: sheetCtx.appColors.textMedium,
                                     ),
                                   ),
-                                  const SizedBox(height: 2),
+                                  const SizedBox(height: kSpacing2),
                                   Text(
                                     CurrencyFormatter.formatCents(targetAmt),
                                     style: sheetCtx.ts(
@@ -356,7 +356,7 @@ Future<void> showQuickDepositSheet(
                         padding: const EdgeInsets.only(
                           left: kSpacing14,
                           right: kSpacing8,
-                          top: 12,
+                          top: kSpacing12,
                         ),
                         child: Text(
                           'TSh',

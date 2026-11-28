@@ -172,7 +172,7 @@ class _SmsReviewDialogState extends ConsumerState<SmsReviewDialog> {
                     const SizedBox(height: kSpacing4),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
+                        horizontal: kSpacing10,
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(

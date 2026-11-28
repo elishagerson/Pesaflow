@@ -254,13 +254,13 @@ class _AffordabilityCheckViewState
                                     fit: BoxFit.cover,
                                   ),
                                   Positioned(
-                                    top: 2,
-                                    right: 2,
+                                    top: kSpacing2,
+                                    right: kSpacing2,
                                     child: GestureDetector(
                                       onTap: () =>
                                           setState(() => _photoPath = null),
                                       child: Container(
-                                        padding: const EdgeInsets.all(2),
+                                        padding: const EdgeInsets.all(kSpacing2),
                                         decoration: BoxDecoration(
                                           color: Colors.black.withValues(
                                             alpha: 0.6,

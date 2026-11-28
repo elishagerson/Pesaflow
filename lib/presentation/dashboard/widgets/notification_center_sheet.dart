@@ -193,7 +193,7 @@ class _NotificationCenterSheetState
                               ],
                             ],
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: kSpacing2),
                           Row(
                             children: [
                               Container(
@@ -208,7 +208,7 @@ class _NotificationCenterSheetState
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 5),
+                              const SizedBox(width: kSpacing5),
                               Text(
                                 counts.total > 0
                                     ? '${counts.total} items require attention'
@@ -258,7 +258,7 @@ class _NotificationCenterSheetState
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 9,
-                            vertical: 5,
+                            vertical: kSpacing5,
                           ),
                           decoration: BoxDecoration(
                             color: theme.colorScheme.surfaceContainerHigh,
@@ -278,7 +278,7 @@ class _NotificationCenterSheetState
                                 size: 12,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
-                              const SizedBox(width: 4),
+                              const SizedBox(width: kSpacing4),
                               Text(
                                 'Dismiss All',
                                 style: context.ts(
@@ -541,7 +541,7 @@ class _NotificationCenterSheetState
         duration: MotionTokens.durationMicro,
         padding: const EdgeInsets.symmetric(
           horizontal: kSpacing10,
-          vertical: 5,
+          vertical: kSpacing5,
         ),
         decoration: BoxDecoration(
           color: isSelected
@@ -565,9 +565,9 @@ class _NotificationCenterSheetState
               ),
             ),
             if (count > 0) ...[
-              const SizedBox(width: 5),
+              const SizedBox(width: kSpacing5),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                padding: const EdgeInsets.symmetric(horizontal: kSpacing5, vertical: 1),
                 decoration: BoxDecoration(
                   color: isSelected
                       ? accentColor
@@ -614,7 +614,7 @@ class _NotificationCenterSheetState
           ),
           const SizedBox(width: kSpacing6),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+            padding: const EdgeInsets.symmetric(horizontal: kSpacing5, vertical: 1),
             decoration: BoxDecoration(
               color: color.withValues(alpha: context.appColors.badgeFillAlpha),
               borderRadius: BorderRadius.circular(AppTheme.radiusPill),
@@ -901,7 +901,7 @@ class _NotificationCenterSheetState
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       accountName,
                       maxLines: 1,
@@ -928,7 +928,7 @@ class _NotificationCenterSheetState
                       color: context.appColors.incomeColor,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: kSpacing4),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: kSpacing10,
@@ -1049,7 +1049,7 @@ class _NotificationCenterSheetState
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       '${bill.frequency.toUpperCase()} • Interval: ${bill.intervalValue}',
                       maxLines: 1,
@@ -1076,7 +1076,7 @@ class _NotificationCenterSheetState
                       color: context.appColors.expenseColor,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: kSpacing4),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: kSpacing10,
@@ -1210,7 +1210,7 @@ class _NotificationCenterSheetState
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       '${CurrencyFormatter.formatCents(goal.currentAmount)} of ${CurrencyFormatter.formatCents(goal.targetAmount)} • $pctInt% saved',
                       maxLines: 1,
@@ -1228,7 +1228,7 @@ class _NotificationCenterSheetState
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: kSpacing12,
-                  vertical: 4,
+                  vertical: kSpacing4,
                 ),
                 decoration: BoxDecoration(
                   color: goalColor.withValues(
@@ -1347,7 +1347,7 @@ class _NotificationCenterSheetState
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       isExceeded
                           ? 'Over budget by $diffAmount'
@@ -1369,7 +1369,7 @@ class _NotificationCenterSheetState
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: kSpacing12,
-                  vertical: 4,
+                  vertical: kSpacing4,
                 ),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.error.withValues(
@@ -1492,7 +1492,7 @@ class _NotificationCenterSheetState
                         ),
                       ],
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       isOverdue ? 'Repayment Overdue' : 'Due Soon',
                       maxLines: 1,
@@ -1521,7 +1521,7 @@ class _NotificationCenterSheetState
                       color: theme.colorScheme.onSurface,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: kSpacing4),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: kSpacing10,

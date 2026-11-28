@@ -245,7 +245,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     showSpringSheet(
       context,
       builder: (ctx) => ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusDialog)),
         child: Container(
           padding: const EdgeInsets.symmetric(
             vertical: kSpacing24,

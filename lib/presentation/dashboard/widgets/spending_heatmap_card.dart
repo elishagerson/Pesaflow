@@ -227,7 +227,7 @@ class _SpendingHeatmapCardState extends ConsumerState<SpendingHeatmapCard> {
                                 wIndex == 0 || hasFirstOfMonth;
 
                             return Padding(
-                              padding: const EdgeInsets.only(right: 6.0),
+                              padding: const EdgeInsets.only(right: kSpacing6),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.end,
                                 children: [

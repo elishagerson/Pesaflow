@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/theme/app_colors_theme.dart';
+import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
@@ -32,7 +33,9 @@ Future<DateTime?> showIosDatePicker(
         height: 320,
         decoration: BoxDecoration(
           color: appColors.surfaceHigh,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppTheme.radiusDialog),
+          ),
         ),
         child: Column(
           children: [
@@ -55,7 +58,7 @@ Future<DateTime?> showIosDatePicker(
                         vertical: kSpacing4,
                       ),
                       child: Text(
-                        'Cancel',
+                        ctx.l10n.cancel,
                         style: ctx
                             .ts(16)
                             .copyWith(color: theme.colorScheme.primary),
@@ -72,7 +75,7 @@ Future<DateTime?> showIosDatePicker(
                         vertical: kSpacing4,
                       ),
                       child: Text(
-                        'Done',
+                        ctx.l10n.done,
                         style: ctx
                             .ts(16, fontWeight: FontWeight.w600)
                             .copyWith(color: theme.colorScheme.primary),

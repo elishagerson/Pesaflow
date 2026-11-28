@@ -168,8 +168,8 @@ class _TransactionFilterSheetContent extends ConsumerWidget {
                 rows: [
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
+                      horizontal: kSpacing16,
+                      vertical: kSpacing8,
                     ),
                     child: Row(
                       children: [
@@ -183,8 +183,8 @@ class _TransactionFilterSheetContent extends ConsumerWidget {
                                   hintText: '0',
                                   prefixText: 'TSh ',
                                   contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 10,
+                                    horizontal: kSpacing12,
+                                    vertical: kSpacing10,
                                   ),
                                 )
                                 .copyWith(isDense: true),
@@ -212,8 +212,8 @@ class _TransactionFilterSheetContent extends ConsumerWidget {
                                   hintText: '1000000',
                                   prefixText: 'TSh ',
                                   contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 10,
+                                    horizontal: kSpacing12,
+                                    vertical: kSpacing10,
                                   ),
                                 )
                                 .copyWith(isDense: true),
@@ -235,8 +235,8 @@ class _TransactionFilterSheetContent extends ConsumerWidget {
                 rows: [
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
+                      horizontal: kSpacing16,
+                      vertical: kSpacing8,
                     ),
                     child: Row(
                       children: [
@@ -348,8 +348,8 @@ class _TransactionFilterSheetContent extends ConsumerWidget {
                 rows: [
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
+                      horizontal: kSpacing16,
+                      vertical: kSpacing8,
                     ),
                     child: categories.isEmpty
                         ? Text(

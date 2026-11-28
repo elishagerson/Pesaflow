@@ -214,7 +214,7 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
                             // Severity badge
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
+                                horizontal: kSpacing6,
                                 vertical: 3,
                               ),
                               decoration: BoxDecoration(

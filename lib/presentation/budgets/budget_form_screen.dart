@@ -551,7 +551,7 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       selectedCat != null
                           ? selectedCat.name
@@ -858,8 +858,8 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                                     child: Container(
                                                       padding:
                                                           const EdgeInsets.symmetric(
-                                                            horizontal: 10,
-                                                            vertical: 5,
+                                                            horizontal: kSpacing10,
+                                                            vertical: kSpacing5,
                                                           ),
                                                       decoration: BoxDecoration(
                                                         color: theme
@@ -913,8 +913,8 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                                   child: Container(
                                                     padding:
                                                         const EdgeInsets.symmetric(
-                                                          horizontal: 10,
-                                                          vertical: 5,
+                                                          horizontal: kSpacing10,
+                                                          vertical: kSpacing5,
                                                         ),
                                                     decoration: BoxDecoration(
                                                       color: theme
@@ -1314,8 +1314,8 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                             ),
                             child: GlassCard(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 12,
+                                horizontal: kSpacing16,
+                                vertical: kSpacing12,
                               ),
                               borderRadius: AppTheme.radiusCard,
                               elevation: CardElevation.medium,

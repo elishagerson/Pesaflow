@@ -45,9 +45,9 @@ class _IosTabBarState extends State<IosTabBar> {
         : IosTabBar.navBarHeight;
 
     final tabs = [
-      const _TabConfig(
+      _TabConfig(
         routeIndex: 0,
-        label: 'Home',
+        label: context.l10n.home,
         icon: PesaFlowIcons.home,
         activeIcon: PesaFlowIcons.home,
       ),
@@ -234,7 +234,7 @@ class IosNavBar extends StatelessWidget implements PreferredSizeWidget {
         leading ??
         (effectiveCanPop
             ? IconButton(
-                tooltip: 'Back',
+                tooltip: context.l10n.back,
                 icon: const Icon(PesaFlowIcons.back, size: 20),
                 onPressed: () => Navigator.of(context).maybePop(),
               )
@@ -265,7 +265,7 @@ class IosNavBar extends StatelessWidget implements PreferredSizeWidget {
               return Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: kSpacing16,
-                  vertical: 6,
+                  vertical: kSpacing6,
                 ),
                 child: SizedBox(
                   height: 44,

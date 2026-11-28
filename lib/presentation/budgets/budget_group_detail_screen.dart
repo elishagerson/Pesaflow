@@ -739,7 +739,7 @@ class _SubBudgetCard extends ConsumerWidget {
                               color: onSurface,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: kSpacing2),
                           Text(
                             '${CurrencyFormatter.formatCents(subBudget.spentInPeriod)} of ${CurrencyFormatter.formatCents(allocated)}',
                             style: context.ts(
@@ -752,8 +752,8 @@ class _SubBudgetCard extends ConsumerWidget {
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
+                        horizontal: kSpacing6,
+                        vertical: kSpacing2,
                       ),
                       decoration: BoxDecoration(
                         color: paceColor.withValues(alpha: 0.1),

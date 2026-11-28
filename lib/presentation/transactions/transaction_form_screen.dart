@@ -1,6 +1,7 @@
 import 'package:pesaflow/presentation/state/state_providers.dart';
 import 'package:pesaflow/presentation/common/widgets/ios_date_picker_sheet.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
+import 'package:pesaflow/presentation/common/widgets/pesa_segmented_control.dart';
 import 'package:pesaflow/presentation/common/widgets/custom_toast.dart';
 import 'package:pesaflow/presentation/common/widgets/add_category_dialog.dart';
 
@@ -937,13 +938,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                           horizontal: kSpacing32,
                         ),
                         height: 44,
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surfaceContainerHigh
-                              .withValues(alpha: 0.4),
-                          borderRadius: BorderRadius.circular(
-                            AppTheme.radiusPill,
-                          ),
-                        ),
+                        decoration: PesaSegmentedControl.trackDecoration(context),
                         padding: const EdgeInsets.all(kSpacing4),
                         child: LayoutBuilder(
                           builder: (context, constraints) {
@@ -962,21 +957,10 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                                   bottom: 0,
                                   width: tabWidth,
                                   child: Container(
-                                    decoration: BoxDecoration(
-                                      color: theme
-                                          .colorScheme
-                                          .surfaceContainerHigh,
-                                      borderRadius: BorderRadius.circular(
-                                        AppTheme.radiusPill,
-                                      ),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: context.appColors.shadowMedium,
-                                          blurRadius: 4,
-                                          offset: const Offset(0, 1),
+                                    decoration:
+                                        PesaSegmentedControl.activePillDecoration(
+                                          context,
                                         ),
-                                      ],
-                                    ),
                                   ),
                                 ),
                                 Row(
