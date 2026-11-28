@@ -13,6 +13,7 @@ import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
+import 'package:pesaflow/presentation/common/widgets/motion/haptic_pattern.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
@@ -370,7 +371,6 @@ class _RecurringTransactionFormScreenState
   }
 
   void _applyStarter(_RecurringStarter starter) {
-    PesaHaptics.selection();
     setState(() {
       _descriptionController.text = starter.title;
       _amountController.text = starter.amount.toString();
@@ -401,11 +401,11 @@ class _RecurringTransactionFormScreenState
       context,
       message: 'Applied ${starter.title} starter',
       type: ToastType.success,
+      haptic: false,
     );
   }
 
   void _incrementAmount(int delta) {
-    PesaHaptics.selection();
     final current =
         int.tryParse(
           _amountController.text.replaceAll(RegExp(r'[^0-9]'), ''),
@@ -418,7 +418,6 @@ class _RecurringTransactionFormScreenState
   }
 
   void _clearAmount() {
-    PesaHaptics.selection();
     setState(() {
       _amountController.clear();
     });
@@ -450,9 +449,11 @@ class _RecurringTransactionFormScreenState
   }
 
   Future<void> _submit() async {
+    if (_isLoading) return;
     if (!_formKey.currentState!.validate()) {
+      PesaHaptics.error();
       setState(() => _shakeFields = true);
-      Future.delayed(MotionTokens.durationDelayedNav, () {
+      Future.delayed(MotionTokens.durationSlow, () {
         if (mounted) setState(() => _shakeFields = false);
       });
       return;
@@ -619,7 +620,6 @@ class _RecurringTransactionFormScreenState
               final isSelected = account.id == _selectedAccountId;
               return TactileSpringContainer(
                 onTap: () {
-                  PesaHaptics.selection();
                   setState(() => _selectedAccountId = account.id);
                   Navigator.of(sheetContext).pop();
                 },
@@ -761,7 +761,6 @@ class _RecurringTransactionFormScreenState
 
                       return TactileSpringContainer(
                         onTap: () {
-                          PesaHaptics.selection();
                           setState(() => _selectedCategoryId = cat.id);
                           Navigator.of(sheetContext).pop();
                         },
@@ -993,8 +992,10 @@ class _RecurringTransactionFormScreenState
           ),
           actions: [
             TextButton(
-              onPressed: () =>
-                  Navigator.of(context, rootNavigator: true).pop(false),
+              onPressed: () {
+                PesaHaptics.light();
+                Navigator.of(context, rootNavigator: true).pop(false);
+              },
               child: Text(context.l10n.keep_editing),
             ),
             ElevatedButton(
@@ -1002,8 +1003,10 @@ class _RecurringTransactionFormScreenState
                 backgroundColor: colors.expenseColor,
                 foregroundColor: theme.colorScheme.onPrimary,
               ),
-              onPressed: () =>
-                  Navigator.of(context, rootNavigator: true).pop(true),
+              onPressed: () {
+                PesaHaptics.heavy();
+                Navigator.of(context, rootNavigator: true).pop(true);
+              },
               child: Text(context.l10n.discard_2),
             ),
           ],
@@ -1027,6 +1030,7 @@ class _RecurringTransactionFormScreenState
               actions: _isEditing
                   ? [
                       TactileSpringContainer(
+                        haptic: HapticType.rigid,
                         onTap: () async {
                           final confirm = await ModernDialog.show<bool>(
                             context: context,
@@ -1038,10 +1042,13 @@ class _RecurringTransactionFormScreenState
                             ),
                             actions: [
                               TextButton(
-                                onPressed: () => Navigator.of(
-                                  context,
-                                  rootNavigator: true,
-                                ).pop(false),
+                                onPressed: () {
+                                  PesaHaptics.light();
+                                  Navigator.of(
+                                    context,
+                                    rootNavigator: true,
+                                  ).pop(false);
+                                },
                                 child: Text(context.l10n.cancel_2),
                               ),
                               ElevatedButton(
@@ -1049,10 +1056,13 @@ class _RecurringTransactionFormScreenState
                                   backgroundColor: theme.colorScheme.error,
                                   foregroundColor: theme.colorScheme.onError,
                                 ),
-                                onPressed: () => Navigator.of(
-                                  context,
-                                  rootNavigator: true,
-                                ).pop(true),
+                                onPressed: () {
+                                  PesaHaptics.heavy();
+                                  Navigator.of(
+                                    context,
+                                    rootNavigator: true,
+                                  ).pop(true);
+                                },
                                 child: Text(context.l10n.delete_2),
                               ),
                             ],
@@ -1800,7 +1810,6 @@ class _RecurringTransactionFormScreenState
           return Expanded(
             child: TactileSpringContainer(
               onTap: () {
-                PesaHaptics.selection();
                 setState(() {
                   _type = opt['key'] as String;
                   _selectedCategoryId = null; // reset on type change
@@ -1904,7 +1913,6 @@ class _RecurringTransactionFormScreenState
                     padding: const EdgeInsets.only(right: kSpacing6),
                     child: TactileSpringContainer(
                       onTap: () {
-                        PesaHaptics.selection();
                         final current = _keywordsController.text.trim();
                         if (active) {
                           final cleaned = current
@@ -2417,7 +2425,6 @@ class _RecurringTransactionFormScreenState
                   padding: const EdgeInsets.only(right: kSpacing8),
                   child: TactileSpringContainer(
                     onTap: () {
-                      PesaHaptics.selection();
                       setState(() => _frequency = freq);
                     },
                     child: Container(
@@ -2607,7 +2614,6 @@ class _RecurringTransactionFormScreenState
               if (_endDate != null)
                 TactileSpringContainer(
                   onTap: () {
-                    PesaHaptics.selection();
                     setState(() => _endDate = null);
                   },
                   child: Text(
@@ -2682,12 +2688,8 @@ class _RecurringTransactionFormScreenState
     final theme = Theme.of(context);
 
     return TactileSpringContainer(
-      onTap: _isLoading
-          ? null
-          : () {
-              PesaHaptics.medium();
-              _submit();
-            },
+      haptic: HapticType.impact,
+      onTap: _isLoading ? null : _submit,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: kSpacing16),
@@ -2704,40 +2706,45 @@ class _RecurringTransactionFormScreenState
             ),
           ],
         ),
-        child: _isLoading
-            ? Center(
-                child: SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: theme.colorScheme.onPrimary,
-                  ),
-                ),
-              )
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    _isEditing ? PesaFlowIcons.check : PesaFlowIcons.add,
-                    size: 18,
-                    color: theme.colorScheme.onPrimary,
-                  ),
-                  const SizedBox(width: kSpacing8),
-                  Text(
-                    _isEditing
-                        ? 'Update Recurring Flow'
-                        : 'Create Recurring Flow',
-                    textAlign: TextAlign.center,
-                    style: context.ts(
-                      16,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.3,
+        child: AnimatedSwitcher(
+          duration: MotionTokens.durationMicro,
+          child: _isLoading
+              ? Center(
+                  key: const ValueKey('loading'),
+                  child: SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
                       color: theme.colorScheme.onPrimary,
                     ),
                   ),
-                ],
-              ),
+                )
+              : Row(
+                  key: const ValueKey('label'),
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      _isEditing ? PesaFlowIcons.check : PesaFlowIcons.add,
+                      size: 18,
+                      color: theme.colorScheme.onPrimary,
+                    ),
+                    const SizedBox(width: kSpacing8),
+                    Text(
+                      _isEditing
+                          ? 'Update Recurring Flow'
+                          : 'Create Recurring Flow',
+                      textAlign: TextAlign.center,
+                      style: context.ts(
+                        16,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.3,
+                        color: theme.colorScheme.onPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+        ),
       ),
     );
   }

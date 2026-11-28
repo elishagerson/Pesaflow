@@ -224,7 +224,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
   }
 
   void _applyStarter(_LoanStarter starter) {
-    PesaHaptics.selection();
     setState(() {
       _amountController.text = (starter.defaultAmountCents ~/ 100).toString();
       _descriptionController.text = starter.title;
@@ -240,7 +239,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
   }
 
   void _appendAmount(int cents) {
-    PesaHaptics.selection();
     final current = CurrencyFormatter.parseToCents(_amountController.text);
     final total = current + cents;
     _amountController.text = (total ~/ 100).toString();
@@ -248,13 +246,11 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
   }
 
   void _clearAmount() {
-    PesaHaptics.selection();
     _amountController.clear();
     setState(() {});
   }
 
   void _setTermDays(int days) {
-    PesaHaptics.selection();
     setState(() {
       _dueAt = _disbursedAt.add(Duration(days: days));
     });
@@ -287,7 +283,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
     if (!_formKey.currentState!.validate()) {
       setState(() => _shakeFields = true);
       PesaHaptics.error();
-      Future.delayed(MotionTokens.durationDelayedNav, () {
+      Future.delayed(MotionTokens.durationSlow, () {
         if (mounted) setState(() => _shakeFields = false);
       });
       return;
@@ -329,7 +325,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
       try {
         await ref.read(loanRepositoryProvider).updateLoan(updatedLoan);
         if (!mounted) return;
-        PesaHaptics.success();
         CustomToast.show(
           context,
           message: 'Loan updated successfully!',
@@ -337,7 +332,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
         );
         context.pop();
       } catch (e) {
-        PesaHaptics.error();
         if (!mounted) return;
         CustomToast.show(
           context,
@@ -374,7 +368,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
     try {
       await ref.read(loanRepositoryProvider).createLoan(loan);
       if (!mounted) return;
-      PesaHaptics.success();
       CustomToast.show(
         context,
         message: 'Loan created successfully!',
@@ -382,7 +375,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
       );
       context.pop();
     } catch (e) {
-      PesaHaptics.error();
       if (!mounted) return;
       CustomToast.show(
         context,
@@ -432,8 +424,10 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
           ),
           actions: [
             TextButton(
-              onPressed: () =>
-                  Navigator.of(context, rootNavigator: true).pop(false),
+              onPressed: () {
+                PesaHaptics.light();
+                Navigator.of(context, rootNavigator: true).pop(false);
+              },
               child: Text(context.l10n.keep_editing),
             ),
             ElevatedButton(
@@ -441,8 +435,10 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                 backgroundColor: context.appColors.expenseColor,
                 foregroundColor: theme.colorScheme.onPrimary,
               ),
-              onPressed: () =>
-                  Navigator.of(context, rootNavigator: true).pop(true),
+              onPressed: () {
+                PesaHaptics.heavy();
+                Navigator.of(context, rootNavigator: true).pop(true);
+              },
               child: Text(context.l10n.discard_2),
             ),
           ],
@@ -609,54 +605,59 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                         children: [
                           _buildInterestPresetsRow(theme, rate),
                           const SizedBox(height: kSpacing12),
-                          TextFormField(
-                            controller: _interestRateController,
-                            keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true,
-                            ),
-                            validator: (v) {
-                              if (v == null || v.trim().isEmpty) return null;
-                              final parsed = double.tryParse(v);
-                              if (parsed == null || parsed < 0) {
-                                return 'Enter a valid rate (e.g. 10)';
-                              }
-                              return null;
-                            },
-                            decoration: context.inputDecoration(
-                              labelText: 'Interest Rate (%) (Optional)',
-                              hintText: 'e.g. 10.0',
-                              prefixIcon: const Icon(
-                                PesaFlowIcons.percent,
-                                size: 18,
+                          ShakeWidget(
+                            shaking: _shakeFields,
+                            child: TextFormField(
+                              controller: _interestRateController,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              validator: (v) {
+                                if (v == null || v.trim().isEmpty) return null;
+                                final parsed = double.tryParse(v);
+                                if (parsed == null || parsed < 0) {
+                                  return 'Enter a valid rate (e.g. 10)';
+                                }
+                                return null;
+                              },
+                              decoration: context.inputDecoration(
+                                labelText: 'Interest Rate (%) (Optional)',
+                                hintText: 'e.g. 10.0',
+                                prefixIcon: const Icon(
+                                  PesaFlowIcons.percent,
+                                  size: 18,
+                                ),
+                                suffixIcon: rate != null && rate > 0
+                                    ? Container(
+                                        margin: const EdgeInsets.only(
+                                          right: kSpacing12,
+                                          top: kSpacing8,
+                                          bottom: kSpacing8,
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: kSpacing8,
+                                          vertical: kSpacing4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: context.appColors.expenseColor
+                                              .withValues(alpha: 0.12),
+                                          borderRadius: BorderRadius.circular(
+                                            AppTheme.radiusPill,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          '+${CurrencyFormatter.formatCents(interestCents)}',
+                                          style: context.ts(
+                                            11,
+                                            fontWeight: FontWeight.w700,
+                                            color:
+                                                context.appColors.expenseColor,
+                                          ),
+                                        ),
+                                      )
+                                    : null,
                               ),
-                              suffixIcon: rate != null && rate > 0
-                                  ? Container(
-                                      margin: const EdgeInsets.only(
-                                        right: kSpacing12,
-                                        top: kSpacing8,
-                                        bottom: kSpacing8,
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: kSpacing8,
-                                        vertical: kSpacing4,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: context.appColors.expenseColor
-                                            .withValues(alpha: 0.12),
-                                        borderRadius: BorderRadius.circular(
-                                          AppTheme.radiusPill,
-                                        ),
-                                      ),
-                                      child: Text(
-                                        '+${CurrencyFormatter.formatCents(interestCents)}',
-                                        style: context.ts(
-                                          11,
-                                          fontWeight: FontWeight.w700,
-                                          color: context.appColors.expenseColor,
-                                        ),
-                                      ),
-                                    )
-                                  : null,
                             ),
                           ),
                         ],
@@ -689,36 +690,41 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                             ],
                           ),
                           alignment: Alignment.center,
-                          child: _isSaving
-                              ? SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: theme.colorScheme.onPrimary,
-                                  ),
-                                )
-                              : Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      isEditing
-                                          ? PesaFlowIcons.check
-                                          : PesaFlowIcons.add,
-                                      size: 18,
+                          child: AnimatedSwitcher(
+                            duration: MotionTokens.durationMicro,
+                            child: _isSaving
+                                ? SizedBox(
+                                    key: const ValueKey('loading'),
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
                                       color: theme.colorScheme.onPrimary,
                                     ),
-                                    const SizedBox(width: kSpacing8),
-                                    Text(
-                                      isEditing ? 'Update Loan' : 'Record Loan',
-                                      style: context.ts(
-                                        15,
-                                        fontWeight: FontWeight.w700,
+                                  )
+                                : Row(
+                                    key: const ValueKey('label'),
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        isEditing
+                                            ? PesaFlowIcons.check
+                                            : PesaFlowIcons.add,
+                                        size: 18,
                                         color: theme.colorScheme.onPrimary,
                                       ),
-                                    ),
-                                  ],
-                                ),
+                                      const SizedBox(width: kSpacing8),
+                                      Text(
+                                        isEditing ? 'Update Loan' : 'Record Loan',
+                                        style: context.ts(
+                                          15,
+                                          fontWeight: FontWeight.w700,
+                                          color: theme.colorScheme.onPrimary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                          ),
                         ),
                       ),
                       const SizedBox(height: kSpacing16),
@@ -1362,7 +1368,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
             padding: const EdgeInsets.only(right: kSpacing6),
             child: TactileSpringContainer(
               onTap: () {
-                PesaHaptics.selection();
                 setState(() {
                   _interestRateController.text = r == 0.0 ? '0' : r.toString();
                 });
@@ -1418,7 +1423,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
             padding: const EdgeInsets.only(right: kSpacing6),
             child: TactileSpringContainer(
               onTap: () {
-                PesaHaptics.selection();
                 setState(() {
                   _senderController.text = lender;
                   if (_descriptionController.text.isEmpty) {
@@ -1495,7 +1499,6 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
             padding: const EdgeInsets.only(right: kSpacing8),
             child: TactileSpringContainer(
               onTap: () {
-                PesaHaptics.selection();
                 setState(() {
                   _selectedCategory = cat == 'Other' ? null : cat;
                 });

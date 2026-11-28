@@ -141,6 +141,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                       color: theme.colorScheme.primary,
                       backgroundColor: theme.colorScheme.surfaceContainerHigh,
                       onRefresh: () async {
+                        PesaHaptics.light();
                         ref.invalidate(savingsGoalsStreamProvider);
                         ref.invalidate(savingsGoalsTotalSavedProvider);
                       },

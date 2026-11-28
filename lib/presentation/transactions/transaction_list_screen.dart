@@ -563,6 +563,7 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                 color: theme.colorScheme.primary,
                 backgroundColor: theme.colorScheme.surface,
                 onRefresh: () async {
+                  PesaHaptics.light();
                   ref.invalidate(filteredTransactionsStreamProvider);
                   ref.invalidate(recentTransactionsStreamProvider);
                   ref.invalidate(accountsStreamProvider);
@@ -917,10 +918,13 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                                               ),
                                               actions: [
                                                 TextButton(
-                                                  onPressed: () => Navigator.of(
-                                                    context,
-                                                    rootNavigator: true,
-                                                  ).pop(false),
+                                                  onPressed: () {
+                                                    PesaHaptics.light();
+                                                    Navigator.of(
+                                                      context,
+                                                      rootNavigator: true,
+                                                    ).pop(false);
+                                                  },
                                                   child: Text(
                                                     context.l10n.cancel_2,
                                                   ),
@@ -932,10 +936,13 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
                                                             .appColors
                                                             .expenseColor,
                                                       ),
-                                                  onPressed: () => Navigator.of(
-                                                    context,
-                                                    rootNavigator: true,
-                                                  ).pop(true),
+                                                  onPressed: () {
+                                                    PesaHaptics.heavy();
+                                                    Navigator.of(
+                                                      context,
+                                                      rootNavigator: true,
+                                                    ).pop(true);
+                                                  },
                                                   child: Text(
                                                     context.l10n.delete_2,
                                                   ),

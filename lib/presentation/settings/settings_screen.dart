@@ -167,8 +167,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ),
       actions: [
         TextButton(
-          onPressed: () =>
-              Navigator.of(context, rootNavigator: true).pop(false),
+          onPressed: () {
+            PesaHaptics.light();
+            Navigator.of(context, rootNavigator: true).pop(false);
+          },
           child: Text(context.l10n.cancel_2),
         ),
         ElevatedButton(
@@ -179,7 +181,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               borderRadius: BorderRadius.circular(AppTheme.radiusCard),
             ),
           ),
-          onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
+          onPressed: () {
+            PesaHaptics.heavy();
+            Navigator.of(context, rootNavigator: true).pop(true);
+          },
           child: Text(context.l10n.restore_2),
         ),
       ],
@@ -427,12 +432,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     VoidCallback? onTap,
   }) {
     return TactileSpringContainer(
-      onTap: onTap != null
-          ? () {
-              PesaHaptics.selection();
-              onTap();
-            }
-          : null,
+      onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(
           vertical: kSpacing12,
@@ -519,25 +519,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               const SizedBox(height: kSpacing8),
 
               // ── Database snapshot card ──
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: kSpacing16),
-                child: PesaSurface.card(
-                  fill: theme.colorScheme.surfaceContainerHigh,
-                  padding: const EdgeInsets.all(kSpacing16),
-                  shadows: [
-                    BoxShadow(
-                      color: Colors.black.withValues(
-                        alpha: theme.brightness == Brightness.dark
-                            ? 0.22
-                            : 0.04,
+              StaggeredFadeSlide(
+                index: 0,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: kSpacing16),
+                  child: PesaSurface.card(
+                    fill: theme.colorScheme.surfaceContainerHigh,
+                    padding: const EdgeInsets.all(kSpacing16),
+                    shadows: [
+                      BoxShadow(
+                        color: Colors.black.withValues(
+                          alpha: theme.brightness == Brightness.dark
+                              ? 0.22
+                              : 0.04,
+                        ),
+                        blurRadius: 10,
+                        offset: const Offset(0, 3),
                       ),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
-                  child: Column(
-                    children: [
-                      // Active Workspace Row with tap to switch
+                    ],
+                    child: Column(
+                      children: [
+                        // Active Workspace Row with tap to switch
                       Material(
                         color: Colors.transparent,
                         child: InkWell(
@@ -683,6 +685,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ),
               ),
+              ),
 
               const SizedBox(height: kSpacing8),
 
@@ -702,10 +705,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       subtitle: const Text(
                         'Switch or create offline workspaces',
                       ),
-                      onTap: () {
-                        PesaHaptics.light();
-                        showWorkspaceSelectorSheet(context, ref);
-                      },
+                      onTap: () => showWorkspaceSelectorSheet(context, ref),
                     ),
                     IosListRow(
                       leading: _buildSquircleIcon(
@@ -813,10 +813,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       subtitle: Text(
                         context.l10n.background_sms_reliability_body,
                       ),
-                      onTap: () {
-                        PesaHaptics.light();
-                        showBackgroundProtectionSheet(context);
-                      },
+                      onTap: () => showBackgroundProtectionSheet(context),
                     ),
                   ],
                 ),

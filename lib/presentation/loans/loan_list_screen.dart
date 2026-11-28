@@ -56,10 +56,7 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
         padding: const EdgeInsets.only(bottom: kSpacing16),
         child: AppExtendedFab(
           label: 'New Loan',
-          onPressed: () {
-            PesaHaptics.medium();
-            context.push('/loans/add');
-          },
+          onPressed: () => context.push('/loans/add'),
         ),
       ),
       body: SafeArea(
@@ -68,10 +65,13 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
         child: RefreshIndicator(
           color: theme.colorScheme.primary,
           backgroundColor: theme.colorScheme.surface,
-          onRefresh: () => Future.wait([
-            ref.refresh(activeLoansStreamProvider.future),
-            ref.refresh(paidLoansStreamProvider.future),
-          ]),
+          onRefresh: () {
+            PesaHaptics.light();
+            return Future.wait([
+              ref.refresh(activeLoansStreamProvider.future),
+              ref.refresh(paidLoansStreamProvider.future),
+            ]);
+          },
           child: SingleChildScrollView(
             controller: _scrollController,
             key: const PageStorageKey('loan_list'),
@@ -472,10 +472,8 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
     return Hero(
       tag: 'loan-${loan.id}',
       child: TactileSpringContainer(
-        onTap: () {
-          PesaHaptics.light();
-          context.push('/loans/${loan.id}');
-        },
+        onTap: () => context.push('/loans/${loan.id}'),
+        highlightOnly: true,
         selectedColor: theme.colorScheme.onSurface,
         child: Column(
           children: [
@@ -647,10 +645,8 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
     return Hero(
       tag: 'loan-${loan.id}',
       child: TactileSpringContainer(
-        onTap: () {
-          PesaHaptics.light();
-          context.push('/loans/${loan.id}');
-        },
+        onTap: () => context.push('/loans/${loan.id}'),
+        highlightOnly: true,
         selectedColor: theme.colorScheme.onSurface,
         child: Column(
           children: [

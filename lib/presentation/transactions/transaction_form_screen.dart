@@ -886,8 +886,10 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
           ),
           actions: [
             TextButton(
-              onPressed: () =>
-                  Navigator.of(context, rootNavigator: true).pop(false),
+              onPressed: () {
+                PesaHaptics.light();
+                Navigator.of(context, rootNavigator: true).pop(false);
+              },
               child: Text(context.l10n.keep_editing),
             ),
             ElevatedButton(
@@ -895,8 +897,10 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                 backgroundColor: context.appColors.expenseColor,
                 foregroundColor: theme.colorScheme.onPrimary,
               ),
-              onPressed: () =>
-                  Navigator.of(context, rootNavigator: true).pop(true),
+              onPressed: () {
+                PesaHaptics.heavy();
+                Navigator.of(context, rootNavigator: true).pop(true);
+              },
               child: Text(context.l10n.discard_2),
             ),
           ],
@@ -1033,20 +1037,25 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                                       ),
                                     ),
                                   ),
-                                  if (state.hasError)
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                        top: kSpacing8,
-                                      ),
-                                      child: Text(
-                                        state.errorText!,
-                                        style: context.ts(
-                                          14,
-                                          color: theme.colorScheme.error,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ),
+                                  AnimatedSize(
+                                    duration: MotionTokens.durationMicro,
+                                    curve: MotionTokens.curveStandard,
+                                    child: state.hasError
+                                        ? Padding(
+                                            padding: const EdgeInsets.only(
+                                              top: kSpacing8,
+                                            ),
+                                            child: Text(
+                                              state.errorText!,
+                                              style: context.ts(
+                                                14,
+                                                color: theme.colorScheme.error,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          )
+                                        : const SizedBox.shrink(),
+                                  ),
                                 ],
                               );
                             },
@@ -1197,34 +1206,48 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                                 alpha: 0.12,
                               ),
                             ),
-                            if (_transactionType == 'Transfer') ...[
-                              const SizedBox(width: kSpacing8),
-                              _buildActionPill(
-                                context: context,
-                                icon: PesaFlowIcons.arrowForward,
-                                label:
-                                    accounts
-                                        .where(
-                                          (a) =>
-                                              a.id ==
-                                              _selectedDestinationAccountId,
-                                        )
-                                        .firstOrNull
-                                        ?.name ??
-                                    'To Account',
-                                onTap: () => _showAccountPickerSheet(
-                                  context,
-                                  accounts,
-                                  isDestination: true,
-                                ),
-                                backgroundColor: context.appColors.transferColor
-                                    .withValues(alpha: 0.08),
-                                iconColor: context.appColors.transferColor,
-                                textColor: context.appColors.transferColor,
-                                borderColor: context.appColors.transferColor
-                                    .withValues(alpha: 0.12),
-                              ),
-                            ],
+                            AnimatedSize(
+                              duration: MotionTokens.durationMicro,
+                              curve: MotionTokens.curveStandard,
+                              child: _transactionType == 'Transfer'
+                                  ? Padding(
+                                      padding: const EdgeInsets.only(
+                                        left: kSpacing8,
+                                      ),
+                                      child: _buildActionPill(
+                                        context: context,
+                                        icon: PesaFlowIcons.arrowForward,
+                                        label:
+                                            accounts
+                                                .where(
+                                                  (a) =>
+                                                      a.id ==
+                                                      _selectedDestinationAccountId,
+                                                )
+                                                .firstOrNull
+                                                ?.name ??
+                                            'To Account',
+                                        onTap: () => _showAccountPickerSheet(
+                                          context,
+                                          accounts,
+                                          isDestination: true,
+                                        ),
+                                        backgroundColor: context
+                                            .appColors
+                                            .transferColor
+                                            .withValues(alpha: 0.08),
+                                        iconColor:
+                                            context.appColors.transferColor,
+                                        textColor:
+                                            context.appColors.transferColor,
+                                        borderColor: context
+                                            .appColors
+                                            .transferColor
+                                            .withValues(alpha: 0.12),
+                                      ),
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
                           ],
                         ),
                       ),
