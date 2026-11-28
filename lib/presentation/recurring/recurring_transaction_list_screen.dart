@@ -18,6 +18,7 @@ import 'package:pesaflow/presentation/common/widgets/empty_state.dart';
 import 'package:pesaflow/presentation/common/widgets/error_state.dart';
 import 'package:pesaflow/presentation/common/widgets/glass_list_container.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
+import 'package:pesaflow/presentation/common/widgets/pesa_segmented_control.dart';
 import 'package:pesaflow/presentation/common/widgets/staggered_animation.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 import 'package:pesaflow/core/widgets/skeleton_loader.dart';
@@ -501,7 +502,7 @@ class _RecurringTransactionListScreenState
                   letterSpacing: -0.5,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: kSpacing2),
               Text(
                 'Calculated fixed obligations per month',
                 style: context.ts(
@@ -813,24 +814,34 @@ class _RecurringTransactionListScreenState
     final expenseCount = allRecurring.where((r) => r.type == 'expense').length;
     final incomeCount = allRecurring.where((r) => r.type == 'income').length;
 
-    return Container(
+    return PesaSegmentedControl<_RecurringFilter>(
       margin: const EdgeInsets.symmetric(
         horizontal: kSpacing16,
         vertical: kSpacing8,
       ),
-      padding: const EdgeInsets.all(kSpacing4),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-      ),
-      child: Row(
-        children: [
-          _filterTab(theme, 'Bills', expenseCount, _RecurringFilter.bills),
-          _filterTab(theme, 'Payday', incomeCount, _RecurringFilter.payday),
-          _filterTab(theme, 'Check', 0, _RecurringFilter.check),
-          _filterTab(theme, 'All', allCount, _RecurringFilter.all),
-        ],
-      ),
+      selectedValue: _activeFilter,
+      onChanged: (filter) => setState(() => _activeFilter = filter),
+      segments: [
+        PesaSegment(
+          value: _RecurringFilter.bills,
+          label: 'Bills',
+          badgeCount: expenseCount,
+        ),
+        PesaSegment(
+          value: _RecurringFilter.payday,
+          label: 'Payday',
+          badgeCount: incomeCount,
+        ),
+        const PesaSegment(
+          value: _RecurringFilter.check,
+          label: 'Check',
+        ),
+        PesaSegment(
+          value: _RecurringFilter.all,
+          label: 'All',
+          badgeCount: allCount,
+        ),
+      ],
     );
   }
 
@@ -1244,87 +1255,6 @@ class _RecurringTransactionListScreenState
             ),
           );
         }).toList(),
-      ),
-    );
-  }
-
-  Widget _filterTab(
-    ThemeData theme,
-    String label,
-    int count,
-    _RecurringFilter filter,
-  ) {
-    final isActive = _activeFilter == filter;
-    return Expanded(
-      child: TactileSpringContainer(
-        haptic: HapticType.selection,
-        onTap: () {
-          setState(() => _activeFilter = filter);
-        },
-        child: AnimatedContainer(
-          duration: MotionTokens.durationExit,
-          curve: Curves.easeInOut,
-          padding: const EdgeInsets.symmetric(vertical: kSpacing8),
-          decoration: BoxDecoration(
-            color: isActive
-                ? theme.colorScheme.surfaceContainerHigh
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-            boxShadow: isActive
-                ? [
-                    BoxShadow(
-                      color: context.appColors.shadowMedium,
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ]
-                : null,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.ts(
-                    12,
-                    fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-                    color: isActive
-                        ? theme.colorScheme.onSurface
-                        : theme.colorScheme.onSurface.withValues(alpha: 0.5),
-                  ),
-                ),
-              ),
-              if (count > 0) ...[
-                const SizedBox(width: kSpacing4),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 5,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isActive
-                        ? theme.colorScheme.primary.withValues(alpha: 0.15)
-                        : theme.colorScheme.onSurface.withValues(alpha: 0.05),
-                    borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                  ),
-                  child: Text(
-                    '$count',
-                    style: context.ts(
-                      10,
-                      fontWeight: FontWeight.w800,
-                      color: isActive
-                          ? theme.colorScheme.primary
-                          : theme.colorScheme.onSurface.withValues(alpha: 0.4),
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
       ),
     );
   }

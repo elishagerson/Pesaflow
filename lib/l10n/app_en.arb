@@ -140,5 +140,8 @@
   "edit_category": "Edit Category",
   "add_custom_category": "Add Custom Category",
   "background_sms_reliability": "Background SMS Reliability",
-  "background_sms_reliability_body": "Keep SMS capture alive on Tecno, Infinix, Xiaomi & Samsung"
+  "background_sms_reliability_body": "Keep SMS capture alive on Tecno, Infinix, Xiaomi & Samsung",
+  "home": "Home",
+  "retry": "Retry",
+  "dismiss": "Dismiss"
 }
