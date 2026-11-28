@@ -96,12 +96,14 @@ class IosListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final content = Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: kSpacing16,
-        vertical: kSpacing12,
-      ),
-      child: Row(
+    final content = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 44),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kSpacing16,
+          vertical: kSpacing12,
+        ),
+        child: Row(
         children: [
           if (leading != null) ...[leading!, const SizedBox(width: kSpacing12)],
           Expanded(
@@ -141,6 +143,7 @@ class IosListRow extends StatelessWidget {
               color: theme.colorScheme.onSurface.withValues(alpha: 0.40),
             ),
         ],
+      ),
       ),
     );
 

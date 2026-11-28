@@ -1696,7 +1696,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
               ),
             ),
             if (onClear != null)
-              GestureDetector(
+              TactileSpringContainer(
                 onTap: onClear,
                 child: Icon(
                   PesaFlowIcons.close,
