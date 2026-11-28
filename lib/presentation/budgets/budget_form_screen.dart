@@ -246,12 +246,17 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
       ),
       actions: [
         TextButton(
-          onPressed: () =>
-              Navigator.of(context, rootNavigator: true).pop(false),
+          onPressed: () {
+            PesaHaptics.light();
+            Navigator.of(context, rootNavigator: true).pop(false);
+          },
           child: Text(context.l10n.cancel_2),
         ),
         TextButton(
-          onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
+          onPressed: () {
+            PesaHaptics.heavy();
+            Navigator.of(context, rootNavigator: true).pop(true);
+          },
           child: Text(
             'Delete',
             style: TextStyle(color: context.appColors.expenseColor),
@@ -401,42 +406,50 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
             },
           ),
         ),
-        if (categories
-            .where((c) => c.id == _selectedCategoryId)
-            .any((c) => c.name.toLowerCase() == 'emergencies')) ...[
-          const SizedBox(height: kSpacing8),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: kSpacing16),
-            padding: const EdgeInsets.all(kSpacing10),
-            decoration: BoxDecoration(
-              color: context.appColors.dangerColor.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-              border: Border.all(
-                color: context.appColors.dangerColor.withValues(alpha: 0.25),
-              ),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  PesaFlowIcons.emergency,
-                  size: 16,
-                  color: context.appColors.dangerColor,
-                ),
-                const SizedBox(width: kSpacing8),
-                Expanded(
-                  child: Text(
-                    'Unused emergency budget will automatically be moved to your savings at the end of the period.',
-                    style: context.ts(
-                      11,
-                      fontWeight: FontWeight.w500,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
+        AnimatedSize(
+          duration: MotionTokens.durationNormal,
+          curve: MotionTokens.curveStandard,
+          child: categories
+                  .where((c) => c.id == _selectedCategoryId)
+                  .any((c) => c.name.toLowerCase() == 'emergencies')
+              ? Padding(
+                  padding: const EdgeInsets.only(top: kSpacing8),
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: kSpacing16),
+                    padding: const EdgeInsets.all(kSpacing10),
+                    decoration: BoxDecoration(
+                      color: context.appColors.dangerColor.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+                      border: Border.all(
+                        color: context.appColors.dangerColor.withValues(alpha: 0.25),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          PesaFlowIcons.emergency,
+                          size: 16,
+                          color: context.appColors.dangerColor,
+                        ),
+                        const SizedBox(width: kSpacing8),
+                        Expanded(
+                          child: Text(
+                            'Unused emergency budget will automatically be moved to your savings at the end of the period.',
+                            style: context.ts(
+                              11,
+                              fontWeight: FontWeight.w500,
+                              color: theme.colorScheme.onSurface.withValues(
+                                alpha: 0.8,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-        ],
+                )
+              : const SizedBox.shrink(),
+        ),
         const SizedBox(height: kSpacing12),
       ],
     );
@@ -1239,9 +1252,7 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                           ),
                                         ),
                                         AnimatedSize(
-                                          duration: const Duration(
-                                            milliseconds: 250,
-                                          ),
+                                          duration: MotionTokens.durationNormal,
                                           curve: Curves.easeInOut,
                                           child: _rolloverType == 'capped'
                                               ? Padding(
@@ -1261,6 +1272,22 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                                           .upcoming,
                                                       keyboardType:
                                                           TextInputType.number,
+                                                      validator: (v) {
+                                                        if (_rollover &&
+                                                            _rolloverType ==
+                                                                'capped' &&
+                                                            (v == null ||
+                                                                v
+                                                                    .trim()
+                                                                    .isEmpty ||
+                                                                CurrencyFormatter.parseToCents(
+                                                                      v,
+                                                                    ) <=
+                                                                    0)) {
+                                                          return 'Enter a rollover cap';
+                                                        }
+                                                        return null;
+                                                      },
                                                       style: context.ts(
                                                         14,
                                                         fontWeight:
@@ -1430,25 +1457,30 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                     ),
                                   ],
                                 ),
-                                child: _isSaving
-                                    ? SizedBox(
-                                        width: 20,
-                                        height: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: context.appColors.onBgColor,
+                                child: AnimatedSwitcher(
+                                  duration: MotionTokens.durationMicro,
+                                  child: _isSaving
+                                      ? SizedBox(
+                                          key: const ValueKey('loading'),
+                                          width: 20,
+                                          height: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: context.appColors.onBgColor,
+                                          ),
+                                        )
+                                      : Text(
+                                          isEditing
+                                              ? 'Update Budget'
+                                              : 'Create Budget',
+                                          key: const ValueKey('label'),
+                                          style: context.ts(
+                                            14,
+                                            fontWeight: FontWeight.bold,
+                                            color: context.appColors.onBgColor,
+                                          ),
                                         ),
-                                      )
-                                    : Text(
-                                        isEditing
-                                            ? 'Update Budget'
-                                            : 'Create Budget',
-                                        style: context.ts(
-                                          14,
-                                          fontWeight: FontWeight.bold,
-                                          color: context.appColors.onBgColor,
-                                        ),
-                                      ),
+                                ),
                                 ),
                               ),
                             ),

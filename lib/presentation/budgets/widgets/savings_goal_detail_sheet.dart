@@ -664,47 +664,52 @@ class _SavingsGoalDetailSheetState
                                           vertical: 14,
                                         ),
                                       ),
-                                      child: _isOperationLoading
-                                          ? SizedBox(
-                                              width: 22,
-                                              height: 22,
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 2.5,
-                                                color:
-                                                    context.appColors.onBgColor,
+                                      child: AnimatedSwitcher(
+                                        duration: MotionTokens.durationMicro,
+                                        child: _isOperationLoading
+                                            ? SizedBox(
+                                                key: const ValueKey('loading'),
+                                                width: 22,
+                                                height: 22,
+                                                child: CircularProgressIndicator(
+                                                  strokeWidth: 2.5,
+                                                  color:
+                                                      context.appColors.onBgColor,
+                                                ),
+                                              )
+                                            : Row(
+                                                key: const ValueKey('label'),
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  Icon(
+                                                    isDeposit
+                                                        ? PesaFlowIcons.add
+                                                        : PesaFlowIcons.remove,
+                                                    size: 18,
+                                                    color: context
+                                                        .appColors
+                                                        .onBgColor
+                                                        .withValues(alpha: 0.8),
+                                                  ),
+                                                  const SizedBox(
+                                                    width: kSpacing8,
+                                                  ),
+                                                  Text(
+                                                    isDeposit
+                                                        ? 'Confirm Deposit'
+                                                        : 'Confirm Withdrawal',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .titleMedium!
+                                                        .copyWith(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                  ),
+                                                ],
                                               ),
-                                            )
-                                          : Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Icon(
-                                                  isDeposit
-                                                      ? PesaFlowIcons.add
-                                                      : PesaFlowIcons.remove,
-                                                  size: 18,
-                                                  color: context
-                                                      .appColors
-                                                      .onBgColor
-                                                      .withValues(alpha: 0.8),
-                                                ),
-                                                const SizedBox(
-                                                  width: kSpacing8,
-                                                ),
-                                                Text(
-                                                  isDeposit
-                                                      ? 'Confirm Deposit'
-                                                      : 'Confirm Withdrawal',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .titleMedium!
-                                                      .copyWith(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                ),
-                                              ],
-                                            ),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -1133,17 +1138,21 @@ class _SavingsGoalDetailSheetState
                                                 ),
                                                 actions: [
                                                   TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.of(context)
-                                                            .pop(false),
+                                                    onPressed: () {
+                                                      PesaHaptics.light();
+                                                      Navigator.of(context)
+                                                          .pop(false);
+                                                    },
                                                     child: Text(
                                                       context.l10n.cancel_2,
                                                     ),
                                                   ),
                                                   TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.of(context)
-                                                            .pop(true),
+                                                    onPressed: () {
+                                                      PesaHaptics.heavy();
+                                                      Navigator.of(context)
+                                                          .pop(true);
+                                                    },
                                                     child: Text(
                                                       'Delete',
                                                       style: TextStyle(
