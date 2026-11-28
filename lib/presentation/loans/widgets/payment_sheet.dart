@@ -13,6 +13,7 @@ import 'package:pesaflow/data/repositories/loan_repository.dart';
 import 'package:pesaflow/data/repositories/settings_repository.dart';
 import 'package:pesaflow/presentation/common/widgets/spring_sheet_route.dart';
 import 'package:pesaflow/presentation/common/widgets/custom_toast.dart';
+import 'package:pesaflow/presentation/common/widgets/track_ring.dart';
 
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
@@ -46,31 +47,16 @@ class LoanProgressRing extends StatelessWidget {
         SizedBox(
           width: 64,
           height: 64,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              SizedBox(
-                width: 64,
-                height: 64,
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween<double>(begin: 0, end: paidFraction),
-                  duration: MotionTokens.durationProgress,
-                  curve: Curves.easeOutCubic,
-                  builder: (context, value, _) => CircularProgressIndicator(
-                    value: value,
-                    strokeWidth: 5,
-                    backgroundColor: onSurface.withValues(alpha: 0.07),
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      context.appColors.incomeColor,
-                    ),
-                  ),
-                ),
-              ),
-              Text(
-                '${(paidFraction * 100).round()}%',
-                style: context.ts(13, fontWeight: FontWeight.w700),
-              ),
-            ],
+          child: TrackRing(
+            value: paidFraction,
+            size: 64,
+            thickness: 5,
+            color: context.appColors.incomeColor,
+            trackColor: onSurface.withValues(alpha: 0.07),
+            child: Text(
+              '${(paidFraction * 100).round()}%',
+              style: context.ts(13, fontWeight: FontWeight.w700),
+            ),
           ),
         ),
         const SizedBox(width: kSpacing16),

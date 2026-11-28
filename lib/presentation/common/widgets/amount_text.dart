@@ -71,7 +71,7 @@ class _AmountTextState extends ConsumerState<AmountText> {
           ? AppTheme.getMonospaceStyle(baseStyle).copyWith(color: color)
           : baseStyle.copyWith(
               color: color,
-              fontWeight: baseStyle.fontWeight ?? FontWeight.w900,
+              fontWeight: baseStyle.fontWeight ?? FontWeight.w700,
             );
 
       String displayString = CurrencyFormatter.formatCents(

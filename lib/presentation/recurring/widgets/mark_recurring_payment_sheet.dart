@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -497,7 +498,7 @@ Future<void> showMarkRecurringPaymentSheet({
                                     ],
                                   ),
                                 ),
-                                Switch.adaptive(
+                                CupertinoSwitch(
                                   value: deductBalance,
                                   activeTrackColor: theme.colorScheme.primary,
                                   onChanged: isProcessing

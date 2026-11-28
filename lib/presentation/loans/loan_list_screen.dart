@@ -85,7 +85,7 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ── Floating Top Bar ──
-                const FloatingTopBar(title: 'Loans'),
+                FloatingTopBar(title: context.l10n.loans),
                 const SizedBox(height: kSpacing16),
                 ...staggerEntrance([
                   // Outstanding header

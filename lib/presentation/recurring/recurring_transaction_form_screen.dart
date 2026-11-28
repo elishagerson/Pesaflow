@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -103,7 +104,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'utilities',
       keywords: 'luku, gecl, tanesco',
       icon: PesaFlowIcons.bolt,
-      accentColor: Color(0xFFF59E0B),
+      accentColor: AppTheme.tertiaryLight,
     ),
     _RecurringStarter(
       title: 'DAWASA Water',
@@ -115,7 +116,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'utilities',
       keywords: 'dawasa, maji',
       icon: PesaFlowIcons.personalCare,
-      accentColor: Color(0xFF0891B2),
+      accentColor: AppTheme.transferColor,
     ),
     _RecurringStarter(
       title: 'Zuku Fiber',
@@ -139,7 +140,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'entertainment',
       keywords: 'dstv, multichoice, gotv',
       icon: PesaFlowIcons.digitalSubscriptions,
-      accentColor: Color(0xFF0284C7),
+      accentColor: Color(0xFF657FA4),
     ),
     _RecurringStarter(
       title: 'Azam TV',
@@ -163,7 +164,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'entertainment',
       keywords: 'startimes',
       icon: PesaFlowIcons.digitalSubscriptions,
-      accentColor: Color(0xFF9333EA),
+      accentColor: Color(0xFF7E75AE),
     ),
     _RecurringStarter(
       title: 'Smile 4G LTE',
@@ -175,7 +176,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'utilities',
       keywords: 'smile, smilecom',
       icon: PesaFlowIcons.wifi,
-      accentColor: Color(0xFFE11D48),
+      accentColor: Color(0xFFA66E80),
     ),
     _RecurringStarter(
       title: 'TTCL Broadband',
@@ -187,7 +188,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'utilities',
       keywords: 'ttcl',
       icon: PesaFlowIcons.wifi,
-      accentColor: Color(0xFF16A34A),
+      accentColor: AppTheme.incomeColor,
     ),
     _RecurringStarter(
       title: 'House Rent (Kodi)',
@@ -199,7 +200,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'housing',
       keywords: 'kodi, rent, landlord',
       icon: PesaFlowIcons.home,
-      accentColor: Color(0xFF0D9488),
+      accentColor: Color(0xFF518A69),
     ),
     _RecurringStarter(
       title: 'Netflix',
@@ -211,7 +212,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'entertainment',
       keywords: 'netflix',
       icon: PesaFlowIcons.subscriptions,
-      accentColor: Color(0xFFDC2626),
+      accentColor: AppTheme.expenseColor,
     ),
     _RecurringStarter(
       title: 'Spotify',
@@ -223,7 +224,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'entertainment',
       keywords: 'spotify',
       icon: PesaFlowIcons.subscriptions,
-      accentColor: Color(0xFF10B981),
+      accentColor: Color(0xFF53848D),
     ),
     _RecurringStarter(
       title: 'Salary / Retainer',
@@ -235,7 +236,7 @@ class _RecurringTransactionFormScreenState
       categoryHint: 'salary',
       keywords: 'salary, mshahara, payroll',
       icon: PesaFlowIcons.income,
-      accentColor: Color(0xFF16A34A),
+      accentColor: AppTheme.incomeColor,
     ),
   ];
 
@@ -1998,8 +1999,9 @@ class _RecurringTransactionFormScreenState
                     ],
                   ),
                 ),
-                Switch.adaptive(
+                CupertinoSwitch(
                   value: _isFlexibleAmount,
+                  activeTrackColor: context.appColors.brandColor,
                   onChanged: (val) {
                     PesaHaptics.selection();
                     setState(() => _isFlexibleAmount = val);

@@ -112,12 +112,12 @@ class _BackgroundProtectionContentState
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                  color: context.appColors.warningColor.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(AppTheme.radiusInput),
                 ),
-                child: const Icon(
+                child: Icon(
                   PesaFlowIcons.bolt,
-                  color: Color(0xFFF59E0B),
+                  color: context.appColors.warningColor,
                   size: 24,
                 ),
               ),

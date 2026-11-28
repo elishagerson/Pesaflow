@@ -56,7 +56,7 @@ class ModernDialog extends StatelessWidget {
             ? MotionTokens.curveExit
             : MotionTokens.curveEntrance;
         final scaleValue = Tween<double>(
-          begin: isReverse ? 0.95 : 0.92,
+          begin: 0.95,
           end: 1.0,
         ).animate(CurvedAnimation(parent: anim1, curve: curve));
         return ScaleTransition(
@@ -94,7 +94,7 @@ class ModernDialog extends StatelessWidget {
             ? MotionTokens.curveExit
             : MotionTokens.curveEntrance;
         final scaleValue = Tween<double>(
-          begin: isReverse ? 0.95 : 0.92,
+          begin: 0.95,
           end: 1.0,
         ).animate(CurvedAnimation(parent: anim1, curve: curve));
         return ScaleTransition(
@@ -121,7 +121,7 @@ class ModernDialog extends StatelessWidget {
       ),
       child: GlassCard(
         frosted: true,
-        borderRadius: AppTheme.radiusButton,
+        borderRadius: AppTheme.radiusDialog,
         backgroundColor: theme.colorScheme.surface.withValues(alpha: 0.9),
         hasBorder: true,
         elevation: CardElevation.medium,

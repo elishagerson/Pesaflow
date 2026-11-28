@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
+import 'package:pesaflow/core/utils/spacing.dart';
 
 class IosLargeTitleHeader extends StatelessWidget {
   final String title;
@@ -90,9 +91,9 @@ class _LargeTitleHeaderRender extends StatelessWidget {
             ),
           ),
           Positioned(
-            left: 20,
+            left: kSpacing20,
             bottom: 0,
-            right: actions != null ? 0 : 20,
+            right: actions != null ? 0 : kSpacing20,
             child: SizedBox(
               height: 34,
               child: Align(

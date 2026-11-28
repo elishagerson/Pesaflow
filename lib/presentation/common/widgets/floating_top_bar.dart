@@ -30,7 +30,7 @@ class FloatingTopBar extends StatelessWidget {
     final showPop = canPop && Navigator.of(context).canPop();
     final theme = Theme.of(context);
     final effectiveColor = forceWhite
-        ? theme.colorScheme.onPrimary
+        ? Colors.white
         : customColor ?? theme.colorScheme.onSurface;
 
     return Padding(
@@ -48,30 +48,15 @@ class FloatingTopBar extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                if (showPop)
-                  TactileSpringContainer(
-                    haptic: HapticType.soft,
-                    onTap: () {
-                      context.pop();
-                    },
-                    child: Container(
-                      margin: EdgeInsets.only(
-                        right: title != null ? kSpacing12 : 0,
-                      ),
-                      padding: const EdgeInsets.all(kSpacing10),
-                      decoration: BoxDecoration(
-                        color: effectiveColor.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(
-                          AppTheme.squircleRadius(38),
-                        ),
-                      ),
-                      child: Icon(
-                        PesaFlowIcons.back,
-                        color: effectiveColor,
-                        size: 18,
-                      ),
-                    ),
+                if (showPop) ...[
+                  TopBarIconButton(
+                    icon: PesaFlowIcons.back,
+                    color: effectiveColor,
+                    semanticLabel: 'Back',
+                    onTap: () => context.pop(),
                   ),
+                  if (title != null) const SizedBox(width: kSpacing12),
+                ],
                 if (title != null)
                   Expanded(
                     child: Text(
@@ -91,6 +76,45 @@ class FloatingTopBar extends StatelessWidget {
           ),
           if (actions != null) Row(children: actions!),
         ],
+      ),
+    );
+  }
+}
+
+/// Standardized squircle icon button for screen headers ([FloatingTopBar] and
+/// [IosLargeTitleHeader] actions). Enforces a 40x40 visual container inside a
+/// 44pt minimum tap target.
+class TopBarIconButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+  final Color? color;
+  final String? semanticLabel;
+
+  const TopBarIconButton({
+    super.key,
+    required this.icon,
+    required this.onTap,
+    this.color,
+    this.semanticLabel,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final effectiveColor = color ?? context.appColors.onBgColor;
+
+    return TactileSpringContainer(
+      haptic: HapticType.soft,
+      semanticLabel: semanticLabel,
+      onTap: onTap,
+      child: Container(
+        width: 40,
+        height: 40,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: effectiveColor.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(AppTheme.squircleRadius(40)),
+        ),
+        child: Icon(icon, color: effectiveColor, size: 20),
       ),
     );
   }

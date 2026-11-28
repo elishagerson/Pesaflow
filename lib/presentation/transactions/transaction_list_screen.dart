@@ -292,7 +292,7 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen>
           children: [
             // ── TOP HEADER (LARGE TITLE) ──
             IosLargeTitleHeader(
-              title: 'Transactions',
+              title: context.l10n.transactions,
               scrollController: _scrollController,
               actions: [
                 if (isFiltered)

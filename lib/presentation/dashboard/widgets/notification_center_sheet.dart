@@ -16,6 +16,7 @@ import 'package:pesaflow/presentation/state/notification_providers.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/presentation/common/widgets/custom_toast.dart';
+import 'package:pesaflow/presentation/common/widgets/empty_state.dart';
 
 /// Opens the unified notification center sheet.
 Future<void> showNotificationCenterSheet(BuildContext context) {
@@ -1559,61 +1560,31 @@ class _NotificationCenterSheetState
   }
 
   Widget _buildEmptyState(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: kSpacing40),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 50,
-              height: 50,
-              decoration: BoxDecoration(
-                color: context.appColors.incomeColor.withValues(
-                  alpha: context.appColors.badgeFillAlpha,
-                ),
-                borderRadius: BorderRadius.circular(
-                  AppTheme.squircleRadius(50),
-                ),
-                border: Border.all(
-                  color: context.appColors.incomeColor.withValues(
-                    alpha: context.appColors.badgeBorderAlpha,
-                  ),
-                  width: 1,
-                ),
-              ),
-              alignment: Alignment.center,
-              child: Icon(
-                PesaFlowIcons.check,
-                color: context.appColors.incomeColor,
-                size: 24,
-              ),
+    return EmptyState(
+      icon: PesaFlowIcons.check,
+      title: 'All Caught Up!',
+      subtitle:
+          'No pending carrier SMS, overdue bills, or budget warnings at this time.',
+      illustration: Container(
+        width: 50,
+        height: 50,
+        decoration: BoxDecoration(
+          color: context.appColors.incomeColor.withValues(
+            alpha: context.appColors.badgeFillAlpha,
+          ),
+          borderRadius: BorderRadius.circular(AppTheme.squircleRadius(50)),
+          border: Border.all(
+            color: context.appColors.incomeColor.withValues(
+              alpha: context.appColors.badgeBorderAlpha,
             ),
-            const SizedBox(height: kSpacing14),
-            Text(
-              'All Caught Up!',
-              style: context.ts(
-                15,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.2,
-                color: theme.colorScheme.onSurface,
-              ),
-            ),
-            const SizedBox(height: kSpacing4),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: kSpacing32),
-              child: Text(
-                'No pending carrier SMS, overdue bills, or budget warnings at this time.',
-                textAlign: TextAlign.center,
-                style: context.ts(
-                  12,
-                  fontWeight: FontWeight.w400,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ],
+            width: 1,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: Icon(
+          PesaFlowIcons.check,
+          color: context.appColors.incomeColor,
+          size: 24,
         ),
       ),
     );

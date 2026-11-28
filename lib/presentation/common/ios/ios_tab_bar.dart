@@ -44,8 +44,8 @@ class _IosTabBarState extends State<IosTabBar> {
         ? IosTabBar.minimizedHeight
         : IosTabBar.navBarHeight;
 
-    const tabs = [
-      _TabConfig(
+    final tabs = [
+      const _TabConfig(
         routeIndex: 0,
         label: 'Home',
         icon: PesaFlowIcons.home,
@@ -53,32 +53,31 @@ class _IosTabBarState extends State<IosTabBar> {
       ),
       _TabConfig(
         routeIndex: 1,
-        label: 'Transactions',
+        label: context.l10n.transactions,
         icon: PesaFlowIcons.transfer,
         activeIcon: PesaFlowIcons.transfer,
       ),
       _TabConfig(
         routeIndex: 2,
-        label: 'Budgets',
+        label: context.l10n.budgets,
         icon: PesaFlowIcons.savings,
         activeIcon: PesaFlowIcons.savings,
       ),
       _TabConfig(
         routeIndex: 3,
-        label: 'Analytics',
+        label: context.l10n.analytics,
         icon: PesaFlowIcons.analytics,
         activeIcon: PesaFlowIcons.analytics,
       ),
       _TabConfig(
         routeIndex: 4,
-        label: 'Settings',
-        icon: PesaFlowIcons.personOutline,
-        activeIcon: PesaFlowIcons.person,
+        label: context.l10n.settings,
+        icon: PesaFlowIcons.settings,
+        activeIcon: PesaFlowIcons.settings,
       ),
     ];
 
-    // Both modes derive from the theme surface — the resolved dark surface
-    // is already the correct near-black (0xFF0F0F0F).
+    // Both modes derive from the theme surface.
     final navBgColor = theme.colorScheme.surface.withValues(alpha: 0.7);
     final navFgColor = theme.colorScheme.onSurface;
 

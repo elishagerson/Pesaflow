@@ -13,6 +13,7 @@ import 'package:pesaflow/data/repositories/category_repository.dart';
 import 'package:pesaflow/data/repositories/settings_repository.dart';
 import 'package:pesaflow/data/repositories/transaction_repository.dart';
 import 'package:pesaflow/presentation/common/ios/ios_list_section.dart';
+import 'package:pesaflow/presentation/common/widgets/pesa_surface.dart';
 import 'package:pesaflow/presentation/common/ios/ios_tab_bar.dart';
 import 'package:pesaflow/presentation/common/widgets/modern_dialog.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
@@ -511,7 +512,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             children: [
               // ── Top Header ──
               IosLargeTitleHeader(
-                title: 'Settings',
+                title: context.l10n.settings,
                 scrollController: _scrollController,
               ),
 
@@ -520,28 +521,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               // ── Database snapshot card ──
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kSpacing16),
-                child: Container(
+                child: PesaSurface.card(
+                  fill: theme.colorScheme.surfaceContainerHigh,
                   padding: const EdgeInsets.all(kSpacing16),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-                    border: Border.all(
-                      color: theme.colorScheme.outlineVariant.withValues(
-                        alpha: 0.28,
+                  shadows: [
+                    BoxShadow(
+                      color: Colors.black.withValues(
+                        alpha: theme.brightness == Brightness.dark
+                            ? 0.22
+                            : 0.04,
                       ),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: theme.brightness == Brightness.dark
-                              ? 0.22
-                              : 0.04,
-                        ),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
+                  ],
                   child: Column(
                     children: [
                       // Active Workspace Row with tap to switch
@@ -814,7 +807,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       leading: _buildSquircleIcon(
                         context: context,
                         icon: PesaFlowIcons.bolt,
-                        color: const Color(0xFFF59E0B),
+                        color: context.appColors.warningColor,
                       ),
                       title: Text(context.l10n.background_sms_reliability),
                       subtitle: Text(

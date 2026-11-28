@@ -8,6 +8,7 @@ import 'package:pesaflow/domain/sms/provider_config.dart';
 import 'package:pesaflow/domain/sms/sms_classifier.dart';
 import 'package:pesaflow/domain/models/sms_parsed.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/presentation/common/widgets/floating_top_bar.dart';
 
 class SmsParserDebugScreen extends ConsumerStatefulWidget {
   const SmsParserDebugScreen({super.key});
@@ -126,10 +127,15 @@ class _SmsParserDebugScreenState extends ConsumerState<SmsParserDebugScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.sms_parser_debug)),
-      body: Padding(
-        padding: const EdgeInsets.all(kSpacing16),
+      body: SafeArea(
+        bottom: false,
         child: Column(
+          children: [
+            FloatingTopBar(title: context.l10n.sms_parser_debug),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(kSpacing16),
+                child: Column(
           children: [
             TextField(
               controller: _senderController,
@@ -230,6 +236,10 @@ class _SmsParserDebugScreenState extends ConsumerState<SmsParserDebugScreen> {
                   'Get 100% bonus on your next recharge! Dial *150*00# to win TSH 1,000,000. Visit www.selcom.co.tz',
                 ),
               ],
+            ),
+          ],
+        ),
+              ),
             ),
           ],
         ),
