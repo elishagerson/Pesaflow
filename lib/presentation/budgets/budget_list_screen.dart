@@ -131,9 +131,20 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
 
             // Main Content Area
             Expanded(
-              child: activeTab == 0
-                  ? _buildCategoryBudgets(context, ref, theme)
-                  : _buildSavingsGoals(context, ref, theme),
+              child: AnimatedSwitcher(
+                duration: MotionTokens.durationNormal,
+                switchInCurve: MotionTokens.curveEntrance,
+                switchOutCurve: MotionTokens.curveExit,
+                child: activeTab == 0
+                    ? KeyedSubtree(
+                        key: const ValueKey('tab_budgets'),
+                        child: _buildCategoryBudgets(context, ref, theme),
+                      )
+                    : KeyedSubtree(
+                        key: const ValueKey('tab_goals'),
+                        child: _buildSavingsGoals(context, ref, theme),
+                      ),
+              ),
             ),
           ],
         ),
