@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
 import 'package:pesaflow/data/database/app_database.dart';
 import 'package:pesaflow/data/repositories/savings_goal_repository.dart';
@@ -55,10 +56,8 @@ class _SavingsGoalDetailSheetState
     final amountText = _amountController.text.trim();
     if (amountText.isEmpty) return;
 
-    final amountVal = int.tryParse(amountText) ?? 0;
-    if (amountVal <= 0) return;
-
-    final amountCents = amountVal * 100;
+    final amountCents = CurrencyFormatter.parseToCents(amountText);
+    if (amountCents <= 0) return;
 
     setState(() => _isOperationLoading = true);
 
@@ -288,12 +287,13 @@ class _SavingsGoalDetailSheetState
                                           keyboardType: TextInputType.number,
                                           autofocus: true,
                                           inputFormatters: [
-                                            FilteringTextInputFormatter
-                                                .digitsOnly,
+                                            ThousandsSeparatorInputFormatter(),
                                           ],
                                           validator: (v) {
                                             final val =
-                                                int.tryParse(v ?? '') ?? 0;
+                                                CurrencyFormatter.parseToCents(
+                                                  v ?? '',
+                                                );
                                             if (val <= 0) {
                                               return 'Enter a valid amount';
                                             }
