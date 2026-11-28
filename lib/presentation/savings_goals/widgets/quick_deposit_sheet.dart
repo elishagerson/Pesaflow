@@ -8,6 +8,7 @@ import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
@@ -58,13 +59,17 @@ Future<void> showQuickDepositSheet(
             PesaHaptics.selection();
             final currentVal = depositCents();
             final newVal = currentVal + additionalCents;
-            amountController.text = (newVal ~/ 100).toString();
+            amountController.text = ThousandsSeparatorInputFormatter.format(
+              (newVal ~/ 100).toString(),
+            );
             setSheetState(() {});
           }
 
           void fillRemaining() {
             PesaHaptics.selection();
-            amountController.text = (remainingCents ~/ 100).toString();
+            amountController.text = ThousandsSeparatorInputFormatter.format(
+              (remainingCents ~/ 100).toString(),
+            );
             setSheetState(() {});
           }
 
@@ -343,7 +348,7 @@ Future<void> showQuickDepositSheet(
                   TextField(
                     controller: amountController,
                     keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    inputFormatters: [ThousandsSeparatorInputFormatter()],
                     autofocus: false,
                     style: sheetCtx.ts(
                       24,

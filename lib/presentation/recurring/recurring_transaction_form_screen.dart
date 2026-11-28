@@ -12,6 +12,7 @@ import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/presentation/common/widgets/motion/haptic_pattern.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
@@ -285,8 +286,9 @@ class _RecurringTransactionFormScreenState
     }
     if (data['amount'] != null) {
       final a = data['amount'];
-      _amountController.text = (a is int && a >= 100000 ? (a ~/ 100) : a)
-          .toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        (a is int && a >= 100000 ? (a ~/ 100) : a).toString(),
+      );
     }
     if (data['keywords'] != null) {
       _keywordsController.text = data['keywords'] as String;
@@ -318,7 +320,9 @@ class _RecurringTransactionFormScreenState
     setState(() {
       _selectedAccountId = existing.accountId;
       _selectedCategoryId = existing.categoryId;
-      _amountController.text = (existing.amount ~/ 100).toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        (existing.amount ~/ 100).toString(),
+      );
       _type = existing.type;
       _descriptionController.text = existing.description ?? '';
       _frequency = existing.frequency;
@@ -373,7 +377,9 @@ class _RecurringTransactionFormScreenState
   void _applyStarter(_RecurringStarter starter) {
     setState(() {
       _descriptionController.text = starter.title;
-      _amountController.text = starter.amount.toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        starter.amount.toString(),
+      );
       _type = starter.type;
       _frequency = starter.frequency;
       _intervalController.text = starter.interval.toString();
@@ -406,14 +412,12 @@ class _RecurringTransactionFormScreenState
   }
 
   void _incrementAmount(int delta) {
-    final current =
-        int.tryParse(
-          _amountController.text.replaceAll(RegExp(r'[^0-9]'), ''),
-        ) ??
-        0;
+    final current = CurrencyFormatter.parseToCents(_amountController.text) ~/ 100;
     final next = (current + delta).clamp(0, 1000000000);
     setState(() {
-      _amountController.text = next.toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        next.toString(),
+      );
     });
   }
 
@@ -1444,6 +1448,7 @@ class _RecurringTransactionFormScreenState
                   child: TextFormField(
                     controller: _amountController,
                     keyboardType: TextInputType.number,
+                    inputFormatters: [ThousandsSeparatorInputFormatter()],
                     style: context.ts(
                       26,
                       fontWeight: FontWeight.w800,

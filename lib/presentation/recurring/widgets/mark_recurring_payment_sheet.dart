@@ -9,6 +9,7 @@ import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/data/database/app_database.dart';
 import 'package:pesaflow/data/database/database_providers.dart';
@@ -33,7 +34,9 @@ Future<void> showMarkRecurringPaymentSheet({
   bool isProcessing = false;
   int amountCents = recurring.amount;
   final amountController = TextEditingController(
-    text: CurrencyFormatter.formatCents(recurring.amount),
+    text: ThousandsSeparatorInputFormatter.format(
+      (recurring.amount ~/ 100).toString(),
+    ),
   );
   final categoryDao = ref.read(categoryDaoProvider);
 
@@ -356,7 +359,9 @@ Future<void> showMarkRecurringPaymentSheet({
                                     PesaHaptics.light();
                                     amountCents = recurring.amount;
                                     amountController.text =
-                                        (recurring.amount ~/ 100).toString();
+                                        ThousandsSeparatorInputFormatter.format(
+                                          (recurring.amount ~/ 100).toString(),
+                                        );
                                     setSheetState(() {});
                                   },
                                   child: Text(
@@ -375,7 +380,7 @@ Future<void> showMarkRecurringPaymentSheet({
                             controller: amountController,
                             keyboardType: TextInputType.number,
                             inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly,
+                              ThousandsSeparatorInputFormatter(),
                             ],
                             style: context.ts(
                               22,
@@ -427,12 +432,7 @@ Future<void> showMarkRecurringPaymentSheet({
                               ),
                             ),
                             onChanged: (val) {
-                              final parsed = int.tryParse(val);
-                              if (parsed != null) {
-                                amountCents = parsed * 100;
-                              } else {
-                                amountCents = 0;
-                              }
+                              amountCents = CurrencyFormatter.parseToCents(val);
                               setSheetState(() {});
                             },
                           ),

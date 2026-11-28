@@ -14,6 +14,8 @@ import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/data/database/app_database.dart';
 import 'package:pesaflow/data/database/database_providers.dart';
 import 'package:pesaflow/data/repositories/account_repository.dart';
+import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/presentation/common/ios/ios_list_section.dart';
 import 'package:pesaflow/presentation/common/ios/ios_sheet.dart';
 import 'package:pesaflow/presentation/common/widgets/amount_text.dart';
@@ -221,7 +223,9 @@ void _showEditAccountDialog(BuildContext context, WidgetRef ref, Account acc) {
   String? provider = acc.provider;
   final phoneController = TextEditingController(text: acc.phoneNumber ?? '');
   final balanceController = TextEditingController(
-    text: (acc.balance / 100).toStringAsFixed(0),
+    text: ThousandsSeparatorInputFormatter.format(
+      (acc.balance ~/ 100).toString(),
+    ),
   );
 
   ModernDialog.show(
@@ -378,9 +382,8 @@ void _showEditAccountDialog(BuildContext context, WidgetRef ref, Account acc) {
             const SizedBox(height: kSpacing16),
             TextField(
               controller: balanceController,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
+              keyboardType: TextInputType.number,
+              inputFormatters: [ThousandsSeparatorInputFormatter()],
               decoration: context.inputDecoration(
                 labelText: 'Balance (Tsh)',
                 hintText: 'e.g. 150,000',
@@ -421,11 +424,9 @@ void _showEditAccountDialog(BuildContext context, WidgetRef ref, Account acc) {
           }
 
           final type = accountType.toLowerCase().replaceAll(' ', '_');
-          final rawAmount = balanceController.text;
-          final cleanAmount = rawAmount.replaceAll(RegExp(r'[^0-9.]'), '');
-          final parsedDouble =
-              double.tryParse(cleanAmount) ?? (acc.balance / 100);
-          final newBalance = (parsedDouble * 100).round();
+          final newBalance = CurrencyFormatter.parseToCents(
+            balanceController.text,
+          );
 
           final updated = acc.copyWith(
             name: nameController.text.trim(),

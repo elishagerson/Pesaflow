@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/data/database/app_database.dart';
 import 'package:pesaflow/data/repositories/category_repository.dart';
@@ -42,7 +43,9 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
             PesaHaptics.selection();
             final cur = paymentAmount();
             final newCents = cur + (addTsh * 100);
-            amountController.text = (newCents ~/ 100).toString();
+            amountController.text = ThousandsSeparatorInputFormatter.format(
+              (newCents ~/ 100).toString(),
+            );
           }
 
           return DraggableScrollableSheet(
@@ -124,15 +127,10 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                             const SizedBox(height: kSpacing8),
                             TextField(
                               controller: amountController,
-                              keyboardType:
-                                  const TextInputType.numberWithOptions(
-                                    decimal: true,
-                                  ),
+                              keyboardType: TextInputType.number,
                               autofocus: true,
                               inputFormatters: [
-                                FilteringTextInputFormatter.allow(
-                                  RegExp(r'[\d.,]'),
-                                ),
+                                ThousandsSeparatorInputFormatter(),
                               ],
                               style: context.ts(
                                 28,
@@ -289,8 +287,10 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                       (remainingCents * 0.25).round(),
                                   onTap: () {
                                     amountController.text =
-                                        ((remainingCents * 0.25).round() / 100)
-                                            .toStringAsFixed(0);
+                                        ThousandsSeparatorInputFormatter.format(
+                                          ((remainingCents * 0.25).round() / 100)
+                                              .toStringAsFixed(0),
+                                        );
                                     amountController
                                         .selection = TextSelection.fromPosition(
                                       TextPosition(
@@ -309,8 +309,10 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                       (remainingCents * 0.5).round(),
                                   onTap: () {
                                     amountController.text =
-                                        ((remainingCents * 0.5).round() / 100)
-                                            .toStringAsFixed(0);
+                                        ThousandsSeparatorInputFormatter.format(
+                                          ((remainingCents * 0.5).round() / 100)
+                                              .toStringAsFixed(0),
+                                        );
                                     amountController
                                         .selection = TextSelection.fromPosition(
                                       TextPosition(
@@ -329,8 +331,10 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                       (remainingCents * 0.75).round(),
                                   onTap: () {
                                     amountController.text =
-                                        ((remainingCents * 0.75).round() / 100)
-                                            .toStringAsFixed(0);
+                                        ThousandsSeparatorInputFormatter.format(
+                                          ((remainingCents * 0.75).round() / 100)
+                                              .toStringAsFixed(0),
+                                        );
                                     amountController
                                         .selection = TextSelection.fromPosition(
                                       TextPosition(
@@ -347,8 +351,10 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                   isActive: paymentAmount() == remainingCents,
                                   onTap: () {
                                     amountController.text =
-                                        (remainingCents / 100).toStringAsFixed(
-                                          0,
+                                        ThousandsSeparatorInputFormatter.format(
+                                          (remainingCents / 100).toStringAsFixed(
+                                            0,
+                                          ),
                                         );
                                     amountController
                                         .selection = TextSelection.fromPosition(

@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
 import 'package:pesaflow/core/utils/scroll_helpers.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
@@ -66,8 +67,8 @@ class _SavingsGoalDetailScreenState
       return;
     }
 
-    final amountVal = int.tryParse(amountText) ?? 0;
-    if (amountVal <= 0) {
+    final amountCents = CurrencyFormatter.parseToCents(amountText);
+    if (amountCents <= 0) {
       CustomToast.show(
         context,
         message: 'Please enter a valid amount.',
@@ -75,8 +76,6 @@ class _SavingsGoalDetailScreenState
       );
       return;
     }
-
-    final amountCents = amountVal * 100;
 
     if (!isDeposit && amountCents > goal.currentAmount) {
       CustomToast.show(
@@ -335,8 +334,7 @@ class _SavingsGoalDetailScreenState
                                             keyboardType: TextInputType.number,
                                             autofocus: true,
                                             inputFormatters: [
-                                              FilteringTextInputFormatter
-                                                  .digitsOnly,
+                                              ThousandsSeparatorInputFormatter(),
                                             ],
                                             style: theme
                                                 .textTheme
@@ -396,8 +394,11 @@ class _SavingsGoalDetailScreenState
                                                   _amountController.text,
                                                 );
                                             _amountController.text =
-                                                ((cur + 1000000) ~/ 100)
-                                                    .toString();
+                                                ThousandsSeparatorInputFormatter
+                                                    .format(
+                                                      ((cur + 1000000) ~/ 100)
+                                                          .toString(),
+                                                    );
                                             setModalState(() {});
                                           },
                                           theme: theme,
@@ -411,8 +412,11 @@ class _SavingsGoalDetailScreenState
                                                   _amountController.text,
                                                 );
                                             _amountController.text =
-                                                ((cur + 5000000) ~/ 100)
-                                                    .toString();
+                                                ThousandsSeparatorInputFormatter
+                                                    .format(
+                                                      ((cur + 5000000) ~/ 100)
+                                                          .toString(),
+                                                    );
                                             setModalState(() {});
                                           },
                                           theme: theme,
@@ -426,8 +430,11 @@ class _SavingsGoalDetailScreenState
                                                   _amountController.text,
                                                 );
                                             _amountController.text =
-                                                ((cur + 10000000) ~/ 100)
-                                                    .toString();
+                                                ThousandsSeparatorInputFormatter
+                                                    .format(
+                                                      ((cur + 10000000) ~/ 100)
+                                                          .toString(),
+                                                    );
                                             setModalState(() {});
                                           },
                                           theme: theme,
@@ -441,8 +448,11 @@ class _SavingsGoalDetailScreenState
                                                   _amountController.text,
                                                 );
                                             _amountController.text =
-                                                ((cur + 50000000) ~/ 100)
-                                                    .toString();
+                                                ThousandsSeparatorInputFormatter
+                                                    .format(
+                                                      ((cur + 50000000) ~/ 100)
+                                                          .toString(),
+                                                    );
                                             setModalState(() {});
                                           },
                                           theme: theme,
@@ -459,7 +469,11 @@ class _SavingsGoalDetailScreenState
                                                   goal.targetAmount -
                                                   goal.currentAmount;
                                               _amountController.text =
-                                                  (remaining ~/ 100).toString();
+                                                  ThousandsSeparatorInputFormatter
+                                                      .format(
+                                                        (remaining ~/ 100)
+                                                            .toString(),
+                                                      );
                                               setModalState(() {});
                                             },
                                             theme: theme,
@@ -472,8 +486,12 @@ class _SavingsGoalDetailScreenState
                                             accentColor: accentColor,
                                             onTap: () {
                                               _amountController.text =
-                                                  (goal.currentAmount ~/ 100)
-                                                      .toString();
+                                                  ThousandsSeparatorInputFormatter
+                                                      .format(
+                                                        (goal.currentAmount ~/
+                                                                100)
+                                                            .toString(),
+                                                      );
                                               setModalState(() {});
                                             },
                                             theme: theme,

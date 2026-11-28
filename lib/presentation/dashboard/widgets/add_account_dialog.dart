@@ -5,6 +5,8 @@ import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/core/utils/provider_brand_colors.dart';
+import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/data/database/app_database.dart';
 import 'package:pesaflow/data/repositories/account_repository.dart';
 import 'package:pesaflow/presentation/common/widgets/modern_dialog.dart';
@@ -175,9 +177,8 @@ void showAddAccountDialog(BuildContext context, WidgetRef ref) {
             const SizedBox(height: kSpacing16),
             TextField(
               controller: balanceController,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
+              keyboardType: TextInputType.number,
+              inputFormatters: [ThousandsSeparatorInputFormatter()],
               decoration: context.inputDecoration(
                 labelText: 'Initial Balance (Tsh)',
                 hintText: 'e.g. 150,000',
@@ -197,10 +198,9 @@ void showAddAccountDialog(BuildContext context, WidgetRef ref) {
         onPressed: () async {
           if (nameController.text.trim().isEmpty) return;
 
-          final rawAmount = balanceController.text;
-          final cleanAmount = rawAmount.replaceAll(RegExp(r'[^0-9.]'), '');
-          final parsedDouble = double.tryParse(cleanAmount) ?? 0.0;
-          final int cents = (parsedDouble * 100).round();
+          final int cents = CurrencyFormatter.parseToCents(
+            balanceController.text,
+          );
 
           String iconName = 'wallet';
           if (accountType == 'Mobile Money') {

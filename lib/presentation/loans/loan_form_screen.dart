@@ -11,6 +11,7 @@ import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/provider_brand_colors.dart';
@@ -193,7 +194,9 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
     if (loan != null && mounted) {
       setState(() {
         _existingLoan = loan;
-        _amountController.text = (loan.amount ~/ 100).toString();
+        _amountController.text = ThousandsSeparatorInputFormatter.format(
+          (loan.amount ~/ 100).toString(),
+        );
         if (loan.description != null) {
           _descriptionController.text = loan.description!;
         }
@@ -225,7 +228,9 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
 
   void _applyStarter(_LoanStarter starter) {
     setState(() {
-      _amountController.text = (starter.defaultAmountCents ~/ 100).toString();
+      _amountController.text = ThousandsSeparatorInputFormatter.format(
+        (starter.defaultAmountCents ~/ 100).toString(),
+      );
       _descriptionController.text = starter.title;
       _senderController.text = starter.lender;
       _selectedCategory = starter.category;
@@ -241,7 +246,9 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
   void _appendAmount(int cents) {
     final current = CurrencyFormatter.parseToCents(_amountController.text);
     final total = current + cents;
-    _amountController.text = (total ~/ 100).toString();
+    _amountController.text = ThousandsSeparatorInputFormatter.format(
+      (total ~/ 100).toString(),
+    );
     setState(() {});
   }
 
@@ -961,6 +968,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                   child: TextFormField(
                     controller: _amountController,
                     keyboardType: TextInputType.number,
+                    inputFormatters: [ThousandsSeparatorInputFormatter()],
                     style: context.ts(
                       26,
                       fontWeight: FontWeight.w800,
