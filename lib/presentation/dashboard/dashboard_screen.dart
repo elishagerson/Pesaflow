@@ -640,6 +640,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                                   style: context.ts(
                                                     10,
                                                     fontWeight: FontWeight.w700,
+                                                    tabular: true,
                                                     color: isSelected
                                                         ? theme
                                                               .colorScheme
@@ -863,7 +864,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                     height: 1,
                                     thickness: 0.5,
                                     color: context.appColors.hairline,
-                                    indent: 58,
+                                    indent: 66,
                                   ),
                                   itemBuilder: (context, index) {
                                     final item = filtered[index];
@@ -949,19 +950,26 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
-                                                  const SizedBox(height: 2),
+                                                  const SizedBox(
+                                                    height: kSpacing2,
+                                                  ),
                                                   Row(
                                                     children: [
-                                                      Text(
-                                                        item.account?.name ??
-                                                            'Offline',
-                                                        style: context.ts(
-                                                          10,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          color: theme
-                                                              .colorScheme
-                                                              .onSurfaceVariant,
+                                                      Flexible(
+                                                        child: Text(
+                                                          item.account?.name ??
+                                                              'Offline',
+                                                          maxLines: 1,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                          style: context.ts(
+                                                            10,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            color: theme
+                                                                .colorScheme
+                                                                .onSurfaceVariant,
+                                                          ),
                                                         ),
                                                       ),
                                                       const SizedBox(
@@ -1030,7 +1038,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             },
                             loading: () => const Padding(
                               padding: EdgeInsets.symmetric(
-                                horizontal: kSpacing16,
                                 vertical: kSpacing8,
                               ),
                               child: Column(
@@ -1051,6 +1058,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                               ),
                             ),
                           ),
+                        ),
                         ),
                         const SizedBox(height: kSpacing80),
                       ],
@@ -1219,7 +1227,7 @@ class _Inset extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kSpacing16),
+      padding: context.horizontalPadding,
       child: child,
     );
   }

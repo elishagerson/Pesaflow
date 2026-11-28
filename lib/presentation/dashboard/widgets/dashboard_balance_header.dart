@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
-import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/presentation/common/widgets/pesa_surface.dart';
@@ -396,10 +395,7 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
             children: [
               Text(
                 label,
-                style: context.ts(
-                  10,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.4,
+                style: context.appTypography.eyebrow.copyWith(
                   color: theme.colorScheme.onSurfaceVariant.withValues(
                     alpha: 0.8,
                   ),
@@ -407,12 +403,13 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: kSpacing2),
               Text(
                 value,
                 style: context.ts(
                   14,
                   fontWeight: FontWeight.w700,
+                  tabular: true,
                   color: isNegative
                       ? theme.colorScheme.error
                       : theme.colorScheme.onSurface,
