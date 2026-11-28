@@ -245,7 +245,7 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) {
       setState(() => _shakeFields = true);
-      Future.delayed(MotionTokens.durationDelayedNav, () {
+      Future.delayed(MotionTokens.durationSlow, () {
         if (mounted) setState(() => _shakeFields = false);
       });
       return;
