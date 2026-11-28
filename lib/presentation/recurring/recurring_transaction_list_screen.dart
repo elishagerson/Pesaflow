@@ -1740,7 +1740,7 @@ class _RecurringTransactionListScreenState
             vertical: kSpacing2,
           ),
           decoration: BoxDecoration(
-            color: const Color(0xFFF59E0B)
+            color: context.appColors.warningColor
                 .withValues(alpha: context.appColors.badgeFillAlpha),
             borderRadius: BorderRadius.circular(AppTheme.squircleRadius(14)),
           ),
@@ -1749,7 +1749,7 @@ class _RecurringTransactionListScreenState
             style: context.ts(
               10,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFFF59E0B),
+              color: context.appColors.warningColor,
             ),
           ),
         ),
