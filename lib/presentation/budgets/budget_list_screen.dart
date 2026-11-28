@@ -95,7 +95,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
           children: [
             // ── Floating Top Bar ──
             IosLargeTitleHeader(
-              title: activeTab == 0 ? 'Budgets' : 'Savings Goals',
+              title: activeTab == 0 ? context.l10n.budgets : 'Savings Goals',
               scrollController: _scrollController,
               actions: [
                 if (activeTab == 0) ...[
