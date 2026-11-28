@@ -614,73 +614,40 @@ class AppDatabase extends _$AppDatabase {
           }
         }
 
-        // Migration from schema version 9 → 10: consolidate subscriptions into recurring transactions
-        if (from < 10) {
-          // 1. Add columns to recurring_transactions table
-          await m.addColumn(
-            recurringTransactions,
-            recurringTransactions.merchantKeywords,
-          );
-          await m.addColumn(
-            recurringTransactions,
-            recurringTransactions.lastPaidAt,
-          );
-          await m.addColumn(
-            recurringTransactions,
-            recurringTransactions.totalPaid,
-          );
-          await m.addColumn(
-            recurringTransactions,
-            recurringTransactions.paymentCount,
-          );
-
-          // 2. Query existing subscriptions and insert into recurring transactions
-          try {
-            final rows = await m.database
-                .customSelect('SELECT * FROM subscriptions')
-                .get();
-            for (final row in rows) {
-              await m.database
-                  .into(recurringTransactions)
-                  .insert(
-                    RecurringTransactionsCompanion(
-                      id: Value(row.read<String>('id')),
-                      accountId: Value(row.read<String>('account_id')),
-                      categoryId: Value(row.read<String?>('category_id')),
-                      amount: Value(row.read<int>('amount')),
-                      type: const Value('expense'),
-                      description: Value(row.read<String>('name')),
-                      frequency: Value(row.read<String>('frequency')),
-                      intervalValue: Value(row.read<int>('interval_value')),
-                      nextDate: Value(row.read<DateTime>('next_due_date')),
-                      endDate: const Value.absent(),
-                      status: Value(row.read<String>('status')),
-                      trackerId: Value(row.read<String?>('tracker_id')),
-                      merchantKeywords: Value(
-                        row.read<String>('merchant_keywords'),
-                      ),
-                      lastPaidAt: Value(row.read<DateTime?>('last_paid_date')),
-                      totalPaid: Value(row.read<int>('total_paid')),
-                      paymentCount: Value(row.read<int>('payment_count')),
-                      createdAt: Value(row.read<DateTime>('created_at')),
-                      updatedAt: Value(row.read<DateTime>('updated_at')),
-                    ),
-                  );
-            }
-          } catch (e) {
-            developer.log(
-              'Subscription migration skipped or failed: $e',
-              name: 'AppDatabase',
-            );
-          }
-
-          // 3. Drop legacy subscriptions table
-          await m.database.customStatement(
-            'DROP TABLE IF EXISTS subscriptions;',
-          );
-        }
       },
     );
+  }
+
+  Future<bool> _tableExists(String tableName) async {
+    final rows = await customSelect(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?",
+      variables: [Variable.withString(tableName)],
+    ).get();
+    return rows.isNotEmpty;
+  }
+
+  Future<bool> _columnExists(String tableName, String columnName) async {
+    final rows = await customSelect('PRAGMA table_info("$tableName")').get();
+    return rows.any((row) => row.read<String>('name') == columnName);
+  }
+
+  Future<void> _createTableIfNotExists(
+    Migrator m,
+    TableInfo<Table, dynamic> table,
+  ) async {
+    if (!await _tableExists(table.actualTableName)) {
+      await m.createTable(table);
+    }
+  }
+
+  Future<void> _addColumnIfNotExists(
+    Migrator m,
+    TableInfo<Table, dynamic> table,
+    GeneratedColumn column,
+  ) async {
+    if (!await _columnExists(table.actualTableName, column.name)) {
+      await m.addColumn(table, column);
+    }
   }
 
   Category _cat(
