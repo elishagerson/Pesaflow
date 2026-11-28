@@ -626,8 +626,10 @@ class _OverviewTab extends ConsumerWidget {
                 );
               },
               loading: () => ShimmerCard(height: 160),
-              error: (e, _) =>
-                  ErrorState(title: 'Could not load data', message: '$e'),
+              error: (_, _) => const ErrorState(
+                title: 'Could not load data',
+                message: 'Please try again in a moment.',
+              ),
             ),
             const SizedBox(height: kSpacing24),
             const MonthlyOverviewSection(),
@@ -1129,8 +1131,10 @@ class _OverviewTab extends ConsumerWidget {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       ),
                     ),
-                    error: (e, _) =>
-                        ErrorState(title: 'Could not load data', message: '$e'),
+                    error: (_, _) => const ErrorState(
+                      title: 'Could not load data',
+                      message: 'Please try again in a moment.',
+                    ),
                   ),
                 ],
               ),
@@ -1602,8 +1606,10 @@ class _TrendsTab extends ConsumerWidget {
                 height: 200,
                 child: Center(child: CircularProgressIndicator()),
               ),
-              error: (e, _) =>
-                  ErrorState(title: 'Could not load data', message: '$e'),
+              error: (_, _) => const ErrorState(
+                title: 'Could not load data',
+                message: 'Please try again in a moment.',
+              ),
             ),
             const SizedBox(height: kSpacing20),
           ],

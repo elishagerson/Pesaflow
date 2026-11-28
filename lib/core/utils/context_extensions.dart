@@ -46,26 +46,36 @@ extension PesaFlowContext on BuildContext {
     bool tabular = false,
   }) {
     final t = Theme.of(this).textTheme;
-    final base = switch (size) {
-      10 =>
-        Theme.of(this).extension<AppTypographyTheme>()?.labelMicro ??
-            t.labelSmall!.copyWith(fontSize: 10),
-      11 => t.labelSmall!,
-      12 => t.labelMedium!,
-      13 => t.bodySmall!,
-      14 => t.titleSmall!,
-      15 => t.bodyMedium!,
-      16 => t.titleMedium!,
-      17 => t.bodyLarge!,
-      22 => t.titleLarge!,
-      24 => t.headlineSmall!,
-      28 => t.headlineMedium!,
-      32 => t.headlineLarge!,
-      36 => t.displaySmall!,
-      45 => t.displayMedium!,
-      57 => t.displayLarge!,
-      _ => t.bodyMedium!,
-    };
+    final TextStyle base;
+    if (from != null) {
+      base = from;
+    } else if (size >= 30) {
+      base = t.headlineLarge!;
+    } else if (size >= 26) {
+      base = t.headlineMedium!;
+    } else if (size >= 24) {
+      base = t.headlineSmall!;
+    } else if (size >= 20) {
+      base = t.titleLarge!;
+    } else if (size >= 17) {
+      base = t.bodyLarge!;
+    } else if (size >= 16) {
+      base = t.titleMedium!;
+    } else if (size >= 15) {
+      base = t.bodyMedium!;
+    } else if (size >= 14) {
+      base = t.titleSmall!;
+    } else if (size >= 13) {
+      base = t.bodySmall!;
+    } else if (size >= 12) {
+      base = t.labelMedium!;
+    } else if (size >= 11) {
+      base = t.labelSmall!;
+    } else {
+      base =
+          Theme.of(this).extension<AppTypographyTheme>()?.labelMicro ??
+          t.labelSmall!.copyWith(fontSize: 10);
+    }
     return base.copyWith(
       fontSize: size,
       color: color,
@@ -145,7 +155,7 @@ extension PesaFlowContext on BuildContext {
       prefixText: prefixText,
       suffixText: suffixText,
       filled: true,
-      fillColor: theme.colorScheme.surfaceContainerHigh.withValues(alpha: 0.5),
+      fillColor: isDark ? AppTheme.surfaceHighDark : const Color(0xFFFFFFFF),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusInput),
         borderSide: BorderSide.none,
@@ -153,16 +163,15 @@ extension PesaFlowContext on BuildContext {
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusInput),
         borderSide: BorderSide(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
-          width: 1.0,
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.05),
+          width: 0.8,
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusInput),
-        borderSide: BorderSide(
-          color: theme.colorScheme.primary.withValues(alpha: 0.7),
-          width: 2.0,
-        ),
+        borderSide: BorderSide(color: theme.colorScheme.primary, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppTheme.radiusInput),
