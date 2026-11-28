@@ -36,12 +36,9 @@ class IosListSection extends StatelessWidget {
               top: kSpacing20,
             ),
             child: Text(
-              header!,
-              style: context.ts(
-                12,
-                fontWeight: FontWeight.w600,
-                color: theme.colorScheme.primary.withValues(alpha: 0.85),
-                letterSpacing: 0.6,
+              header!.toUpperCase(),
+              style: context.appTypography.eyebrow.copyWith(
+                color: context.appColors.sectionHeader,
               ),
             ),
           ),
