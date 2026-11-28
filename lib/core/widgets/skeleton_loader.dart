@@ -26,7 +26,7 @@ class SkeletonCard extends StatelessWidget {
         color: theme.colorScheme.surfaceContainerHigh.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(borderRadius),
       ),
-      child: _ShimmerEffect(child: _buildContent()),
+      child: ShimmerEffect(child: _buildContent()),
     );
   }
 
@@ -95,7 +95,7 @@ class SkeletonTransactionRow extends StatelessWidget {
       ),
     );
 
-    return _ShimmerEffect(
+    return ShimmerEffect(
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: kSpacing16,
@@ -148,7 +148,7 @@ class SkeletonRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return _ShimmerEffect(
+    return ShimmerEffect(
       child: Container(
         width: size,
         height: size,
@@ -161,15 +161,15 @@ class SkeletonRing extends StatelessWidget {
   }
 }
 
-class _ShimmerEffect extends StatefulWidget {
+class ShimmerEffect extends StatefulWidget {
   final Widget child;
-  const _ShimmerEffect({required this.child});
+  const ShimmerEffect({super.key, required this.child});
 
   @override
-  State<_ShimmerEffect> createState() => _ShimmerEffectState();
+  State<ShimmerEffect> createState() => ShimmerEffectState();
 }
 
-class _ShimmerEffectState extends State<_ShimmerEffect>
+class ShimmerEffectState extends State<ShimmerEffect>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -179,7 +179,7 @@ class _ShimmerEffectState extends State<_ShimmerEffect>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1500),
+      duration: MotionTokens.durationShimmer,
     );
     _animation = Tween<double>(begin: -1, end: 2).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeInOutSine),

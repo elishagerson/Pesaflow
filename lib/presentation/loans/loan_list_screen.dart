@@ -298,7 +298,7 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
                     color: onSurface,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: kSpacing2),
                 Text(
                   '$count active loans taken in the last 3 months. Consider slowing down.',
                   style: context.ts(
@@ -419,7 +419,7 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
               letterSpacing: -0.5,
             ),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: kSpacing2),
           Text(
             debtRatio <= 1.0
                 ? '${(debtRatio * 100).round()}% of estimated liquid assets'
