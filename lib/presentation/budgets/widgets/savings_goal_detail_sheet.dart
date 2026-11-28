@@ -1185,8 +1185,10 @@ class _SavingsGoalDetailSheetState
                     },
                     loading: () =>
                         const Center(child: CupertinoActivityIndicator()),
-                    error: (e, _) =>
-                        ErrorState(title: 'Could not load data', message: '$e'),
+                    error: (_, _) => const ErrorState(
+                      title: 'Could not load data',
+                      message: 'Please try again in a moment.',
+                    ),
                   ),
                   const SizedBox(height: kSpacing20),
                 ],
