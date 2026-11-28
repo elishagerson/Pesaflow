@@ -597,7 +597,7 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
                                 ),
                               ),
                               Text(
-                                'left',
+                                ' left',
                                 style: context.ts(
                                   11,
                                   color: context.appColors.textMedium,
