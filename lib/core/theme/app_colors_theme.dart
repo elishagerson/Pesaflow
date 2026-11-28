@@ -164,9 +164,7 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
     textMedium: Color(0xFF64748B), // Slate-500
     textLow: Color(0xFF94A3B8), // Slate-400
     scaffoldLine: Color(0x14000000),
-    hairline: Color(
-      0x470F172A,
-    ), // Slate-900 @ ~28% — the value 25 files converged on
+    hairline: Color(0x1A0F172A), // Slate-900 @ ~10%
     hairlineStrong: Color(0x243C4550), // Accent @ ~14%
     cardBackground: Color(0xFFFFFFFF), // Pure white
     cardBorder: Color(0xFFDDE3EA), // Slate-200, a touch cool
@@ -180,7 +178,7 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
     wantsColor: Color(0xFFEA580C), // Orange-600
     investColor: AppTheme.incomeColor, // == income, don't ship two greens
     dangerColor: AppTheme.expenseColor, // == expense, don't ship two reds
-    neutralColor: Color(0xFF6B7280), // Gray-500
+    neutralColor: Color(0xFF64748B), // Slate-500
     badgeFillAlpha: 0.10,
     badgeBorderAlpha: 0.18,
   );
@@ -218,14 +216,14 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
     sectionHeader: Color(0xFF94A3B8), // Slate-400
     accentSubtle: AppTheme.brandContainerDark,
     warningColor: Color(0xFFFBBF24), // Amber-400
-    shadowSubtle: Color(0x0AFFFFFF),
-    shadowMedium: Color(0x14FFFFFF),
-    shadowStrong: Color(0x24FFFFFF),
+    shadowSubtle: Color(0x24000000),
+    shadowMedium: Color(0x38000000),
+    shadowStrong: Color(0x4D000000),
     needsColor: Color(0xFF60A5FA), // Blue-400
     wantsColor: Color(0xFFFB923C), // Orange-400
     investColor: AppTheme.incomeColorDark, // == income
     dangerColor: AppTheme.expenseColorDark, // == expense
-    neutralColor: Color(0xFF9CA3AF), // Gray-400
+    neutralColor: Color(0xFF94A3B8), // Slate-400
     badgeFillAlpha: 0.16,
     badgeBorderAlpha: 0.28,
   );
