@@ -1378,6 +1378,7 @@ class _RecurringTransactionListScreenState
 
     final Widget card = TactileSpringContainer(
       onTap: () => context.push('/recurring/${recurring.id}/edit'),
+      highlightOnly: true,
       selectedColor: theme.colorScheme.onSurface,
       child: Container(
         decoration: highlightUpcoming
