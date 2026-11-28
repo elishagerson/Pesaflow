@@ -928,7 +928,8 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
         ),
       ),
     ),
-  );
+  ),
+);
 }
 
   Widget _buildStrategyInsightCard(

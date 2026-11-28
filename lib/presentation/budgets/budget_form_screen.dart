@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart' show Value;
+import 'package:flutter/services.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
@@ -7,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/presentation/common/widgets/motion/haptic_pattern.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
@@ -798,6 +800,9 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                           hint: 'e.g. 300,000',
                                           icon: PesaFlowIcons.cash,
                                           keyboardType: TextInputType.number,
+                                          inputFormatters: [
+                                            ThousandsSeparatorInputFormatter(),
+                                          ],
                                           validator: (v) {
                                             if (v == null || v.isEmpty) {
                                               return 'Enter a valid amount';
@@ -1647,6 +1652,7 @@ class _InteractiveInputRow extends StatefulWidget {
   final TextCapitalization textCapitalization;
   final String? Function(String?)? validator;
   final TextStyle? style;
+  final List<TextInputFormatter>? inputFormatters;
 
   const _InteractiveInputRow({
     required this.controller,
@@ -1657,6 +1663,7 @@ class _InteractiveInputRow extends StatefulWidget {
     this.textCapitalization = TextCapitalization.none,
     this.validator,
     this.style,
+    this.inputFormatters,
   });
 
   @override
@@ -1740,6 +1747,7 @@ class _InteractiveInputRowState extends State<_InteractiveInputRow> {
               child: TextFormField(
                 controller: widget.controller,
                 keyboardType: widget.keyboardType,
+                inputFormatters: widget.inputFormatters,
                 textCapitalization: widget.textCapitalization,
                 style:
                     widget.style ?? context.ts(15, fontWeight: FontWeight.w600),

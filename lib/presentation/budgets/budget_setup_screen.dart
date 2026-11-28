@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
+import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
@@ -397,6 +398,9 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
                         child: TextFormField(
                           controller: _incomeController,
                           keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            ThousandsSeparatorInputFormatter(),
+                          ],
                           textAlign: TextAlign.center,
                           style: AppTheme.getMonospaceStyle(
                             context.ts(
