@@ -147,6 +147,7 @@ class _RecurringTransactionListScreenState
 
                   return RefreshIndicator(
                     onRefresh: () async {
+                      PesaHaptics.light();
                       ref.invalidate(recurringTransactionsStreamProvider);
                       ref.invalidate(dueRecurringTransactionsProvider);
                     },
@@ -785,7 +786,7 @@ class _RecurringTransactionListScreenState
                                   style: context.ts(
                                     11,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.white,
+                                    color: theme.colorScheme.onPrimary,
                                   ),
                                 ),
                               ),
@@ -1760,12 +1761,51 @@ class _RecurringTransactionListScreenState
   }
 }
 
-class _DueItemPulse extends StatelessWidget {
+class _DueItemPulse extends StatefulWidget {
   final Widget child;
   const _DueItemPulse({required this.child});
 
   @override
+  State<_DueItemPulse> createState() => _DueItemPulseState();
+}
+
+class _DueItemPulseState extends State<_DueItemPulse>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _opacity;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1600),
+    );
+    _opacity = Tween<double>(begin: 1.0, end: 0.88).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (context.isReducedMotion) {
+      _controller.stop();
+      _controller.value = 0.0;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return child;
+    if (context.isReducedMotion) return widget.child;
+    return FadeTransition(opacity: _opacity, child: widget.child);
   }
 }
