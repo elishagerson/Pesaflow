@@ -6,6 +6,7 @@ import 'package:flutter/physics.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
+import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 
@@ -19,7 +20,21 @@ class CustomToast {
     Duration duration = const Duration(seconds: 3),
     String? actionLabel,
     VoidCallback? onAction,
+    bool haptic = true,
   }) {
+    if (haptic) {
+      switch (type) {
+        case ToastType.success:
+          PesaHaptics.success();
+          break;
+        case ToastType.error:
+          PesaHaptics.error();
+          break;
+        case ToastType.info:
+          PesaHaptics.light();
+          break;
+      }
+    }
     final overlayState = Overlay.of(context);
     late OverlayEntry overlayEntry;
 

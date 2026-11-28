@@ -135,8 +135,9 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
     if (_isSaving) return;
 
     if (!_formKey.currentState!.validate()) {
+      PesaHaptics.error();
       setState(() => _shakeFields = true);
-      Future.delayed(MotionTokens.durationDelayedNav, () {
+      Future.delayed(MotionTokens.durationSlow, () {
         if (mounted) setState(() => _shakeFields = false);
       });
       return;
@@ -215,7 +216,16 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
       ref.invalidate(activeBudgetsStreamProvider);
       ref.invalidate(budgetGroupsProvider);
       ref.invalidate(standaloneBudgetsProvider);
-      if (mounted) context.pop();
+      if (mounted) {
+        CustomToast.show(
+          context,
+          message: widget.budgetId != null
+              ? 'Budget updated'
+              : 'Budget created',
+          type: ToastType.success,
+        );
+        context.pop();
+      }
     } catch (e) {
       if (mounted) {
         CustomToast.show(context, message: 'Error: $e', type: ToastType.error);
@@ -1031,6 +1041,7 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                   },
                                   onValueChanged: (v) {
                                     if (v != null) {
+                                      PesaHaptics.selection();
                                       setState(() {
                                         _period = v;
                                         if (v == 'monthly') {
@@ -1130,12 +1141,15 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                               trailing: CupertinoSwitch(
                                 value: _rollover,
                                 activeTrackColor: theme.colorScheme.primary,
-                                onChanged: (v) => setState(() {
-                                  _rollover = v;
-                                  if (v && _rolloverType == 'none') {
-                                    _rolloverType = 'all';
-                                  }
-                                }),
+                                onChanged: (v) {
+                                  PesaHaptics.light();
+                                  setState(() {
+                                    _rollover = v;
+                                    if (v && _rolloverType == 'none') {
+                                      _rolloverType = 'all';
+                                    }
+                                  });
+                                },
                               ),
                             ),
                           ],
@@ -1216,6 +1230,7 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                             },
                                             onValueChanged: (v) {
                                               if (v != null) {
+                                                PesaHaptics.selection();
                                                 setState(
                                                   () => _rolloverType = v,
                                                 );
@@ -1357,8 +1372,12 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                           divisions: 10,
                                           label:
                                               '${(_threshold * 100).round()}%',
-                                          onChanged: (v) =>
-                                              setState(() => _threshold = v),
+                                          onChanged: (v) {
+                                            if (v != _threshold) {
+                                              PesaHaptics.selection();
+                                              setState(() => _threshold = v);
+                                            }
+                                          },
                                         ),
                                       ),
                                     ],
@@ -1376,12 +1395,17 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                               horizontal: kSpacing16,
                             ),
                             child: TactileSpringContainer(
-                              onTap: () {
-                                PesaHaptics.medium();
-                                _save();
-                              },
+                              onTap: _isSaving
+                                  ? null
+                                  : () {
+                                      PesaHaptics.medium();
+                                      _save();
+                                    },
                               selectedColor: theme.colorScheme.onSurface,
-                              child: Container(
+                              child: AnimatedOpacity(
+                                duration: MotionTokens.durationFast,
+                                opacity: _isSaving ? 0.7 : 1.0,
+                                child: Container(
                                 width: double.infinity,
                                 height: 50,
                                 alignment: Alignment.center,
@@ -1425,6 +1449,7 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                           color: context.appColors.onBgColor,
                                         ),
                                       ),
+                                ),
                               ),
                             ),
                           ),
@@ -1514,7 +1539,10 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                     label: Text(context.l10n.none_standalone),
                     selected: _selectedGroupId == null,
                     onSelected: (selected) {
-                      if (selected) setState(() => _selectedGroupId = null);
+                      if (selected) {
+                        PesaHaptics.selection();
+                        setState(() => _selectedGroupId = null);
+                      }
                     },
                     selectedColor: theme.colorScheme.primary.withValues(
                       alpha: 0.15,
@@ -1530,6 +1558,7 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                       label: Text(g.group.name),
                       selected: _selectedGroupId == g.group.id,
                       onSelected: (selected) {
+                        PesaHaptics.selection();
                         setState(() {
                           _selectedGroupId = selected ? g.group.id : null;
                         });
