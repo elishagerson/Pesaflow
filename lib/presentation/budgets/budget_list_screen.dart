@@ -22,6 +22,7 @@ import 'package:pesaflow/core/utils/app_illustrations.dart';
 import 'package:pesaflow/presentation/common/widgets/empty_state.dart';
 import 'package:pesaflow/presentation/common/widgets/error_state.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
+import 'package:pesaflow/presentation/common/widgets/pesa_segmented_control.dart';
 import 'package:pesaflow/presentation/common/widgets/staggered_entrance.dart';
 import 'package:pesaflow/presentation/common/widgets/staggered_list.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
@@ -153,109 +154,21 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
   }
 
   Widget _buildSegmentedControl(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final onSurface = theme.colorScheme.onSurface;
     final activeTab = ref.watch(budgetActiveTabProvider);
-
-    return Container(
+    return PesaSegmentedControl<int>(
       margin: const EdgeInsets.only(
         left: kSpacing16,
         right: kSpacing16,
         top: kSpacing16,
         bottom: kSpacing8,
       ),
-      padding: const EdgeInsets.all(kSpacing4),
-      decoration: BoxDecoration(
-        color: onSurface.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-        border: Border.all(color: onSurface.withValues(alpha: 0.05)),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: TactileSpringContainer(
-              haptic: HapticType.selection,
-              onTap: () {
-                ref.read(budgetActiveTabProvider.notifier).state = 0;
-              },
-              child: AnimatedContainer(
-                duration: MotionTokens.durationNormal,
-                curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.symmetric(vertical: kSpacing8),
-                decoration: BoxDecoration(
-                  color: activeTab == 0
-                      ? theme.colorScheme.surface
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                  boxShadow: activeTab == 0
-                      ? [
-                          BoxShadow(
-                            color: context.appColors.shadowSubtle,
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ]
-                      : [],
-                ),
-                child: Text(
-                  'Category Budgets',
-                  textAlign: TextAlign.center,
-                  style: context.ts(
-                    13,
-                    fontWeight: activeTab == 0
-                        ? FontWeight.w700
-                        : FontWeight.w500,
-                    color: activeTab == 0
-                        ? onSurface
-                        : onSurface.withValues(alpha: 0.5),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: TactileSpringContainer(
-              haptic: HapticType.selection,
-              onTap: () {
-                ref.read(budgetActiveTabProvider.notifier).state = 1;
-              },
-              child: AnimatedContainer(
-                duration: MotionTokens.durationNormal,
-                curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.symmetric(vertical: kSpacing8),
-                decoration: BoxDecoration(
-                  color: activeTab == 1
-                      ? theme.colorScheme.surface
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                  boxShadow: activeTab == 1
-                      ? [
-                          BoxShadow(
-                            color: context.appColors.shadowSubtle,
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ]
-                      : [],
-                ),
-                child: Text(
-                  'Savings Goals',
-                  textAlign: TextAlign.center,
-                  style: context.ts(
-                    13,
-                    fontWeight: activeTab == 1
-                        ? FontWeight.w700
-                        : FontWeight.w500,
-                    color: activeTab == 1
-                        ? onSurface
-                        : onSurface.withValues(alpha: 0.5),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      selectedValue: activeTab,
+      onChanged: (val) =>
+          ref.read(budgetActiveTabProvider.notifier).state = val,
+      segments: const [
+        PesaSegment(value: 0, label: 'Category Budgets'),
+        PesaSegment(value: 1, label: 'Savings Goals'),
+      ],
     );
   }
 
@@ -621,7 +534,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                           color: onSurface.withValues(alpha: 0.7),
                         ),
                       ),
-                      const SizedBox(width: 2),
+                      const SizedBox(width: kSpacing2),
                       Icon(
                         PesaFlowIcons.chevronRight,
                         size: 14,
@@ -683,7 +596,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                         letterSpacing: -0.5,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: kSpacing2),
                     Text(
                       isOverBudget
                           ? '${CurrencyFormatter.formatCents(totalSpent - totalAllocated)} over plan'
@@ -721,7 +634,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                       color: onSurface.withValues(alpha: 0.8),
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: kSpacing2),
                   TactileSpringContainer(
                     haptic: HapticType.soft,
                     selectedColor: onSurface,
@@ -1180,8 +1093,8 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                               const SizedBox(width: kSpacing8),
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 2,
+                                  horizontal: kSpacing6,
+                                  vertical: kSpacing2,
                                 ),
                                 decoration: BoxDecoration(
                                   color: color.withValues(alpha: 0.12),
@@ -1200,7 +1113,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: kSpacing2),
                           Text(
                             g.subBudgets.isEmpty
                                 ? 'No envelopes yet'
@@ -1563,7 +1476,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: kSpacing6,
-                                    vertical: 2,
+                                    vertical: kSpacing2,
                                   ),
                                   decoration: BoxDecoration(
                                     color: paceColor.withValues(alpha: 0.1),
@@ -1609,7 +1522,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                                   : onSurface,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: kSpacing2),
                           Row(
                             children: [
                               Text(
@@ -1687,7 +1600,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                     color: onSurface,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: kSpacing2),
                 Text(
                   'Organize into Needs, Wants & Investments',
                   style: context.ts(12, color: context.appColors.textMedium),
@@ -1840,8 +1753,8 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 14,
+                  horizontal: kSpacing24,
+                  vertical: kSpacing14,
                 ),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.primary,
@@ -2121,9 +2034,9 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(
-                                  left: 8,
-                                  top: 12,
-                                  bottom: 12,
+                                  left: kSpacing8,
+                                  top: kSpacing12,
+                                  bottom: kSpacing12,
                                 ),
                                 child: Container(
                                   width: 4,
@@ -2138,7 +2051,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                               Expanded(
                                 child: Padding(
                                   padding: const EdgeInsets.only(
-                                    left: 12,
+                                    left: kSpacing12,
                                     right: kSpacing16,
                                     top: kSpacing16,
                                     bottom: kSpacing16,
@@ -2178,7 +2091,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                                                               100,
                                                           color: goalColor
                                                               .withValues(
-                                                                alpha: 0.12,
+                                                                alpha: 0.18,
                                                               ),
                                                           radius: 4,
                                                           showTitle: false,

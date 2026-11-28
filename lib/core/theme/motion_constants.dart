@@ -78,6 +78,9 @@ class MotionTokens {
   /// Long progress animations (overall dashboard progress, etc.).
   static const Duration durationLongProgress = Duration(milliseconds: 1000);
 
+  /// Skeleton shimmer sweep cycle.
+  static const Duration durationShimmer = Duration(milliseconds: 1500);
+
   // ── Curves ──────────────────────────────────────────────────────────
   // Named curves for consistent easing across the app.
 
