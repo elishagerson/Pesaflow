@@ -759,7 +759,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
             letterSpacing: 0.6,
           ),
         ),
-        const SizedBox(height: 2),
+        const SizedBox(height: kSpacing2),
         Text(subtitle, style: context.ts(12, color: context.appColors.textLow)),
       ],
     );
@@ -824,7 +824,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: kSpacing6,
-                          vertical: 2,
+                          vertical: kSpacing2,
                         ),
                         decoration: BoxDecoration(
                           color: starter.color.withValues(alpha: 0.1),
@@ -909,7 +909,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: kSpacing8,
-                      vertical: 2,
+                      vertical: kSpacing2,
                     ),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.onSurface.withValues(
@@ -1170,7 +1170,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
               color: theme.colorScheme.surfaceContainerHigh.withValues(
                 alpha: 0.6,
               ),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppTheme.radiusCompact),
             ),
             child: Row(
               children: [

@@ -341,4 +341,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get background_sms_reliability_body =>
       'Keep SMS capture alive on Tecno, Infinix, Xiaomi & Samsung';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get dismiss => 'Dismiss';
 }
