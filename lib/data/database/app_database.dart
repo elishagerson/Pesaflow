@@ -254,11 +254,11 @@ class AppDatabase extends _$AppDatabase {
       onUpgrade: (m, from, to) async {
         // Migration from schema version 1 → 2: add Phase 3 tables
         if (from < 2) {
-          await m.createTable(budgets);
-          await m.createTable(budgetPeriods);
-          await m.createTable(dailySnapshots);
-          await m.createTable(monthlySnapshots);
-          await m.createTable(appSettings);
+          await _createTableIfNotExists(m, budgets);
+          await _createTableIfNotExists(m, budgetPeriods);
+          await _createTableIfNotExists(m, dailySnapshots);
+          await _createTableIfNotExists(m, monthlySnapshots);
+          await _createTableIfNotExists(m, appSettings);
 
           // Seed default app settings for existing users
           await into(appSettings).insert(
@@ -267,6 +267,7 @@ class AppDatabase extends _$AppDatabase {
               value: 'true', // Existing users skip onboarding
               updatedAt: DateTime.now(),
             ),
+            mode: InsertMode.insertOrIgnore,
           );
           await into(appSettings).insert(
             AppSetting(
@@ -274,13 +275,14 @@ class AppDatabase extends _$AppDatabase {
               value: 'system',
               updatedAt: DateTime.now(),
             ),
+            mode: InsertMode.insertOrIgnore,
           );
         }
 
         // Migration from schema version 2 → 3: add trackers table & trackerId to transactions
         if (from < 3) {
-          await m.createTable(trackers);
-          await m.addColumn(transactions, transactions.trackerId);
+          await _createTableIfNotExists(m, trackers);
+          await _addColumnIfNotExists(m, transactions, transactions.trackerId);
 
           // Seed default tracker for existing users
           await into(trackers).insert(
@@ -292,6 +294,7 @@ class AppDatabase extends _$AppDatabase {
               isArchived: false,
               createdAt: DateTime.now(),
             ),
+            mode: InsertMode.insertOrIgnore,
           );
 
           // Set existing transactions to the default tracker
@@ -308,34 +311,39 @@ class AppDatabase extends _$AppDatabase {
               value: 'default_personal',
               updatedAt: DateTime.now(),
             ),
+            mode: InsertMode.insertOrIgnore,
           );
         }
 
         // Migration from schema version 3 → 4: add savingsGoals and savingsGoalContributions tables
         if (from < 4) {
-          await m.createTable(savingsGoals);
-          await m.createTable(savingsGoalContributions);
+          await _createTableIfNotExists(m, savingsGoals);
+          await _createTableIfNotExists(m, savingsGoalContributions);
         }
 
         // Migration from schema version 4 → 5: add destinationAccountId to transactions
         if (from < 5) {
-          await m.addColumn(transactions, transactions.destinationAccountId);
+          await _addColumnIfNotExists(
+            m,
+            transactions,
+            transactions.destinationAccountId,
+          );
         }
 
         // Migration from schema version 5 → 6: add Loans table & loanId to transactions
         if (from < 6) {
-          await m.createTable(loans);
-          await m.addColumn(transactions, transactions.loanId);
+          await _createTableIfNotExists(m, loans);
+          await _addColumnIfNotExists(m, transactions, transactions.loanId);
         }
 
         // Migration from schema version 6 → 7: add recurring_transactions & loan polish columns
         if (from < 7) {
-          await m.createTable(recurringTransactions);
-          await m.addColumn(loans, loans.interestRate);
-          await m.addColumn(loans, loans.installmentAmount);
-          await m.addColumn(loans, loans.totalInstallments);
-          await m.addColumn(loans, loans.paidInstallments);
-          await m.addColumn(loans, loans.frequencyInDays);
+          await _createTableIfNotExists(m, recurringTransactions);
+          await _addColumnIfNotExists(m, loans, loans.interestRate);
+          await _addColumnIfNotExists(m, loans, loans.installmentAmount);
+          await _addColumnIfNotExists(m, loans, loans.totalInstallments);
+          await _addColumnIfNotExists(m, loans, loans.paidInstallments);
+          await _addColumnIfNotExists(m, loans, loans.frequencyInDays);
         }
 
         // Migration from schema version 7 → 8: add subscriptions table (raw SQL since table class is removed)
@@ -367,9 +375,80 @@ class AppDatabase extends _$AppDatabase {
           await m.alterTable(TableMigration(transactions));
         }
 
+        // Migration from schema version 9 → 10: consolidate subscriptions into recurring transactions
+        if (from < 10) {
+          // 1. Add columns to recurring_transactions table
+          await _addColumnIfNotExists(
+            m,
+            recurringTransactions,
+            recurringTransactions.merchantKeywords,
+          );
+          await _addColumnIfNotExists(
+            m,
+            recurringTransactions,
+            recurringTransactions.lastPaidAt,
+          );
+          await _addColumnIfNotExists(
+            m,
+            recurringTransactions,
+            recurringTransactions.totalPaid,
+          );
+          await _addColumnIfNotExists(
+            m,
+            recurringTransactions,
+            recurringTransactions.paymentCount,
+          );
+
+          // 2. Query existing subscriptions and insert into recurring transactions
+          try {
+            final rows = await m.database
+                .customSelect('SELECT * FROM subscriptions')
+                .get();
+            for (final row in rows) {
+              await m.database
+                  .into(recurringTransactions)
+                  .insert(
+                    RecurringTransactionsCompanion(
+                      id: Value(row.read<String>('id')),
+                      accountId: Value(row.read<String>('account_id')),
+                      categoryId: Value(row.read<String?>('category_id')),
+                      amount: Value(row.read<int>('amount')),
+                      type: const Value('expense'),
+                      description: Value(row.read<String>('name')),
+                      frequency: Value(row.read<String>('frequency')),
+                      intervalValue: Value(row.read<int>('interval_value')),
+                      nextDate: Value(row.read<DateTime>('next_due_date')),
+                      endDate: const Value.absent(),
+                      status: Value(row.read<String>('status')),
+                      trackerId: Value(row.read<String?>('tracker_id')),
+                      merchantKeywords: Value(
+                        row.read<String>('merchant_keywords'),
+                      ),
+                      lastPaidAt: Value(row.read<DateTime?>('last_paid_date')),
+                      totalPaid: Value(row.read<int>('total_paid')),
+                      paymentCount: Value(row.read<int>('payment_count')),
+                      createdAt: Value(row.read<DateTime>('created_at')),
+                      updatedAt: Value(row.read<DateTime>('updated_at')),
+                    ),
+                    mode: InsertMode.insertOrIgnore,
+                  );
+            }
+          } catch (e) {
+            developer.log(
+              'Subscription migration skipped or failed: $e',
+              name: 'AppDatabase',
+            );
+          }
+
+          // 3. Drop legacy subscriptions table
+          await m.database.customStatement(
+            'DROP TABLE IF EXISTS subscriptions;',
+          );
+        }
+
         // Migration from schema version 10 → 11: add category column to loans
         if (from < 11) {
-          await m.addColumn(loans, loans.category);
+          await _addColumnIfNotExists(m, loans, loans.category);
         }
 
         // Migration from schema version 11 → 12: add performance indexes
@@ -410,8 +489,8 @@ class AppDatabase extends _$AppDatabase {
 
         // Migration from schema version 12 → 13: add budget_groups table + groupId + Investments category
         if (from < 13) {
-          await m.createTable(budgetGroups);
-          await m.addColumn(budgets, budgets.groupId);
+          await _createTableIfNotExists(m, budgetGroups);
+          await _addColumnIfNotExists(m, budgets, budgets.groupId);
 
           // Seed "Investments" expense category for existing users
           final existingCats = await select(categories).get();
