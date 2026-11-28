@@ -715,9 +715,8 @@ class _RecurringTransactionListScreenState
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            InkWell(
+                            TactileSpringContainer(
                               onTap: () {
-                                PesaHaptics.light();
                                 setState(
                                   () => _dismissedCandidates.add(cand.keyword),
                                 );
