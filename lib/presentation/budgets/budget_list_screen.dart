@@ -744,7 +744,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                 : (overallPct > 0.85
                       ? context.appColors.warningColor
                       : theme.colorScheme.primary),
-            trackColor: onSurface.withValues(alpha: 0.06),
+            trackColor: onSurface.withValues(alpha: 0.12),
             height: 6,
             growOnMount: true,
             semanticsLabel: 'Overall budget used',
@@ -1198,7 +1198,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                 PesaProgressBar(
                   value: pct,
                   color: progressColor,
-                  trackColor: onSurface.withValues(alpha: 0.05),
+                  trackColor: onSurface.withValues(alpha: 0.12),
                   height: 6,
                   wave: false,
                   showEndStop: false,
@@ -1553,7 +1553,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                   PesaProgressBar(
                     value: status.percentage,
                     color: paceColor,
-                    trackColor: onSurface.withValues(alpha: 0.05),
+                    trackColor: onSurface.withValues(alpha: 0.12),
                     height: 8,
                     growOnMount: true,
                     semanticsLabel: 'Spending pace against the month',
@@ -1956,7 +1956,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                       PesaProgressBar(
                         value: overallPct,
                         color: context.appColors.incomeColor,
-                        trackColor: onSurface.withValues(alpha: 0.06),
+                        trackColor: onSurface.withValues(alpha: 0.12),
                         growOnMount: true,
                         semanticsLabel: 'Overall savings progress',
                       ),

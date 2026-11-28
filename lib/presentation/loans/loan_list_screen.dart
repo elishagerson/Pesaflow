@@ -438,7 +438,7 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
                 : (debtRatio > 0.5
                       ? context.appColors.warningColor
                       : context.appColors.transferColor),
-            trackColor: onSurface.withValues(alpha: 0.06),
+            trackColor: onSurface.withValues(alpha: 0.12),
             height: 6,
             growOnMount: true,
             semanticsLabel: 'Total debt against net worth',
