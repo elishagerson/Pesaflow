@@ -123,8 +123,8 @@ class ModernNumpad extends StatelessWidget {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            theme.colorScheme.primary,
-                            theme.colorScheme.tertiary,
+                            context.appColors.brandGradientFrom,
+                            context.appColors.brandGradientTo,
                           ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,

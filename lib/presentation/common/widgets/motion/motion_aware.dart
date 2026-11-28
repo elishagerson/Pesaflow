@@ -37,7 +37,7 @@ mixin MotionAwareMixin<T extends StatefulWidget> on State<T> {
   /// Before the first dependency resolution this reports `true` (animate),
   /// which is the right default: a widget that starts work from a post-frame
   /// callback is already past [didChangeDependencies] and gets the real value.
-  bool get shouldAnimate => !(_reducedMotion ?? true);
+  bool get shouldAnimate => !(_reducedMotion ?? false);
 
   /// Animates [controller] with spring physics if motion is allowed,
   /// otherwise jumps instantly to [target].
