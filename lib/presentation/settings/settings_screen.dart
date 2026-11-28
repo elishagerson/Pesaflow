@@ -331,8 +331,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             color: isSelected
                 ? theme.colorScheme.primary.withValues(alpha: 0.08)
                 : (theme.brightness == Brightness.dark
-                      ? AppTheme.surfaceContainerDark
-                      : AppTheme.surfaceLight),
+                      ? theme.colorScheme.surfaceContainerHigh
+                      : theme.colorScheme.surface),
             borderRadius: BorderRadius.circular(AppTheme.radiusCard),
             border: Border.all(
               color: isSelected

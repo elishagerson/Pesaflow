@@ -237,6 +237,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen>
                   borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                 ),
                 child: TabBar(
+                  onTap: (_) => PesaHaptics.selection(),
                   indicatorSize: TabBarIndicatorSize.tab,
                   dividerColor: Colors.transparent,
                   indicatorPadding: EdgeInsets.zero,
@@ -299,6 +300,7 @@ class _OverviewTab extends ConsumerWidget {
       color: theme.colorScheme.primary,
       backgroundColor: theme.colorScheme.surface,
       onRefresh: () async {
+        PesaHaptics.light();
         ref.invalidate(monthlyTotalsProvider);
         ref.invalidate(topCategoriesProvider);
         ref.invalidate(trendPointsProvider);
@@ -823,7 +825,7 @@ class _OverviewTab extends ConsumerWidget {
                                 Container(
                                   padding: const EdgeInsets.all(kSpacing8),
                                   decoration: BoxDecoration(
-                                    color: AppTheme.transferColorDark
+                                    color: context.appColors.transferColor
                                         .withValues(alpha: 0.12),
                                     borderRadius: BorderRadius.circular(
                                       AppTheme.squircleRadius(36),
@@ -831,7 +833,7 @@ class _OverviewTab extends ConsumerWidget {
                                   ),
                                   child: Icon(
                                     PesaFlowIcons.savings,
-                                    color: AppTheme.transferColorDark,
+                                    color: context.appColors.transferColor,
                                     size: 20,
                                   ),
                                 ),
@@ -1199,6 +1201,7 @@ class _TrendsTab extends ConsumerWidget {
       color: theme.colorScheme.primary,
       backgroundColor: theme.colorScheme.surface,
       onRefresh: () async {
+        PesaHaptics.light();
         ref.invalidate(trendPointsProvider);
       },
       child: SingleChildScrollView(

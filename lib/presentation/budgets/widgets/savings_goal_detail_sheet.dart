@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
+import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -533,6 +534,7 @@ class _SavingsGoalDetailSheetState
                                               value: _deductFromWallet,
                                               activeTrackColor: accentColor,
                                               onChanged: (v) {
+                                                PesaHaptics.light();
                                                 setModalState(() {
                                                   _deductFromWallet = v;
                                                 });
@@ -603,6 +605,7 @@ class _SavingsGoalDetailSheetState
                                                   );
                                                 }).toList(),
                                                 onChanged: (v) {
+                                                  PesaHaptics.selection();
                                                   setModalState(() {
                                                     _selectedAccountId = v;
                                                   });
