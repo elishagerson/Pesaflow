@@ -282,8 +282,9 @@ class _ToastWidgetState extends State<_ToastWidget>
                               style: TextButton.styleFrom(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: kSpacing12,
+                                  vertical: kSpacing8,
                                 ),
-                                minimumSize: Size.zero,
+                                minimumSize: const Size(44, 44),
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               ),
                               onPressed: () {
