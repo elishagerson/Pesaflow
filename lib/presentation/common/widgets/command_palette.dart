@@ -443,7 +443,7 @@ class _CommandPaletteState extends ConsumerState<CommandPalette> {
                             ),
                             if (searchResults.isLoading)
                               Padding(
-                                padding: const EdgeInsets.only(right: 6),
+                                padding: const EdgeInsets.only(right: kSpacing6),
                                 child: SizedBox(
                                   width: 16,
                                   height: 16,
@@ -657,7 +657,7 @@ class _CommandPaletteState extends ConsumerState<CommandPalette> {
                                           Container(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: kSpacing6,
-                                              vertical: 2,
+                                              vertical: kSpacing2,
                                             ),
                                             decoration: BoxDecoration(
                                               color: theme
@@ -694,7 +694,7 @@ class _CommandPaletteState extends ConsumerState<CommandPalette> {
                                         index: i,
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(
-                                            vertical: 2,
+                                            vertical: kSpacing2,
                                           ),
                                           child: InkWell(
                                             borderRadius: BorderRadius.circular(
@@ -989,7 +989,7 @@ class _KeyHint extends StatelessWidget {
       children: [
         for (final k in keys) ...[
           Container(
-            margin: const EdgeInsets.only(right: 2),
+            margin: const EdgeInsets.only(right: kSpacing2),
             padding: const EdgeInsets.symmetric(
               horizontal: kSpacing5,
               vertical: 1.5,
