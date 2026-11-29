@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
+import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/currency_formatter.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
@@ -242,30 +243,50 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
-                      child: _isHidden
-                          ? Text(
-                              '••••••',
-                              style: context.appTypography.numeral.copyWith(
-                                // Hero money face: Inter's display cut with
-                                // tabular figures at 76. Bebas stays reserved
-                                // for wordmarks/marketing only.
-                                fontSize: 76,
-                                height: 0.84,
-                                color: textColor,
+                      child: AnimatedSwitcher(
+                        duration: context.motionDuration(
+                          MotionTokens.durationMicro,
+                        ),
+                        switchInCurve: MotionTokens.curveEntrance,
+                        switchOutCurve: MotionTokens.curveExit,
+                        transitionBuilder: (child, animation) => FadeTransition(
+                          opacity: animation,
+                          child: ScaleTransition(
+                            scale: Tween<double>(
+                              begin: 0.96,
+                              end: 1.0,
+                            ).animate(animation),
+                            alignment: Alignment.centerLeft,
+                            child: child,
+                          ),
+                        ),
+                        child: _isHidden
+                            ? Text(
+                                '••••••',
+                                key: const ValueKey('hero_hidden'),
+                                style: context.appTypography.numeral.copyWith(
+                                  // Hero money face: Inter's display cut with
+                                  // tabular figures at 76. Bebas stays reserved
+                                  // for wordmarks/marketing only.
+                                  fontSize: 76,
+                                  height: 0.84,
+                                  color: textColor,
+                                ),
+                              )
+                            : Text(
+                                isNegative
+                                    ? '- ${CurrencyFormatter.formatCents(widget.balance.abs())}'
+                                    : CurrencyFormatter.formatCents(
+                                        widget.balance,
+                                      ),
+                                key: const ValueKey('hero_visible'),
+                                style: context.appTypography.numeral.copyWith(
+                                  fontSize: 76,
+                                  height: 0.84,
+                                  color: textColor,
+                                ),
                               ),
-                            )
-                          : Text(
-                              isNegative
-                                  ? '- ${CurrencyFormatter.formatCents(widget.balance.abs())}'
-                                  : CurrencyFormatter.formatCents(
-                                      widget.balance,
-                                    ),
-                              style: context.appTypography.numeral.copyWith(
-                                fontSize: 76,
-                                height: 0.84,
-                                color: textColor,
-                              ),
-                            ),
+                      ),
                     ),
                   ),
                   if (widget.heroBadge != null) ...[
@@ -406,18 +427,31 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: kSpacing2),
-              Text(
-                value,
-                style: context.ts(
-                  14,
-                  fontWeight: FontWeight.w700,
-                  tabular: true,
-                  color: isNegative
-                      ? theme.colorScheme.error
-                      : theme.colorScheme.onSurface,
+              AnimatedSwitcher(
+                duration: context.motionDuration(MotionTokens.durationMicro),
+                switchInCurve: MotionTokens.curveEntrance,
+                switchOutCurve: MotionTokens.curveExit,
+                layoutBuilder: (currentChild, previousChildren) => Stack(
+                  alignment: Alignment.centerLeft,
+                  children: [
+                    ...previousChildren,
+                    if (currentChild != null) currentChild,
+                  ],
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                child: Text(
+                  value,
+                  key: ValueKey(_isHidden),
+                  style: context.ts(
+                    14,
+                    fontWeight: FontWeight.w700,
+                    tabular: true,
+                    color: isNegative
+                        ? theme.colorScheme.error
+                        : theme.colorScheme.onSurface,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),
