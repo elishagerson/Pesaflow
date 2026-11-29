@@ -400,7 +400,10 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
                           const SizedBox(width: kSpacing6),
                           AnimatedRotation(
                             turns: _isExpanded ? 0.5 : 0,
-                            duration: MotionTokens.durationExit,
+                            duration: context.motionDuration(
+                              MotionTokens.durationNormal,
+                            ),
+                            curve: MotionTokens.curveStandard,
                             child: Icon(
                               PesaFlowIcons.chevronDown,
                               size: 20,
@@ -426,8 +429,8 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: kSpacing8),
           child: AnimatedSize(
-            duration: MotionTokens.durationExit,
-            curve: Curves.easeInOut,
+            duration: context.motionDuration(MotionTokens.durationNormal),
+            curve: MotionTokens.curveStandard,
             alignment: Alignment.topCenter,
             child: _isExpanded
                 ? widget.child
