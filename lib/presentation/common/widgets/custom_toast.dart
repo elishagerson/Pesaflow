@@ -229,75 +229,75 @@ class _ToastWidgetState extends State<_ToastWidget>
                         color: brandColor.withValues(alpha: 0.18),
                         width: 1.0,
                       ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: brandColor.withValues(alpha: 0.08),
-                            blurRadius: 24,
-                            spreadRadius: 2,
-                            offset: const Offset(0, 8),
+                      boxShadow: [
+                        BoxShadow(
+                          color: brandColor.withValues(alpha: 0.08),
+                          blurRadius: 24,
+                          spreadRadius: 2,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Icon with timer ring
+                        _TimerRingIcon(
+                          icon: icon,
+                          brandColor: brandColor,
+                          progress: _timerController,
+                        ),
+                        const SizedBox(width: kSpacing10),
+                        Flexible(
+                          child: Text(
+                            widget.message,
+                            style: context.ts(
+                              12,
+                              color: theme.colorScheme.onSurface,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.2,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
                           ),
-                        ],
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // Icon with timer ring
-                          _TimerRingIcon(
-                            icon: icon,
-                            brandColor: brandColor,
-                            progress: _timerController,
+                        ),
+                        if (widget.actionLabel != null &&
+                            widget.onAction != null) ...[
+                          const SizedBox(width: kSpacing8),
+                          Container(
+                            height: 24,
+                            width: 1,
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.1,
+                            ),
                           ),
-                          const SizedBox(width: kSpacing10),
-                          Flexible(
+                          const SizedBox(width: kSpacing4),
+                          TextButton(
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: kSpacing12,
+                                vertical: kSpacing8,
+                              ),
+                              minimumSize: const Size(44, 44),
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            onPressed: () {
+                              widget.onAction!();
+                              _dismiss();
+                            },
                             child: Text(
-                              widget.message,
+                              widget.actionLabel!.toUpperCase(),
                               style: context.ts(
                                 12,
-                                color: theme.colorScheme.onSurface,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0.2,
+                                fontWeight: FontWeight.bold,
+                                color: brandColor,
                               ),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 2,
                             ),
                           ),
-                          if (widget.actionLabel != null &&
-                              widget.onAction != null) ...[
-                            const SizedBox(width: kSpacing8),
-                            Container(
-                              height: 24,
-                              width: 1,
-                              color: theme.colorScheme.onSurface.withValues(
-                                alpha: 0.1,
-                              ),
-                            ),
-                            const SizedBox(width: kSpacing4),
-                            TextButton(
-                              style: TextButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: kSpacing12,
-                                  vertical: kSpacing8,
-                                ),
-                                minimumSize: const Size(44, 44),
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              ),
-                              onPressed: () {
-                                widget.onAction!();
-                                _dismiss();
-                              },
-                              child: Text(
-                                widget.actionLabel!.toUpperCase(),
-                                style: context.ts(
-                                  12,
-                                  fontWeight: FontWeight.bold,
-                                  color: brandColor,
-                                ),
-                              ),
-                            ),
-                          ],
                         ],
-                      ),
-                    ), // Container
+                      ],
+                    ),
+                  ), // Container
                 ), // ClipRRect
               ), // Material
             ), // Center

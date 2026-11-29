@@ -433,10 +433,7 @@ class _DashboardBalanceHeaderState extends State<DashboardBalanceHeader> {
                 switchOutCurve: MotionTokens.curveExit,
                 layoutBuilder: (currentChild, previousChildren) => Stack(
                   alignment: Alignment.centerLeft,
-                  children: [
-                    ...previousChildren,
-                    ?currentChild,
-                  ],
+                  children: [...previousChildren, ?currentChild],
                 ),
                 child: Text(
                   value,

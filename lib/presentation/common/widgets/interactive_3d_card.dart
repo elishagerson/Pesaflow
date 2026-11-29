@@ -249,41 +249,41 @@ class _Interactive3DCardState extends State<Interactive3DCard>
                               child!,
 
                               // Shiny glare overlay sheet
-                          Positioned.fill(
-                            child: IgnorePointer(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(
-                                    widget.borderRadius,
-                                  ),
-                                  gradient: LinearGradient(
-                                    begin: Alignment(
-                                      tilt.dx - 1.5,
-                                      tilt.dy - 1.5,
-                                    ),
-                                    end: Alignment(
-                                      tilt.dx + 1.5,
-                                      tilt.dy + 1.5,
-                                    ),
-                                    colors: [
-                                      Colors.white.withValues(
-                                        alpha: glareAlpha * 1.3,
+                              Positioned.fill(
+                                child: IgnorePointer(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                        widget.borderRadius,
                                       ),
-                                      Colors.white.withValues(alpha: 0.0),
-                                      Colors.white.withValues(
-                                        alpha: glareAlpha * 0.4,
+                                      gradient: LinearGradient(
+                                        begin: Alignment(
+                                          tilt.dx - 1.5,
+                                          tilt.dy - 1.5,
+                                        ),
+                                        end: Alignment(
+                                          tilt.dx + 1.5,
+                                          tilt.dy + 1.5,
+                                        ),
+                                        colors: [
+                                          Colors.white.withValues(
+                                            alpha: glareAlpha * 1.3,
+                                          ),
+                                          Colors.white.withValues(alpha: 0.0),
+                                          Colors.white.withValues(
+                                            alpha: glareAlpha * 0.4,
+                                          ),
+                                        ],
+                                        stops: const [0.0, 0.5, 1.0],
                                       ),
-                                    ],
-                                    stops: const [0.0, 0.5, 1.0],
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
                     );
                   },
                 );
