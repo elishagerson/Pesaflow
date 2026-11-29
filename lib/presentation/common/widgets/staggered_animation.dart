@@ -30,25 +30,15 @@ class StaggeredFadeSlide extends StatefulWidget {
 class _StaggeredFadeSlideState extends State<StaggeredFadeSlide>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  late Animation<double> _fade;
-  late Animation<Offset> _slide;
   Timer? _delayTimer;
   bool _hasAnimated = false;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this);
-
-    final slideBegin = widget.axis == Axis.vertical
-        ? Offset(0, widget.offset / 60)
-        : Offset(widget.offset / 60, 0);
-
-    _fade = Tween<double>(begin: 0, end: 1).animate(_controller);
-    _slide = Tween<Offset>(
-      begin: slideBegin,
-      end: Offset.zero,
-    ).animate(_controller);
+    // Unbounded so underdamped springStiff can settle naturally past 1.0
+    // while opacity is clamped to [0.0, 1.0].
+    _controller = AnimationController.unbounded(vsync: this, value: 0.0);
 
     _startAnimation();
   }
@@ -91,9 +81,20 @@ class _StaggeredFadeSlideState extends State<StaggeredFadeSlide>
   @override
   Widget build(BuildContext context) {
     return RepaintBoundary(
-      child: FadeTransition(
-        opacity: _fade,
-        child: SlideTransition(position: _slide, child: widget.child),
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          final t = _controller.value;
+          final delta = widget.offset * (1.0 - t);
+          final offset = widget.axis == Axis.vertical
+              ? Offset(0, delta)
+              : Offset(delta, 0);
+          return Opacity(
+            opacity: t.clamp(0.0, 1.0),
+            child: Transform.translate(offset: offset, child: child),
+          );
+        },
+        child: widget.child,
       ),
     );
   }
