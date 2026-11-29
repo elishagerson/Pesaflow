@@ -376,9 +376,10 @@ class _ElasticTabButtonState extends State<_ElasticTabButton>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
+    _controller = AnimationController.unbounded(
       vsync: this,
       duration: MotionTokens.durationFast,
+      value: 0.0,
     );
     _scale = Tween<double>(
       begin: 1.0,
@@ -409,14 +410,13 @@ class _ElasticTabButtonState extends State<_ElasticTabButton>
       _controller.value = 0.0;
       return;
     }
-    // Ensure quick taps (< 50ms) show a perceptible tactile bounce —
-    // same floor as TactileSpringContainer for consistent press feel.
-    final startVal = _controller.value < 0.3 ? 0.3 : _controller.value;
+    final current = _controller.value;
+    final velocity = current < 0.2 ? 3.0 : 0.0;
     final simulation = SpringSimulation(
       MotionTokens.springSnappy,
-      startVal,
+      current,
       0.0,
-      0.0,
+      velocity,
     );
     _controller.animateWith(simulation);
   }

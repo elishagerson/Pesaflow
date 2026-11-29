@@ -71,7 +71,7 @@ class _MorphButtonState extends State<MorphButton>
   @override
   void initState() {
     super.initState();
-    _press = AnimationController(
+    _press = AnimationController.unbounded(
       vsync: this,
       duration: MotionTokens.durationFast,
       value: 0,
@@ -95,13 +95,11 @@ class _MorphButtonState extends State<MorphButton>
 
   void _up() {
     if (widget.onPressed == null) return;
-    // Snap back with real spring physics, and floor the start value so a
-    // sub-50ms tap still shows the shape breathing back out.
-    final start = _press.value < 0.35 ? 0.35 : _press.value;
-    _press.value = start;
+    final current = _press.value;
+    final velocity = current < 0.25 ? 3.0 : 0.0;
     if (shouldAnimate) {
       _press.animateWith(
-        SpringSimulation(MotionTokens.springSnappy, start, 0, 0),
+        SpringSimulation(MotionTokens.springSnappy, current, 0, velocity),
       );
     } else {
       _press.value = 0;
@@ -159,7 +157,7 @@ class _MorphButtonState extends State<MorphButton>
           builder: (context, child) {
             return CustomPaint(
               painter: _MorphButtonPainter(
-                t: _press.value,
+                t: _press.value.clamp(0.0, 1.0),
                 radius: AppTheme.radiusButton,
                 gradient: gradient,
                 background: bg,
@@ -167,7 +165,8 @@ class _MorphButtonState extends State<MorphButton>
                 shadowColor:
                     widget.variant == MorphButtonVariant.solid && enabled
                     ? appColors.brandGlow.withValues(
-                        alpha: 0.34 * (1 - _press.value * 0.6),
+                        alpha: (0.34 * (1 - _press.value.clamp(0.0, 1.0) * 0.6))
+                            .clamp(0.0, 1.0),
                       )
                     : null,
                 enabled: enabled,

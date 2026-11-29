@@ -148,17 +148,19 @@ class _SpringSheetHost extends StatefulWidget {
 class _SpringSheetHostState extends State<_SpringSheetHost>
     with SingleTickerProviderStateMixin {
   bool _isDragging = false;
-  double _dragOffset = 0.0;
   double _sheetHeight = 0.0;
   late final AnimationController _snapController;
+  final ValueNotifier<double> _dragOffset = ValueNotifier<double>(0.0);
 
   @override
   void initState() {
     super.initState();
-    _snapController = AnimationController(vsync: this)
+    // Unbounded because _dragOffset is in logical pixels (0.._sheetHeight),
+    // and springSnappy may slightly overshoot 0.0 on settle.
+    _snapController = AnimationController.unbounded(vsync: this, value: 0.0)
       ..addListener(() {
         if (_snapController.isAnimating) {
-          setState(() => _dragOffset = _snapController.value);
+          _dragOffset.value = _snapController.value.clamp(0.0, _sheetHeight);
         }
       });
   }
@@ -166,6 +168,7 @@ class _SpringSheetHostState extends State<_SpringSheetHost>
   @override
   void dispose() {
     _snapController.dispose();
+    _dragOffset.dispose();
     super.dispose();
   }
 
@@ -176,20 +179,21 @@ class _SpringSheetHostState extends State<_SpringSheetHost>
 
   void _onDragUpdate(DragUpdateDetails details) {
     if (!_isDragging) return;
-    setState(() {
-      _dragOffset = (_dragOffset + details.delta.dy).clamp(0.0, _sheetHeight);
-    });
+    _dragOffset.value = (_dragOffset.value + details.delta.dy).clamp(
+      0.0,
+      _sheetHeight,
+    );
   }
 
   void _onDragEnd(DragEndDetails details) {
     if (!_isDragging) return;
     _isDragging = false;
     final velocity = details.velocity.pixelsPerSecond.dy;
-    final fraction = _sheetHeight > 0 ? _dragOffset / _sheetHeight : 0.0;
+    final fraction = _sheetHeight > 0 ? _dragOffset.value / _sheetHeight : 0.0;
 
     // Fast upward flick -> snap back to open
     if (velocity < MotionTokens.sheetSnapUpVelocity) {
-      _snapBack();
+      _snapBack(velocity: velocity);
       return;
     }
 
@@ -200,19 +204,20 @@ class _SpringSheetHostState extends State<_SpringSheetHost>
       return;
     }
 
-    _snapBack();
+    _snapBack(velocity: velocity);
   }
 
-  void _snapBack() {
+  void _snapBack({double velocity = 0.0}) {
     if (context.isReducedMotion) {
-      setState(() => _dragOffset = 0.0);
+      _dragOffset.value = 0.0;
       return;
     }
     // Physical spring settle-back — same spring preset as TactileSpringContainer
     // for a consistent tactile feel across drag and tap interactions.
-    _snapController.value = _dragOffset;
+    final start = _dragOffset.value;
+    _snapController.value = start;
     _snapController.animateWith(
-      SpringSimulation(MotionTokens.springSnappy, _dragOffset, 0.0, 0.0),
+      SpringSimulation(MotionTokens.springSnappy, start, 0.0, velocity),
     );
   }
 
@@ -239,8 +244,14 @@ class _SpringSheetHostState extends State<_SpringSheetHost>
               onVerticalDragStart: _onDragStart,
               onVerticalDragUpdate: _onDragUpdate,
               onVerticalDragEnd: _onDragEnd,
-              child: Transform.translate(
-                offset: Offset(0, _dragOffset),
+              child: AnimatedBuilder(
+                animation: _dragOffset,
+                builder: (context, child) {
+                  return Transform.translate(
+                    offset: Offset(0, _dragOffset.value),
+                    child: child,
+                  );
+                },
                 child: ClipRRect(
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(AppTheme.radiusDialog),
@@ -264,7 +275,11 @@ class _SpringSheetHostState extends State<_SpringSheetHost>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             // Tactile handle bar
-                            _HandleBar(dragOffset: _dragOffset),
+                            ValueListenableBuilder<double>(
+                              valueListenable: _dragOffset,
+                              builder: (context, offset, _) =>
+                                  _HandleBar(dragOffset: offset),
+                            ),
                             // Sheet content
                             Flexible(
                               child: Padding(
