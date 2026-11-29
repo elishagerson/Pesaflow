@@ -78,7 +78,9 @@ class _TactileSpringContainerState extends State<TactileSpringContainer>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this);
+    // Unbounded so underdamped springSnappy can overshoot 0.0 naturally
+    // instead of clipping flat at scale 1.0.
+    _controller = AnimationController.unbounded(vsync: this, value: 0.0);
     _scaleAnimation = Tween<double>(
       begin: 1.0,
       end: widget.scaleFactor,
@@ -87,6 +89,17 @@ class _TactileSpringContainerState extends State<TactileSpringContainer>
       begin: 1.0,
       end: MotionTokens.opacityPress,
     ).animate(_controller);
+  }
+
+  @override
+  void didUpdateWidget(covariant TactileSpringContainer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.scaleFactor != oldWidget.scaleFactor) {
+      _scaleAnimation = Tween<double>(
+        begin: 1.0,
+        end: widget.scaleFactor,
+      ).animate(_controller);
+    }
   }
 
   @override
@@ -104,10 +117,17 @@ class _TactileSpringContainerState extends State<TactileSpringContainer>
   void _springBack() {
     if (widget.onTap == null && widget.onLongPress == null) return;
     setState(() => _isPressed = false);
-    // Ensure quick taps (< 50ms) show a perceptible tactile bounce
-    final startVal = _controller.value < 0.3 ? 0.3 : _controller.value;
-    _controller.value = startVal;
-    springAnimate(_controller, MotionTokens.springSnappy, startVal, 0.0);
+    // For quick taps (< 50ms), impart a small positive velocity so the spring
+    // completes a smooth tactile dip-and-rebound without a 1-frame value snap.
+    final current = _controller.value;
+    final velocity = current < 0.2 ? 3.0 : 0.0;
+    springAnimate(
+      _controller,
+      MotionTokens.springSnappy,
+      current,
+      0.0,
+      velocity: velocity,
+    );
   }
 
   @override
@@ -162,7 +182,7 @@ class _TactileSpringContainerState extends State<TactileSpringContainer>
             return Container(color: highlight, child: child);
           }
           return Opacity(
-            opacity: _opacityAnimation.value,
+            opacity: _opacityAnimation.value.clamp(0.0, 1.0),
             child: ScaleTransition(
               scale: _scaleAnimation,
               child: Container(color: highlight, child: child),

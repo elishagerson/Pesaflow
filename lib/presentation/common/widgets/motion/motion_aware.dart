@@ -45,13 +45,14 @@ mixin MotionAwareMixin<T extends StatefulWidget> on State<T> {
     AnimationController controller,
     SpringDescription spring,
     double from,
-    double target,
-  ) {
+    double target, {
+    double velocity = 0.0,
+  }) {
     if (!shouldAnimate) {
       controller.value = target;
       return;
     }
-    final simulation = SpringSimulation(spring, from, target, 0.0);
+    final simulation = SpringSimulation(spring, from, target, velocity);
     controller.animateWith(simulation);
   }
 
