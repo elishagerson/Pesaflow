@@ -293,7 +293,11 @@ class _NetWorthCell extends StatelessWidget {
                 const SizedBox(width: kSpacing4),
                 AnimatedRotation(
                   turns: accountsExpanded ? 0.5 : 0.0,
-                  duration: context.motionDuration(MotionTokens.durationNormal),
+                  duration: context.motionDuration(
+                    accountsExpanded
+                        ? MotionTokens.durationEntrance
+                        : MotionTokens.durationDismiss,
+                  ),
                   curve: MotionTokens.curveStandard,
                   child: Icon(
                     PesaFlowIcons.chevronDown,
