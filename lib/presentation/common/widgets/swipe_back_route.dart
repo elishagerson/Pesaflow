@@ -91,14 +91,7 @@ class _SwipeBackTransitionState extends State<_SwipeBackTransition>
   @override
   void initState() {
     super.initState();
-    _animController = AnimationController.unbounded(vsync: this, value: 0.0)
-      ..addListener(() {
-        if (!_isDragging && mounted) {
-          setState(() {
-            _dragProgress = _animController.value.clamp(0.0, 1.0);
-          });
-        }
-      });
+    _animController = AnimationController.unbounded(vsync: this, value: 0.0);
   }
 
   @override
@@ -200,7 +193,11 @@ class _SwipeBackTransitionState extends State<_SwipeBackTransition>
 
     return AnimatedBuilder(
       animation: Listenable.merge(listenables),
-      builder: (_, _) {
+      child: widget.child,
+      builder: (_, child) {
+        final dragProgress = _isDragging
+            ? _dragProgress
+            : _animController.value.clamp(0.0, 1.0);
         final isReverse = widget.animation.status == AnimationStatus.reverse;
         final curve = isReverse
             ? MotionTokens.curveExit
@@ -209,10 +206,10 @@ class _SwipeBackTransitionState extends State<_SwipeBackTransition>
           widget.animation.value.clamp(0.0, 1.0),
         );
 
-        // When stationary on screen: pushValue == 1.0, _dragProgress == 0.0 -> visibleFraction == 1.0.
-        // During swipe-back drag or dismiss: visibleFraction tracks (1.0 - _dragProgress).
+        // When stationary on screen: pushValue == 1.0, dragProgress == 0.0 -> visibleFraction == 1.0.
+        // During swipe-back drag or dismiss: visibleFraction tracks (1.0 - dragProgress).
         // During normal Navigator.pop: pushValue reverses 1.0 -> 0.0 smoothly with curve.
-        final visibleFraction = (pushValue * (1.0 - _dragProgress)).clamp(
+        final visibleFraction = (pushValue * (1.0 - dragProgress)).clamp(
           0.0,
           1.0,
         );
@@ -283,7 +280,7 @@ class _SwipeBackTransitionState extends State<_SwipeBackTransition>
                   height: MediaQuery.sizeOf(context).height,
                   child: Stack(
                     children: [
-                      widget.child,
+                      child!,
                       // Subtle secondary dimming overlay when covered by another page
                       if (secondaryDarken > 0)
                         Positioned.fill(
