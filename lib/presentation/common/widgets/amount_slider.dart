@@ -179,7 +179,7 @@ class _AmountDisplay extends StatelessWidget {
                   child: child,
                 ),
               )
-            : child;
+            : FadeTransition(opacity: animation, child: child);
       },
       child: Row(
         key: ValueKey(amountStr),

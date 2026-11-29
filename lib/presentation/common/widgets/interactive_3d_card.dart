@@ -76,8 +76,6 @@ class _Interactive3DCardState extends State<Interactive3DCard>
         weight: 300,
       ),
     ]).animate(_introController);
-
-    _introAnimation.addListener(_onIntroTick);
   }
 
   @override
@@ -91,18 +89,8 @@ class _Interactive3DCardState extends State<Interactive3DCard>
     }
   }
 
-  void _onIntroTick() {
-    if (!mounted || _isPressed || context.isReducedMotion) return;
-    final v = _introAnimation.value;
-    setState(() {
-      _tiltX = v * 0.35;
-      _tiltY = v * -0.2;
-    });
-  }
-
   @override
   void dispose() {
-    _introAnimation.removeListener(_onIntroTick);
     _introController.dispose();
     super.dispose();
   }
@@ -182,70 +170,85 @@ class _Interactive3DCardState extends State<Interactive3DCard>
           child: GestureDetector(
             onTap: widget.onTap,
             behavior: HitTestBehavior.opaque,
-            child: TweenAnimationBuilder<Offset>(
-              tween: Tween<Offset>(
-                begin: Offset.zero,
-                end: _isPressed ? Offset(_tiltX, _tiltY) : Offset.zero,
-              ),
-              duration: Duration(milliseconds: _isPressed ? 80 : 500),
-              curve: _isPressed
-                  ? Curves.easeOutQuad
-                  : MotionTokens.curveEntrance,
-              builder: (context, tilt, child) {
-                // Perspective transformation matrix
-                final matrix = Matrix4.identity()
-                  ..setEntry(3, 2, 0.0012) // Depth perspective
-                  ..rotateX(
-                    -tilt.dy * widget.maxTiltY,
-                  ) // Rotation around X axis
-                  ..rotateY(
-                    tilt.dx * widget.maxTiltX,
-                  ); // Rotation around Y axis
+            child: AnimatedBuilder(
+              animation: _introAnimation,
+              child: widget.child,
+              builder: (context, cardChild) {
+                final introTilt = _isPressed
+                    ? Offset.zero
+                    : Offset(
+                        _introAnimation.value * 0.35,
+                        _introAnimation.value * -0.2,
+                      );
+                return TweenAnimationBuilder<Offset>(
+                  tween: Tween<Offset>(
+                    begin: Offset.zero,
+                    end: _isPressed ? Offset(_tiltX, _tiltY) : introTilt,
+                  ),
+                  duration: Duration(milliseconds: _isPressed ? 80 : 320),
+                  curve: _isPressed
+                      ? Curves.easeOutQuad
+                      : MotionTokens.curveEntrance,
+                  child: cardChild,
+                  builder: (context, tilt, child) {
+                    // Perspective transformation matrix
+                    final matrix = Matrix4.identity()
+                      ..setEntry(3, 2, 0.0012) // Depth perspective
+                      ..rotateX(
+                        -tilt.dy * widget.maxTiltY,
+                      ) // Rotation around X axis
+                      ..rotateY(
+                        tilt.dx * widget.maxTiltX,
+                      ); // Rotation around Y axis
 
-                if (_isPressed) {
-                  matrix.scaleByDouble(1.02, 1.02, 1.02, 1.0); // Lift effect
-                }
+                    if (_isPressed) {
+                      matrix.scaleByDouble(1.02, 1.02, 1.02, 1.0); // Lift effect
+                    }
 
-                // Dynamic shadow translation: moves opposite to the tilt direction
-                final shadowOffset = Offset(
-                  -tilt.dx * 8.0,
-                  8.0 - tilt.dy * 8.0,
-                );
-                final shadowBlur = _isPressed ? 24.0 : 12.0;
-                final shadowSpread = _isPressed ? 2.0 : 0.0;
-                final shadowAlpha = _isPressed ? 0.22 : 0.12;
+                    // Dynamic shadow translation: moves opposite to the tilt direction
+                    final shadowOffset = Offset(
+                      -tilt.dx * 8.0,
+                      8.0 - tilt.dy * 8.0,
+                    );
+                    final shadowBlur = _isPressed ? 24.0 : 12.0;
+                    final shadowSpread = _isPressed ? 2.0 : 0.0;
+                    final shadowAlpha = _isPressed ? 0.22 : 0.12;
 
-                // Reflective glare intensity based on current tilt magnitude
-                final magnitude = tilt.distance.clamp(0.0, 1.5);
-                final glareAlpha = (magnitude * widget.glareOpacity).clamp(
-                  0.0,
-                  1.0,
-                );
+                    // Reflective glare intensity based on current tilt magnitude
+                    final magnitude = tilt.distance.clamp(0.0, 1.5);
+                    final glareAlpha = (magnitude * widget.glareOpacity).clamp(
+                      0.0,
+                      1.0,
+                    );
 
-                return Transform(
-                  transform: matrix,
-                  alignment: FractionalOffset.center,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(widget.borderRadius),
-                      boxShadow: [
-                        BoxShadow(
-                          color: widget.shadowColor.withValues(
-                            alpha: shadowAlpha,
+                    return Transform(
+                      transform: matrix,
+                      alignment: FractionalOffset.center,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            widget.borderRadius,
                           ),
-                          blurRadius: shadowBlur,
-                          spreadRadius: shadowSpread,
-                          offset: shadowOffset,
+                          boxShadow: [
+                            BoxShadow(
+                              color: widget.shadowColor.withValues(
+                                alpha: shadowAlpha,
+                              ),
+                              blurRadius: shadowBlur,
+                              spreadRadius: shadowSpread,
+                              offset: shadowOffset,
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(widget.borderRadius),
-                      child: Stack(
-                        children: [
-                          widget.child,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(
+                            widget.borderRadius,
+                          ),
+                          child: Stack(
+                            children: [
+                              child!,
 
-                          // Shiny glare overlay sheet
+                              // Shiny glare overlay sheet
                           Positioned.fill(
                             child: IgnorePointer(
                               child: Container(
@@ -281,6 +284,8 @@ class _Interactive3DCardState extends State<Interactive3DCard>
                       ),
                     ),
                   ),
+                    );
+                  },
                 );
               },
             ),

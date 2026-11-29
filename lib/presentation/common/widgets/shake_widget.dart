@@ -38,16 +38,14 @@ class _ShakeWidgetState extends State<ShakeWidget>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _shakeAnim;
-  double _offsetX = 0.0;
 
   @override
   void initState() {
     super.initState();
-    _controller =
-        AnimationController(vsync: this, duration: MotionTokens.durationSlow)
-          ..addListener(() {
-            setState(() => _offsetX = _shakeAnim.value);
-          });
+    _controller = AnimationController(
+      vsync: this,
+      duration: MotionTokens.durationSlow,
+    );
     _shakeAnim = _buildShakeAnimation();
   }
 
@@ -93,8 +91,9 @@ class _ShakeWidgetState extends State<ShakeWidget>
   }
 
   void _reset() {
-    _controller.stop();
-    if (mounted) setState(() => _offsetX = 0.0);
+    _controller
+      ..stop()
+      ..reset();
   }
 
   @override
@@ -105,8 +104,14 @@ class _ShakeWidgetState extends State<ShakeWidget>
 
   @override
   Widget build(BuildContext context) {
-    return Transform.translate(
-      offset: Offset(_offsetX, 0),
+    return AnimatedBuilder(
+      animation: _shakeAnim,
+      builder: (context, child) {
+        return Transform.translate(
+          offset: Offset(_shakeAnim.value, 0),
+          child: child,
+        );
+      },
       child: widget.child,
     );
   }

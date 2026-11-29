@@ -330,8 +330,11 @@ class _MorphingInsightCardState extends State<MorphingInsightCard>
                           const SizedBox(height: kSpacing8),
                         ],
                         AnimatedSize(
-                          duration: MotionTokens.durationEntrance,
-                          curve: MotionTokens.curveEntrance,
+                          duration: context.motionDuration(
+                            MotionTokens.durationNormal,
+                          ),
+                          curve: MotionTokens.curveStandard,
+                          alignment: Alignment.topCenter,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

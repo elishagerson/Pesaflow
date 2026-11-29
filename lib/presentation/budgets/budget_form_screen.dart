@@ -409,8 +409,9 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
           ),
         ),
         AnimatedSize(
-          duration: MotionTokens.durationNormal,
+          duration: context.motionDuration(MotionTokens.durationNormal),
           curve: MotionTokens.curveStandard,
+          alignment: Alignment.topCenter,
           child:
               categories
                   .where((c) => c.id == _selectedCategoryId)
@@ -1180,8 +1181,11 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                           ],
                         ),
                         AnimatedSize(
-                          duration: MotionTokens.durationNormal,
-                          curve: Curves.easeInOut,
+                          duration: context.motionDuration(
+                            MotionTokens.durationNormal,
+                          ),
+                          curve: MotionTokens.curveStandard,
+                          alignment: Alignment.topCenter,
                           child: _rollover
                               ? Padding(
                                   padding: const EdgeInsets.only(
@@ -1264,8 +1268,11 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                           ),
                                         ),
                                         AnimatedSize(
-                                          duration: MotionTokens.durationNormal,
-                                          curve: Curves.easeInOut,
+                                          duration: context.motionDuration(
+                                            MotionTokens.durationNormal,
+                                          ),
+                                          curve: MotionTokens.curveStandard,
+                                          alignment: Alignment.topCenter,
                                           child: _rolloverType == 'capped'
                                               ? Padding(
                                                   padding:
