@@ -65,7 +65,7 @@ class _StaggeredEntranceItemState extends State<_StaggeredEntranceItem>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this);
+    _controller = AnimationController.unbounded(vsync: this, value: 0.0);
     _startAnimation();
   }
 
