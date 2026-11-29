@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 
@@ -29,8 +30,9 @@ class _InsightsCarouselState extends ConsumerState<InsightsCarousel> {
         // 2-column grid layout that grows naturally with content (even at
         // large system text scales) and matches heights per row.
         return AnimatedSize(
-          duration: MotionTokens.durationNormal,
-          curve: Curves.easeInOut,
+          duration: context.motionDuration(MotionTokens.durationNormal),
+          curve: MotionTokens.curveStandard,
+          alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 114),
             child: Column(

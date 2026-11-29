@@ -214,27 +214,22 @@ class _ToastWidgetState extends State<_ToastWidget>
                 color: Colors.transparent,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: kSpacing20,
-                        vertical: kSpacing12,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: kSpacing20,
+                      vertical: kSpacing12,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerHigh.withValues(
+                        alpha: theme.brightness == Brightness.dark
+                            ? 0.94
+                            : 0.97,
                       ),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerHigh
-                            .withValues(
-                              alpha: theme.brightness == Brightness.dark
-                                  ? 0.70
-                                  : 0.85,
-                            ),
-                        borderRadius: BorderRadius.circular(
-                          AppTheme.radiusPill,
-                        ),
-                        border: Border.all(
-                          color: brandColor.withValues(alpha: 0.15),
-                          width: 1.0,
-                        ),
+                      borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+                      border: Border.all(
+                        color: brandColor.withValues(alpha: 0.18),
+                        width: 1.0,
+                      ),
                         boxShadow: [
                           BoxShadow(
                             color: brandColor.withValues(alpha: 0.08),
@@ -304,7 +299,6 @@ class _ToastWidgetState extends State<_ToastWidget>
                         ],
                       ),
                     ), // Container
-                  ), // BackdropFilter
                 ), // ClipRRect
               ), // Material
             ), // Center
