@@ -1006,8 +1006,9 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                                         CurrencyFormatter.parseToCents(
                                           _amountController.text,
                                         );
-                                    if (cents <= 0)
+                                    if (cents <= 0) {
                                       return 'Enter a valid amount';
+                                    }
                                     return null;
                                   },
                                   builder: (state) {

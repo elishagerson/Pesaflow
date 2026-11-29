@@ -1336,7 +1336,7 @@ class _RecessedAccountsTrayState extends State<_RecessedAccountsTray>
         child: ClipRect(
           child: SizeTransition(
             sizeFactor: _sizeAnimation,
-            axisAlignment: -1.0,
+            alignment: Alignment.topCenter,
             child: FadeTransition(
               opacity: _fadeAnimation,
               child: SlideTransition(
