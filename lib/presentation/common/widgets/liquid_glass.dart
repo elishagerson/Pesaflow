@@ -152,17 +152,20 @@ class _LiquidGlassOverlayState extends State<LiquidGlassOverlay>
           return Stack(
             children: [
               // ── 1+2. Frosted blur + tint wash ──
+              // Keep blur sigma constant and fade via Opacity so the GPU does
+              // not recompute blur kernels on every entrance frame.
               Positioned.fill(
                 child: IgnorePointer(
-                  child: ClipRect(
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(
-                        sigmaX: sigma * k,
-                        sigmaY: sigma * k,
-                        tileMode: TileMode.mirror,
-                      ),
-                      child: Container(
-                        color: baseTint.withValues(alpha: baseTint.a * k),
+                  child: Opacity(
+                    opacity: k.clamp(0.0, 1.0),
+                    child: ClipRect(
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(
+                          sigmaX: sigma,
+                          sigmaY: sigma,
+                          tileMode: TileMode.mirror,
+                        ),
+                        child: Container(color: baseTint),
                       ),
                     ),
                   ),
