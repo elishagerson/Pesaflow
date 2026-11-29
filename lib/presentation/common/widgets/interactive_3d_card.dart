@@ -202,7 +202,8 @@ class _Interactive3DCardState extends State<Interactive3DCard>
                       ); // Rotation around Y axis
 
                     if (_isPressed) {
-                      matrix.scaleByDouble(1.02, 1.02, 1.02, 1.0); // Lift effect
+                      // Lift effect
+                      matrix.scaleByDouble(1.02, 1.02, 1.02, 1.0);
                     }
 
                     // Dynamic shadow translation: moves opposite to the tilt direction
