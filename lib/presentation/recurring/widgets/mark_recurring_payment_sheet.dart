@@ -330,9 +330,7 @@ Future<void> showMarkRecurringPaymentSheet({
                                                   fontWeight: FontWeight.w600,
                                                 ),
                                               ),
-                                              const SizedBox(
-                                                height: kSpacing2,
-                                              ),
+                                              const SizedBox(height: kSpacing2),
                                               Text(
                                                 dateFmt.format(
                                                   recurring.nextDate,
@@ -379,9 +377,7 @@ Future<void> showMarkRecurringPaymentSheet({
                                                   fontWeight: FontWeight.w600,
                                                 ),
                                               ),
-                                              const SizedBox(
-                                                height: kSpacing2,
-                                              ),
+                                              const SizedBox(height: kSpacing2),
                                               Text(
                                                 projectedNextDate != null
                                                     ? dateFmt.format(

@@ -183,56 +183,59 @@ void main() {
   });
 
   group('RecurringTransactionListScreen quick actions', () {
-    testWidgets('long-press opens recurring flow actions sheet with completion and deletion', (
-      tester,
-    ) async {
-      final repo = _FakeRecurringRepo();
-      final item = _makeRecurring(
-        id: 'bill-1',
-        type: 'expense',
-        description: 'Fiber Internet',
-        nextDate: DateTime(2026, 12, 20),
-      );
+    testWidgets(
+      'long-press opens recurring flow actions sheet with completion and deletion',
+      (tester) async {
+        final repo = _FakeRecurringRepo();
+        final item = _makeRecurring(
+          id: 'bill-1',
+          type: 'expense',
+          description: 'Fiber Internet',
+          nextDate: DateTime(2026, 12, 20),
+        );
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            recurringTransactionRepositoryProvider.overrideWithValue(repo),
-            recurringTransactionsStreamProvider.overrideWith(
-              (ref) => Stream.value([item]),
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              recurringTransactionRepositoryProvider.overrideWithValue(repo),
+              recurringTransactionsStreamProvider.overrideWith(
+                (ref) => Stream.value([item]),
+              ),
+              dueRecurringTransactionsProvider.overrideWith(
+                (ref) async => const [],
+              ),
+              categoriesFutureProvider.overrideWith((ref) async => const []),
+              accountsStreamProvider.overrideWith(
+                (ref) => Stream.value(const []),
+              ),
+              discoveredRecurringCandidatesProvider.overrideWith(
+                (ref) async => const [],
+              ),
+              currencyShowDecimalsProvider.overrideWith(
+                (ref) => Stream.value(false),
+              ),
+            ],
+            child: MaterialApp(
+              theme: AppTheme.lightTheme,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const RecurringTransactionListScreen(initialTab: 'all'),
             ),
-            dueRecurringTransactionsProvider.overrideWith(
-              (ref) async => const [],
-            ),
-            categoriesFutureProvider.overrideWith((ref) async => const []),
-            accountsStreamProvider.overrideWith((ref) => Stream.value(const [])),
-            discoveredRecurringCandidatesProvider.overrideWith(
-              (ref) async => const [],
-            ),
-            currencyShowDecimalsProvider.overrideWith(
-              (ref) => Stream.value(false),
-            ),
-          ],
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const RecurringTransactionListScreen(initialTab: 'all'),
           ),
-        ),
-      );
+        );
 
-      await tester.pumpAndSettle();
+        await tester.pumpAndSettle();
 
-      expect(find.text('Fiber Internet'), findsOneWidget);
-      await tester.longPress(find.text('Fiber Internet'));
-      await tester.pumpAndSettle();
+        expect(find.text('Fiber Internet'), findsOneWidget);
+        await tester.longPress(find.text('Fiber Internet'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Mark Bill Paid'), findsOneWidget);
-      expect(find.text('Skip This Cycle'), findsOneWidget);
-      expect(find.text('Pause Flow'), findsOneWidget);
-      expect(find.text('Edit Details'), findsOneWidget);
-      expect(find.text('Delete Recurring Flow'), findsOneWidget);
-    });
+        expect(find.text('Mark Bill Paid'), findsOneWidget);
+        expect(find.text('Skip This Cycle'), findsOneWidget);
+        expect(find.text('Pause Flow'), findsOneWidget);
+        expect(find.text('Edit Details'), findsOneWidget);
+        expect(find.text('Delete Recurring Flow'), findsOneWidget);
+      },
+    );
   });
 }

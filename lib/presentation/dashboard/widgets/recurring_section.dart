@@ -203,61 +203,61 @@ class RecurringSection extends ConsumerWidget {
                           isDue: due.any((d) => d.id == sub.id),
                         ),
                         child: GlassCard(
-                        borderRadius: AppTheme.radiusCard,
-                        elevation: CardElevation.low,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: kSpacing14,
-                          vertical: kSpacing10,
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 6,
-                              height: 6,
-                              decoration: BoxDecoration(
-                                color: due.any((d) => d.id == sub.id)
-                                    ? context.appColors.transferColor
-                                    : (catColor(sub.categoryId) ??
-                                          context.appColors.incomeColor),
-                                borderRadius: BorderRadius.circular(
-                                  AppTheme.squircleRadius(6),
+                          borderRadius: AppTheme.radiusCard,
+                          elevation: CardElevation.low,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: kSpacing14,
+                            vertical: kSpacing10,
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 6,
+                                height: 6,
+                                decoration: BoxDecoration(
+                                  color: due.any((d) => d.id == sub.id)
+                                      ? context.appColors.transferColor
+                                      : (catColor(sub.categoryId) ??
+                                            context.appColors.incomeColor),
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.squircleRadius(6),
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: kSpacing10),
-                            Expanded(
-                              child: Text(
-                                sub.description ?? 'Recurring Expense',
+                              const SizedBox(width: kSpacing10),
+                              Expanded(
+                                child: Text(
+                                  sub.description ?? 'Recurring Expense',
+                                  style: context.ts(
+                                    13,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              Text(
+                                _formatDate(sub.nextDate),
+                                style: context.ts(
+                                  10,
+                                  color: theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.6,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: kSpacing8),
+                              AmountText(
+                                amountInCents: sub.amount,
+                                type: AmountType.expense,
                                 style: context.ts(
                                   13,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            Text(
-                              _formatDate(sub.nextDate),
-                              style: context.ts(
-                                10,
-                                color: theme.colorScheme.onSurface.withValues(
-                                  alpha: 0.6,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: kSpacing8),
-                            AmountText(
-                              amountInCents: sub.amount,
-                              type: AmountType.expense,
-                              style: context.ts(
-                                13,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
                     ),
                   ),
               const SizedBox(height: kSpacing4),
@@ -278,91 +278,95 @@ class RecurringSection extends ConsumerWidget {
                         isDue: due.any((d) => d.id == sub.id),
                       ),
                       child: GlassCard(
-                      borderRadius: AppTheme.radiusCard,
-                      elevation: CardElevation.low,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: kSpacing14,
-                        vertical: kSpacing12,
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(kSpacing8),
-                            decoration: BoxDecoration(
-                              color: desaturateColor(
-                                catColor(sub.categoryId) ??
+                        borderRadius: AppTheme.radiusCard,
+                        elevation: CardElevation.low,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: kSpacing14,
+                          vertical: kSpacing12,
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(kSpacing8),
+                              decoration: BoxDecoration(
+                                color: desaturateColor(
+                                  catColor(sub.categoryId) ??
+                                      context.appColors.incomeColor,
+                                ).withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(
+                                  AppTheme.squircleRadius(30),
+                                ),
+                              ),
+                              child: Icon(
+                                PesaFlowIcons.subscriptions,
+                                size: 14,
+                                color:
+                                    catColor(sub.categoryId) ??
                                     context.appColors.incomeColor,
-                              ).withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(
-                                AppTheme.squircleRadius(30),
                               ),
                             ),
-                            child: Icon(
-                              PesaFlowIcons.subscriptions,
-                              size: 14,
-                              color:
-                                  catColor(sub.categoryId) ??
-                                  context.appColors.incomeColor,
-                            ),
-                          ),
-                          const SizedBox(width: kSpacing12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    if (catColor(sub.categoryId) != null) ...[
-                                      Container(
-                                        width: 6,
-                                        height: 6,
-                                        decoration: BoxDecoration(
-                                          color: catColor(sub.categoryId),
-                                          borderRadius: BorderRadius.circular(
-                                            AppTheme.squircleRadius(6),
+                            const SizedBox(width: kSpacing12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      if (catColor(sub.categoryId) != null) ...[
+                                        Container(
+                                          width: 6,
+                                          height: 6,
+                                          decoration: BoxDecoration(
+                                            color: catColor(sub.categoryId),
+                                            borderRadius: BorderRadius.circular(
+                                              AppTheme.squircleRadius(6),
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(width: kSpacing6),
-                                    ],
-                                    Expanded(
-                                      child: Text(
-                                        sub.description ?? 'Recurring Expense',
-                                        style: context.ts(
-                                          13,
-                                          fontWeight: FontWeight.bold,
+                                        const SizedBox(width: kSpacing6),
+                                      ],
+                                      Expanded(
+                                        child: Text(
+                                          sub.description ??
+                                              'Recurring Expense',
+                                          style: context.ts(
+                                            13,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
                                       ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: kSpacing2),
+                                  Text(
+                                    frequencyLabel(
+                                      sub.frequency,
+                                      sub.intervalValue,
                                     ),
-                                  ],
-                                ),
-                                const SizedBox(height: kSpacing2),
-                                Text(
-                                  frequencyLabel(
-                                    sub.frequency,
-                                    sub.intervalValue,
+                                    style: context.ts(
+                                      10,
+                                      color: theme.colorScheme.onSurface
+                                          .withValues(alpha: 0.6),
+                                    ),
                                   ),
-                                  style: context.ts(
-                                    10,
-                                    color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.6),
-                                  ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                          AmountText(
-                            amountInCents: sub.amount,
-                            type: AmountType.expense,
-                            useMonospace: true,
-                            style: context.ts(13, fontWeight: FontWeight.bold),
-                          ),
-                        ],
+                            AmountText(
+                              amountInCents: sub.amount,
+                              type: AmountType.expense,
+                              useMonospace: true,
+                              style: context.ts(
+                                13,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
                   ),
                 ),
           ],
