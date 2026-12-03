@@ -1538,6 +1538,113 @@ class _RecurringTransactionListScreenState
                         useMonospace: true,
                         style: context.ts(14, fontWeight: FontWeight.bold),
                       ),
+                      const SizedBox(width: kSpacing4),
+                      PopupMenuButton<String>(
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(minWidth: 168),
+                        icon: Icon(
+                          PesaFlowIcons.more,
+                          size: 18,
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.45,
+                          ),
+                        ),
+                        tooltip: 'Actions',
+                        onSelected: (action) {
+                          switch (action) {
+                            case 'mark_paid':
+                              PesaHaptics.medium();
+                              showMarkRecurringPaymentSheet(
+                                context: context,
+                                ref: ref,
+                                recurring: recurring,
+                                accountName:
+                                    accountNames[recurring.accountId] ??
+                                    'Unknown',
+                              );
+                              break;
+                            case 'toggle_status':
+                              _toggleRecurringStatus(context, recurring);
+                              break;
+                            case 'edit':
+                              context.push('/recurring/${recurring.id}/edit');
+                              break;
+                            case 'delete':
+                              _handleDeleteAction(context, recurring);
+                              break;
+                          }
+                        },
+                        itemBuilder: (ctx) => [
+                          PopupMenuItem(
+                            value: 'mark_paid',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  PesaFlowIcons.success,
+                                  size: 18,
+                                  color: context.appColors.incomeColor,
+                                ),
+                                const SizedBox(width: kSpacing10),
+                                Text(isExpense ? 'Mark Paid' : 'Settle Payday'),
+                              ],
+                            ),
+                          ),
+                          PopupMenuItem(
+                            value: 'toggle_status',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  recurring.status == 'active'
+                                      ? PesaFlowIcons.pause
+                                      : PesaFlowIcons.success,
+                                  size: 18,
+                                  color: theme.colorScheme.onSurface,
+                                ),
+                                const SizedBox(width: kSpacing10),
+                                Text(
+                                  recurring.status == 'active'
+                                      ? 'Pause'
+                                      : 'Resume',
+                                ),
+                              ],
+                            ),
+                          ),
+                          PopupMenuItem(
+                            value: 'edit',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  PesaFlowIcons.edit,
+                                  size: 18,
+                                  color: theme.colorScheme.onSurface,
+                                ),
+                                const SizedBox(width: kSpacing10),
+                                const Text('Edit'),
+                              ],
+                            ),
+                          ),
+                          const PopupMenuDivider(),
+                          PopupMenuItem(
+                            value: 'delete',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  PesaFlowIcons.delete,
+                                  size: 18,
+                                  color: theme.colorScheme.error,
+                                ),
+                                const SizedBox(width: kSpacing10),
+                                Text(
+                                  'Delete',
+                                  style: TextStyle(
+                                    color: theme.colorScheme.error,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                   // Payment stats (for auto-matched expenses)
