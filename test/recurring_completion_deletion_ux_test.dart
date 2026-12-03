@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
-import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/data/database/app_database.dart';
 import 'package:pesaflow/data/database/daos/category_dao.dart';
 import 'package:pesaflow/data/database/database_providers.dart';
@@ -184,7 +183,9 @@ void main() {
   });
 
   group('RecurringTransactionListScreen quick actions', () {
-    testWidgets('shows action menu with Mark Paid and Delete', (tester) async {
+    testWidgets('long-press opens recurring flow actions sheet with completion and deletion', (
+      tester,
+    ) async {
       final repo = _FakeRecurringRepo();
       final item = _makeRecurring(
         id: 'bill-1',
@@ -224,13 +225,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Fiber Internet'), findsOneWidget);
-      await tester.tap(find.byIcon(PesaFlowIcons.more));
+      await tester.longPress(find.text('Fiber Internet'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Mark Paid'), findsOneWidget);
-      expect(find.text('Pause'), findsOneWidget);
-      expect(find.text('Edit'), findsOneWidget);
-      expect(find.text('Delete'), findsOneWidget);
+      expect(find.text('Mark Bill Paid'), findsOneWidget);
+      expect(find.text('Skip This Cycle'), findsOneWidget);
+      expect(find.text('Pause Flow'), findsOneWidget);
+      expect(find.text('Edit Details'), findsOneWidget);
+      expect(find.text('Delete Recurring Flow'), findsOneWidget);
     });
   });
 }
