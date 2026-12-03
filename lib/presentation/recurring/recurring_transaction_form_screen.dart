@@ -1079,60 +1079,66 @@ class _RecurringTransactionFormScreenState
                             ],
                           );
                           if (confirm == true && mounted) {
-                            final existing = await ref
-                                .read(recurringTransactionRepositoryProvider)
-                                .getById(widget.recurringId!);
+                            final repo = ref.read(
+                              recurringTransactionRepositoryProvider,
+                            );
+                            final existing = await repo.getById(
+                              widget.recurringId!,
+                            );
                             if (existing == null || !mounted) return;
                             final recurringData = existing;
+                            final label =
+                                existing.description?.isNotEmpty == true
+                                ? existing.description!
+                                : 'Recurring flow';
+
+                            try {
+                              await repo.deleteRecurringTransaction(
+                                widget.recurringId!,
+                              );
+                            } catch (e) {
+                              if (context.mounted) {
+                                CustomToast.show(
+                                  context,
+                                  message: 'Error: $e',
+                                  type: ToastType.error,
+                                );
+                              }
+                              return;
+                            }
 
                             if (!context.mounted) return;
+                            final rootContext = Navigator.of(
+                              context,
+                              rootNavigator: true,
+                            ).context;
+                            final container = ProviderScope.containerOf(
+                              context,
+                            );
+                            container.invalidate(
+                              recurringTransactionsStreamProvider,
+                            );
+                            container.invalidate(
+                              dueRecurringTransactionsProvider,
+                            );
+                            context.pop();
+
                             UndoDelete.show(
-                              context: context,
+                              context: rootContext,
                               entityName: 'Recurring Flow',
-                              message: 'Recurring flow deleted',
+                              message: '$label deleted',
                               onUndo: () async {
-                                await ref
-                                    .read(
-                                      recurringTransactionRepositoryProvider,
-                                    )
-                                    .createRecurringTransaction(recurringData);
-                                if (mounted) {
-                                  ref.invalidate(
-                                    recurringTransactionsStreamProvider,
-                                  );
-                                  ref.invalidate(
-                                    dueRecurringTransactionsProvider,
-                                  );
-                                }
+                                await repo.createRecurringTransaction(
+                                  recurringData,
+                                );
+                                container.invalidate(
+                                  recurringTransactionsStreamProvider,
+                                );
+                                container.invalidate(
+                                  dueRecurringTransactionsProvider,
+                                );
                               },
-                              onDelete: () async {
-                                try {
-                                  await ref
-                                      .read(
-                                        recurringTransactionRepositoryProvider,
-                                      )
-                                      .deleteRecurringTransaction(
-                                        widget.recurringId!,
-                                      );
-                                  if (context.mounted) {
-                                    ref.invalidate(
-                                      recurringTransactionsStreamProvider,
-                                    );
-                                    ref.invalidate(
-                                      dueRecurringTransactionsProvider,
-                                    );
-                                    context.pop();
-                                  }
-                                } catch (e) {
-                                  if (context.mounted) {
-                                    CustomToast.show(
-                                      context,
-                                      message: 'Error: $e',
-                                      type: ToastType.error,
-                                    );
-                                  }
-                                }
-                              },
+                              onDelete: () {},
                             );
                           }
                         },
