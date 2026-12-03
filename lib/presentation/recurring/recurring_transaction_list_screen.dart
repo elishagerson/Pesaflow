@@ -26,6 +26,7 @@ import 'package:pesaflow/presentation/common/widgets/modern_dialog.dart';
 import 'package:pesaflow/presentation/common/widgets/undo_delete.dart';
 import 'package:pesaflow/presentation/common/widgets/app_fab.dart';
 import 'package:pesaflow/presentation/recurring/widgets/mark_recurring_payment_sheet.dart';
+import 'package:pesaflow/presentation/recurring/widgets/recurring_flow_actions_sheet.dart';
 import 'package:pesaflow/presentation/common/widgets/pesa_surface.dart';
 import 'package:pesaflow/presentation/common/widgets/floating_top_bar.dart';
 import 'package:pesaflow/core/utils/scroll_helpers.dart';
@@ -1230,32 +1231,20 @@ class _RecurringTransactionListScreenState
     );
   }
 
-  Future<void> _handleDeleteAction(
+  void _openActionsSheet(
     BuildContext context,
     RecurringTransaction item,
-  ) async {
-    final confirmed = await _showDeleteDialog(context, item);
-    if (confirmed && mounted && context.mounted) {
-      _scheduleUndoDelete(context, item);
-    }
-  }
-
-  Future<void> _toggleRecurringStatus(
-    BuildContext context,
-    RecurringTransaction item,
-  ) async {
-    PesaHaptics.medium();
-    await ref
-        .read(recurringTransactionRepositoryProvider)
-        .toggleStatus(item.id);
-    if (context.mounted) {
-      final newStatus = item.status == 'active' ? 'paused' : 'active';
-      CustomToast.show(
-        context,
-        message: 'Recurring ${newStatus == 'paused' ? 'paused' : 'resumed'}',
-        type: ToastType.info,
-      );
-    }
+    bool isDue,
+    Map<String, String> accountNames,
+  ) {
+    showRecurringFlowActionsSheet(
+      context: context,
+      ref: ref,
+      recurring: item,
+      accountName: accountNames[item.accountId] ?? 'Unknown',
+      isDue: isDue,
+      onConfirmedDelete: () => _scheduleUndoDelete(context, item),
+    );
   }
 
   Widget _buildTilesContainer({
@@ -1409,9 +1398,13 @@ class _RecurringTransactionListScreenState
 
     final Widget card = TactileSpringContainer(
       onTap: () => context.push('/recurring/${recurring.id}/edit'),
+      onLongPress: () =>
+          _openActionsSheet(context, recurring, isDue, accountNames),
       highlightOnly: true,
       selectedColor: theme.colorScheme.onSurface,
-      child: Container(
+      child: Opacity(
+        opacity: recurring.status == 'paused' ? 0.65 : 1.0,
+        child: Container(
         decoration: highlightUpcoming
             ? BoxDecoration(
                 color: context.appColors.warningColor.withValues(alpha: 0.08),
@@ -1539,111 +1532,25 @@ class _RecurringTransactionListScreenState
                         style: context.ts(14, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(width: kSpacing4),
-                      PopupMenuButton<String>(
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(minWidth: 168),
-                        icon: Icon(
-                          PesaFlowIcons.more,
-                          size: 18,
-                          color: theme.colorScheme.onSurface.withValues(
-                            alpha: 0.45,
+                      TactileSpringContainer(
+                        haptic: HapticType.selection,
+                        minTapSize: 32,
+                        onTap: () => _openActionsSheet(
+                          context,
+                          recurring,
+                          isDue,
+                          accountNames,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(kSpacing4),
+                          child: Icon(
+                            PesaFlowIcons.more,
+                            size: 18,
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.45,
+                            ),
                           ),
                         ),
-                        tooltip: 'Actions',
-                        onSelected: (action) {
-                          switch (action) {
-                            case 'mark_paid':
-                              PesaHaptics.medium();
-                              showMarkRecurringPaymentSheet(
-                                context: context,
-                                ref: ref,
-                                recurring: recurring,
-                                accountName:
-                                    accountNames[recurring.accountId] ??
-                                    'Unknown',
-                              );
-                              break;
-                            case 'toggle_status':
-                              _toggleRecurringStatus(context, recurring);
-                              break;
-                            case 'edit':
-                              context.push('/recurring/${recurring.id}/edit');
-                              break;
-                            case 'delete':
-                              _handleDeleteAction(context, recurring);
-                              break;
-                          }
-                        },
-                        itemBuilder: (ctx) => [
-                          PopupMenuItem(
-                            value: 'mark_paid',
-                            child: Row(
-                              children: [
-                                Icon(
-                                  PesaFlowIcons.success,
-                                  size: 18,
-                                  color: context.appColors.incomeColor,
-                                ),
-                                const SizedBox(width: kSpacing10),
-                                Text(isExpense ? 'Mark Paid' : 'Settle Payday'),
-                              ],
-                            ),
-                          ),
-                          PopupMenuItem(
-                            value: 'toggle_status',
-                            child: Row(
-                              children: [
-                                Icon(
-                                  recurring.status == 'active'
-                                      ? PesaFlowIcons.pause
-                                      : PesaFlowIcons.success,
-                                  size: 18,
-                                  color: theme.colorScheme.onSurface,
-                                ),
-                                const SizedBox(width: kSpacing10),
-                                Text(
-                                  recurring.status == 'active'
-                                      ? 'Pause'
-                                      : 'Resume',
-                                ),
-                              ],
-                            ),
-                          ),
-                          PopupMenuItem(
-                            value: 'edit',
-                            child: Row(
-                              children: [
-                                Icon(
-                                  PesaFlowIcons.edit,
-                                  size: 18,
-                                  color: theme.colorScheme.onSurface,
-                                ),
-                                const SizedBox(width: kSpacing10),
-                                const Text('Edit'),
-                              ],
-                            ),
-                          ),
-                          const PopupMenuDivider(),
-                          PopupMenuItem(
-                            value: 'delete',
-                            child: Row(
-                              children: [
-                                Icon(
-                                  PesaFlowIcons.delete,
-                                  size: 18,
-                                  color: theme.colorScheme.error,
-                                ),
-                                const SizedBox(width: kSpacing10),
-                                Text(
-                                  'Delete',
-                                  style: TextStyle(
-                                    color: theme.colorScheme.error,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
                       ),
                     ],
                   ),
@@ -1784,6 +1691,7 @@ class _RecurringTransactionListScreenState
               ),
           ],
         ),
+      ),
       ),
     );
 
