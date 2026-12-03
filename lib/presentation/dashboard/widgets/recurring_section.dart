@@ -10,6 +10,7 @@ import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/presentation/common/widgets/glass_card.dart';
 import 'package:pesaflow/presentation/common/widgets/amount_text.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
+import 'package:pesaflow/presentation/recurring/widgets/recurring_flow_actions_sheet.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 
@@ -114,6 +115,8 @@ class RecurringSection extends ConsumerWidget {
         final active = expenses.where((s) => s.status == 'active').toList();
         final categories =
             ref.read(categoriesFutureProvider).asData?.value ?? [];
+        final accounts = ref.watch(accountsStreamProvider).asData?.value ?? [];
+        final accountNames = {for (final a in accounts) a.id: a.name};
 
         Color? catColor(String? catId) {
           if (catId == null) return null;
@@ -190,7 +193,16 @@ class RecurringSection extends ConsumerWidget {
                   .map(
                     (sub) => Padding(
                       padding: const EdgeInsets.only(bottom: kSpacing6),
-                      child: GlassCard(
+                      child: TactileSpringContainer(
+                        onTap: () => context.push('/recurring/${sub.id}/edit'),
+                        onLongPress: () => showRecurringFlowActionsSheet(
+                          context: context,
+                          ref: ref,
+                          recurring: sub,
+                          accountName: accountNames[sub.accountId] ?? 'Unknown',
+                          isDue: due.any((d) => d.id == sub.id),
+                        ),
+                        child: GlassCard(
                         borderRadius: AppTheme.radiusCard,
                         elevation: CardElevation.low,
                         padding: const EdgeInsets.symmetric(
@@ -246,6 +258,7 @@ class RecurringSection extends ConsumerWidget {
                         ),
                       ),
                     ),
+                    ),
                   ),
               const SizedBox(height: kSpacing4),
             ],
@@ -255,7 +268,16 @@ class RecurringSection extends ConsumerWidget {
                 .map(
                   (sub) => Padding(
                     padding: const EdgeInsets.only(bottom: kSpacing8),
-                    child: GlassCard(
+                    child: TactileSpringContainer(
+                      onTap: () => context.push('/recurring/${sub.id}/edit'),
+                      onLongPress: () => showRecurringFlowActionsSheet(
+                        context: context,
+                        ref: ref,
+                        recurring: sub,
+                        accountName: accountNames[sub.accountId] ?? 'Unknown',
+                        isDue: due.any((d) => d.id == sub.id),
+                      ),
+                      child: GlassCard(
                       borderRadius: AppTheme.radiusCard,
                       elevation: CardElevation.low,
                       padding: const EdgeInsets.symmetric(
@@ -340,6 +362,7 @@ class RecurringSection extends ConsumerWidget {
                         ],
                       ),
                     ),
+                  ),
                   ),
                 ),
           ],
