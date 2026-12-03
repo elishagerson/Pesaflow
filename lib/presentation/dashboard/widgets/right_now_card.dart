@@ -8,6 +8,7 @@ import 'package:pesaflow/core/utils/currency_formatter.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/presentation/common/widgets/glass_card.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
+import 'package:pesaflow/presentation/recurring/widgets/mark_recurring_payment_sheet.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 
 class RightNowCard extends ConsumerWidget {
@@ -21,6 +22,8 @@ class RightNowCard extends ConsumerWidget {
     final dueAsync = ref.watch(dueRecurringTransactionsProvider);
     final reviewAsync = ref.watch(reviewQueueStreamProvider);
     final budgetsAsync = ref.watch(budgetProgressProvider);
+    final accounts = ref.watch(accountsStreamProvider).asData?.value ?? [];
+    final accountNames = {for (final a in accounts) a.id: a.name};
 
     final dueItems = dueAsync.maybeWhen(
       data: (items) => items.where((r) => r.type == 'expense').toList(),
@@ -76,7 +79,12 @@ class RightNowCard extends ConsumerWidget {
           title: due.description ?? 'Recurring payment',
           subtitle: '${CurrencyFormatter.formatCents(due.amount)} due today',
           actionLabel: 'Pay',
-          onTap: () => context.push('/recurring'),
+          onTap: () => showMarkRecurringPaymentSheet(
+            context: context,
+            ref: ref,
+            recurring: due,
+            accountName: accountNames[due.accountId] ?? 'Unknown',
+          ),
         ),
       );
     }
