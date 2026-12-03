@@ -22,6 +22,8 @@ import 'package:pesaflow/presentation/common/widgets/staggered_animation.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 import 'package:pesaflow/core/widgets/skeleton_loader.dart';
 import 'package:pesaflow/presentation/common/widgets/custom_toast.dart';
+import 'package:pesaflow/presentation/common/widgets/modern_dialog.dart';
+import 'package:pesaflow/presentation/common/widgets/undo_delete.dart';
 import 'package:pesaflow/presentation/common/widgets/app_fab.dart';
 import 'package:pesaflow/presentation/recurring/widgets/mark_recurring_payment_sheet.dart';
 import 'package:pesaflow/presentation/common/widgets/pesa_surface.dart';
@@ -49,6 +51,7 @@ class _RecurringTransactionListScreenState
     extends ConsumerState<RecurringTransactionListScreen> {
   final _scrollController = ScrollController();
   final Set<String> _dismissedCandidates = {};
+  final Set<String> _pendingDeleteIds = {};
   late _RecurringFilter _activeFilter;
 
   @override
@@ -135,7 +138,10 @@ class _RecurringTransactionListScreenState
             // ── Content ──
             Expanded(
               child: recurringAsync.when(
-                data: (recurring) {
+                data: (rawRecurring) {
+                  final recurring = rawRecurring
+                      .where((r) => !_pendingDeleteIds.contains(r.id))
+                      .toList();
                   final filtered = _applyFilter(recurring);
                   final sorted = List<RecurringTransaction>.from(filtered)
                     ..sort((a, b) {
@@ -1138,6 +1144,120 @@ class _RecurringTransactionListScreenState
     );
   }
 
+  Future<bool> _showDeleteDialog(
+    BuildContext context,
+    RecurringTransaction item,
+  ) async {
+    final theme = Theme.of(context);
+    final label = item.description?.isNotEmpty == true
+        ? item.description!
+        : 'this recurring flow';
+    return await ModernDialog.show<bool>(
+          context: context,
+          title: Text(context.l10n.delete_recurring_flow),
+          titleIcon: PesaFlowIcons.warning,
+          iconColor: theme.colorScheme.error,
+          content: Text(
+            'Delete "$label"? Linked transaction history won\'t be affected.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                PesaHaptics.light();
+                Navigator.of(context, rootNavigator: true).pop(false);
+              },
+              child: Text(context.l10n.cancel_2),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: theme.colorScheme.error,
+                foregroundColor: theme.colorScheme.onError,
+              ),
+              onPressed: () {
+                PesaHaptics.heavy();
+                Navigator.of(context, rootNavigator: true).pop(true);
+              },
+              child: Text(context.l10n.delete_2),
+            ),
+          ],
+        ) ??
+        false;
+  }
+
+  void _scheduleUndoDelete(BuildContext context, RecurringTransaction item) {
+    final repo = ref.read(recurringTransactionRepositoryProvider);
+    final label = item.description?.isNotEmpty == true
+        ? item.description!
+        : 'Recurring flow';
+    setState(() {
+      _pendingDeleteIds.add(item.id);
+    });
+    UndoDelete.show(
+      context: context,
+      entityName: 'Recurring Flow',
+      message: '$label deleted',
+      onUndo: () {
+        if (!mounted) return;
+        setState(() {
+          _pendingDeleteIds.remove(item.id);
+        });
+      },
+      onDelete: () async {
+        try {
+          await repo.deleteRecurringTransaction(item.id);
+          if (mounted) {
+            setState(() {
+              _pendingDeleteIds.remove(item.id);
+            });
+            ref.invalidate(recurringTransactionsStreamProvider);
+            ref.invalidate(dueRecurringTransactionsProvider);
+          }
+        } catch (e) {
+          if (mounted) {
+            setState(() {
+              _pendingDeleteIds.remove(item.id);
+            });
+            if (context.mounted) {
+              CustomToast.show(
+                context,
+                message: 'Failed to delete: $e',
+                type: ToastType.error,
+              );
+            }
+          }
+        }
+      },
+    );
+  }
+
+  Future<void> _handleDeleteAction(
+    BuildContext context,
+    RecurringTransaction item,
+  ) async {
+    final confirmed = await _showDeleteDialog(context, item);
+    if (confirmed && mounted && context.mounted) {
+      _scheduleUndoDelete(context, item);
+    }
+  }
+
+  Future<void> _toggleRecurringStatus(
+    BuildContext context,
+    RecurringTransaction item,
+  ) async {
+    PesaHaptics.medium();
+    await ref
+        .read(recurringTransactionRepositoryProvider)
+        .toggleStatus(item.id);
+    if (context.mounted) {
+      final newStatus = item.status == 'active' ? 'paused' : 'active';
+      CustomToast.show(
+        context,
+        message: 'Recurring ${newStatus == 'paused' ? 'paused' : 'resumed'}',
+        type: ToastType.info,
+      );
+    }
+  }
+
   Widget _buildTilesContainer({
     required BuildContext context,
     required List<RecurringTransaction> items,
@@ -1152,41 +1272,35 @@ class _RecurringTransactionListScreenState
         children: items.asMap().entries.map((e) {
           final i = e.key;
           final item = items[i];
+          final isIncome = item.type == 'income';
           return StaggeredFadeSlide(
             index: i + 2,
             child: Dismissible(
               key: ValueKey(item.id),
               direction: DismissDirection.horizontal,
               confirmDismiss: (direction) async {
-                if (direction == DismissDirection.endToStart) {
+                if (direction == DismissDirection.startToEnd) {
+                  PesaHaptics.medium();
                   showMarkRecurringPaymentSheet(
                     context: context,
                     ref: ref,
                     recurring: item,
                     accountName: accountNames[item.accountId] ?? 'Unknown',
                   );
+                  return false;
                 } else {
-                  await ref
-                      .read(recurringTransactionRepositoryProvider)
-                      .toggleStatus(item.id);
-                  if (context.mounted) {
-                    final newStatus = item.status == 'active'
-                        ? 'paused'
-                        : 'active';
-                    CustomToast.show(
-                      context,
-                      message:
-                          'Recurring ${newStatus == 'paused' ? 'paused' : 'resumed'}',
-                      type: ToastType.info,
-                    );
-                  }
+                  return await _showDeleteDialog(context, item);
                 }
-                return false;
+              },
+              onDismissed: (direction) {
+                if (direction == DismissDirection.endToStart) {
+                  _scheduleUndoDelete(context, item);
+                }
               },
               background: Container(
                 decoration: BoxDecoration(color: context.appColors.incomeColor),
-                alignment: Alignment.centerRight,
-                padding: const EdgeInsets.only(right: kSpacing24),
+                alignment: Alignment.centerLeft,
+                padding: const EdgeInsets.only(left: kSpacing24),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -1197,7 +1311,7 @@ class _RecurringTransactionListScreenState
                     ),
                     const SizedBox(height: kSpacing4),
                     Text(
-                      'Mark Paid',
+                      isIncome ? 'Settle' : 'Mark Paid',
                       style: context.ts(
                         11,
                         color: context.appColors.onBgColor,
@@ -1208,29 +1322,23 @@ class _RecurringTransactionListScreenState
                 ),
               ),
               secondaryBackground: Container(
-                decoration: BoxDecoration(
-                  color: item.status == 'active'
-                      ? context.appColors.expenseColor
-                      : context.appColors.incomeColor,
-                ),
-                alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.only(left: kSpacing24),
+                decoration: BoxDecoration(color: theme.colorScheme.error),
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: kSpacing24),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
-                      item.status == 'active'
-                          ? PesaFlowIcons.pause
-                          : PesaFlowIcons.success,
-                      color: context.appColors.onBgColor,
+                      PesaFlowIcons.delete,
+                      color: theme.colorScheme.onError,
                       size: 24,
                     ),
                     const SizedBox(height: kSpacing4),
                     Text(
-                      item.status == 'active' ? 'Pause' : 'Resume',
+                      'Delete',
                       style: context.ts(
                         11,
-                        color: context.appColors.onBgColor,
+                        color: theme.colorScheme.onError,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
