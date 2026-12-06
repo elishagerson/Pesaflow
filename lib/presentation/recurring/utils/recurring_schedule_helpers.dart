@@ -46,14 +46,26 @@ class ClassifiedBills {
   ];
 
   int get toPayTotalCents =>
-      toPayBeforePayday.fold<int>(0, (sum, r) => sum + r.amount);
+      toPayBeforePayday.fold<int>(0, (sum, r) => sum + remainingAmountFor(r));
 
-  int get paidThisMonthTotalCents => paidThisMonth.fold<int>(
-    0,
-    (sum, r) =>
-        sum + (r.totalPaid > 0 && r.paymentCount == 1 ? r.totalPaid : r.amount),
-  );
+  int get paidThisMonthTotalCents => paidThisMonth.fold<int>(0, (sum, r) {
+    if (isPartiallyPaid(r)) return sum + r.currentPeriodPaid;
+    return sum +
+        (r.totalPaid > 0 && r.paymentCount == 1 ? r.totalPaid : r.amount);
+  });
 }
+
+/// Returns the remaining unpaid amount (in cents) for the current cycle.
+int remainingAmountFor(RecurringTransaction recurring) {
+  if (recurring.amount <= 0) return 0;
+  final remaining = recurring.amount - recurring.currentPeriodPaid;
+  return remaining > 0 ? remaining : 0;
+}
+
+/// Whether [recurring] has a partial payment recorded for the current cycle.
+bool isPartiallyPaid(RecurringTransaction recurring) =>
+    recurring.currentPeriodPaid > 0 &&
+    recurring.currentPeriodPaid < recurring.amount;
 
 /// A single step on the projected balance-after-bills chart.
 class BalanceStepPoint {
@@ -289,7 +301,7 @@ List<BalanceStepPoint> buildBalanceStepPoints({
     var d = dateOnly(bill.nextDate);
     if (d.isBefore(startDay)) d = startDay;
     if (d.isAfter(endDay)) d = endDay;
-    dropsByDay[d] = (dropsByDay[d] ?? 0) + bill.amount;
+    dropsByDay[d] = (dropsByDay[d] ?? 0) + remainingAmountFor(bill);
   }
 
   final points = <BalanceStepPoint>[];

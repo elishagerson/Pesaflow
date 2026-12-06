@@ -20,6 +20,7 @@ class RecurringTransactions extends Table {
   TextColumn get merchantKeywords => text().nullable()();
   DateTimeColumn get lastPaidAt => dateTime().nullable()();
   IntColumn get totalPaid => integer().withDefault(const Constant(0))();
+  IntColumn get currentPeriodPaid => integer().withDefault(const Constant(0))();
   IntColumn get paymentCount => integer().withDefault(const Constant(0))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();

@@ -16,6 +16,7 @@ import '../../data/repositories/budget_repository.dart';
 import '../../data/repositories/budget_group_repository.dart';
 import '../../data/repositories/analytics_repository.dart';
 import '../../data/repositories/recurring_transaction_repository.dart';
+import '../recurring/utils/recurring_schedule_helpers.dart';
 import '../../data/database/daos/budget_group_dao.dart';
 import '../../core/utils/settings_keys.dart';
 import '../../data/repositories/settings_repository.dart';
@@ -631,7 +632,10 @@ final upcomingRecurringCommitmentsProvider =
                     r.nextDate.isBefore(endWindow),
               )
               .toList();
-          final total = dueSoon.fold<int>(0, (sum, r) => sum + r.amount);
+          final total = dueSoon.fold<int>(
+            0,
+            (sum, r) => sum + remainingAmountFor(r),
+          );
           return (
             count: dueSoon.length,
             totalAmountCents: total,

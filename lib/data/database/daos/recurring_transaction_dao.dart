@@ -56,13 +56,17 @@ class RecurringTransactionDao extends DatabaseAccessor<AppDatabase>
     await (delete(recurringTransactions)..where((r) => r.id.equals(id))).go();
   }
 
-  /// Updates [nextDate] and [updatedAt] after processing a recurring transaction.
+  /// Updates [nextDate] and [updatedAt] after skipping or processing a cycle.
   Future<void> markAsProcessed(String id, DateTime nextOccurrence) async {
     final tx = await getById(id);
     if (tx == null) return;
-    await update(
-      recurringTransactions,
-    ).replace(tx.copyWith(nextDate: nextOccurrence, updatedAt: DateTime.now()));
+    await update(recurringTransactions).replace(
+      tx.copyWith(
+        nextDate: nextOccurrence,
+        currentPeriodPaid: 0,
+        updatedAt: DateTime.now(),
+      ),
+    );
   }
 
   /// Returns all active recurring transactions with non-empty merchantKeywords.
@@ -76,9 +80,22 @@ class RecurringTransactionDao extends DatabaseAccessor<AppDatabase>
         .get();
   }
 
-  /// Records an automated SMS-logged payment for the recurring transaction, increments stats, and advances nextDate.
-  /// Returns false if the payment was rejected (end date passed or duplicate).
-  Future<bool> recordPayment(String id, int amount, DateTime paidAt) async {
+  /// Records a payment for the recurring transaction and increments stats.
+  ///
+  /// When the cumulative [currentPeriodPaid] reaches or exceeds [amount] (or
+  /// [completeCycle] is true), the cycle completes, [nextDate] advances, and
+  /// [currentPeriodPaid] resets to 0. Otherwise it is recorded as a partial
+  /// payment and [nextDate] remains on the current cycle.
+  /// Returns false if the payment was rejected (invalid amount, end date passed,
+  /// or duplicate within 30 minutes).
+  Future<bool> recordPayment(
+    String id,
+    int amount,
+    DateTime paidAt, {
+    bool allowDuplicateWithinWindow = false,
+    bool completeCycle = false,
+  }) async {
+    if (amount <= 0) return false;
     final tx = await getById(id);
     if (tx == null) return false;
 
@@ -86,11 +103,27 @@ class RecurringTransactionDao extends DatabaseAccessor<AppDatabase>
       return false;
     }
 
-    if (tx.lastPaidAt != null) {
+    if (!allowDuplicateWithinWindow && tx.lastPaidAt != null) {
       final diff = paidAt.difference(tx.lastPaidAt!).inMinutes.abs();
       if (diff < 30 && tx.totalPaid > 0) {
         return false;
       }
+    }
+
+    final newPeriodPaid = tx.currentPeriodPaid + amount;
+    final isCycleComplete = completeCycle || newPeriodPaid >= tx.amount;
+
+    if (!isCycleComplete) {
+      await update(recurringTransactions).replace(
+        tx.copyWith(
+          lastPaidAt: Value(paidAt),
+          totalPaid: tx.totalPaid + amount,
+          currentPeriodPaid: newPeriodPaid,
+          paymentCount: tx.paymentCount + 1,
+          updatedAt: DateTime.now(),
+        ),
+      );
+      return true;
     }
 
     final nextDue = tx.endDate != null
@@ -108,6 +141,7 @@ class RecurringTransactionDao extends DatabaseAccessor<AppDatabase>
       tx.copyWith(
         lastPaidAt: Value(paidAt),
         totalPaid: tx.totalPaid + amount,
+        currentPeriodPaid: 0,
         paymentCount: tx.paymentCount + 1,
         nextDate: nextDue ?? tx.nextDate,
         status: newStatus,

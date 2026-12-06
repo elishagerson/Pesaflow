@@ -51,8 +51,19 @@ class RecurringTransactionRepository {
   Future<List<RecurringTransaction>> getActiveWithKeywords() =>
       _recurringTransactionDao.getActiveWithKeywords();
 
-  Future<bool> recordPayment(String id, int amount, DateTime paidAt) =>
-      _recurringTransactionDao.recordPayment(id, amount, paidAt);
+  Future<bool> recordPayment(
+    String id,
+    int amount,
+    DateTime paidAt, {
+    bool allowDuplicateWithinWindow = false,
+    bool completeCycle = false,
+  }) => _recurringTransactionDao.recordPayment(
+    id,
+    amount,
+    paidAt,
+    allowDuplicateWithinWindow: allowDuplicateWithinWindow,
+    completeCycle: completeCycle,
+  );
 
   Future<void> toggleStatus(String id) =>
       _recurringTransactionDao.toggleStatus(id);
@@ -63,6 +74,7 @@ class RecurringTransactionRepository {
     required int amount,
     required DateTime paidAt,
     required bool deductBalance,
+    bool completeCycle = false,
   }) async {
     await _db.transaction(() async {
       if (deductBalance) {
@@ -78,6 +90,8 @@ class RecurringTransactionRepository {
         recurringId,
         amount,
         paidAt,
+        allowDuplicateWithinWindow: true,
+        completeCycle: completeCycle,
       );
       if (!ok) {
         throw StateError('Recurring payment rejected: duplicate or expired');

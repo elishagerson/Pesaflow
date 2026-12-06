@@ -94,13 +94,16 @@ AffordabilityResult evaluateAffordability({
         for (final bill in activeExpenses) {
           final due = dateOnly(bill.nextDate);
           if (due.isAfter(cursorDate) && !due.isAfter(p.date)) {
-            extraBills += bill.amount;
+            extraBills += remainingAmountFor(bill);
           }
         }
       }
 
       final burn = estimatedDailySpendCents * daysBetween;
-      runningSpare = runningSpare + p.source.amount - extraBills - burn;
+      final expectedPayday = dateOnly(p.source.nextDate) == p.date
+          ? remainingAmountFor(p.source)
+          : p.source.amount;
+      runningSpare = runningSpare + expectedPayday - extraBills - burn;
 
       milestones.add(
         SpareMilestone(
@@ -284,7 +287,7 @@ int _billsInRange(
   for (final bill in activeExpenses) {
     final due = dateOnly(bill.nextDate);
     if (due.isAfter(exclusiveStart) && !due.isAfter(inclusiveEnd)) {
-      total += bill.amount;
+      total += remainingAmountFor(bill);
     }
   }
   return total;
