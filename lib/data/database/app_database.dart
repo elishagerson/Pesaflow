@@ -46,7 +46,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   @override
   MigrationStrategy get migration {
@@ -612,6 +612,15 @@ class AppDatabase extends _$AppDatabase {
               )..where((c) => c.id.equals(oldCat.id))).go();
             }
           }
+        }
+
+        // Migration from schema version 16 → 17: track partial payments per recurring cycle
+        if (from < 17) {
+          await _addColumnIfNotExists(
+            m,
+            recurringTransactions,
+            recurringTransactions.currentPeriodPaid,
+          );
         }
       },
     );
