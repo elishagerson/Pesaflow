@@ -25,6 +25,7 @@ RecurringTransaction _makeFlow({
     merchantKeywords: null,
     lastPaidAt: null,
     totalPaid: 0,
+    currentPeriodPaid: 0,
     paymentCount: 0,
     createdAt: now,
     updatedAt: now,
