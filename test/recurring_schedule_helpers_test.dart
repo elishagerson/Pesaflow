@@ -209,12 +209,18 @@ void main() {
 
   group('partial payment schedule helpers', () {
     test('remainingAmountFor and isPartiallyPaid reflect currentPeriodPaid', () {
-      final full = _rec(id: 'a', amount: 500000, nextDate: today);
+      final full = _makeRecurring(
+        id: 'a',
+        type: 'expense',
+        amount: 500000,
+        nextDate: today,
+      );
       expect(remainingAmountFor(full), 500000);
       expect(isPartiallyPaid(full), isFalse);
 
-      final partial = _rec(
+      final partial = _makeRecurring(
         id: 'b',
+        type: 'expense',
         amount: 500000,
         nextDate: today,
         currentPeriodPaid: 200000,
@@ -222,8 +228,9 @@ void main() {
       expect(remainingAmountFor(partial), 300000);
       expect(isPartiallyPaid(partial), isTrue);
 
-      final overpaid = _rec(
+      final overpaid = _makeRecurring(
         id: 'c',
+        type: 'expense',
         amount: 500000,
         nextDate: today,
         currentPeriodPaid: 600000,
@@ -233,8 +240,9 @@ void main() {
     });
 
     test('classifyUpcomingBills subtracts currentPeriodPaid from toPayTotalCents and uses currentPeriodPaid for paidThisMonthTotalCents', () {
-      final partialBill = _rec(
+      final partialBill = _makeRecurring(
         id: 'rent',
+        type: 'expense',
         amount: 500000,
         nextDate: today,
         currentPeriodPaid: 200000,
