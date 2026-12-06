@@ -1522,13 +1522,30 @@ class _RecurringTransactionListScreenState
                         ),
                         const SizedBox(width: kSpacing8),
                         // Amount
-                        AmountText(
-                          amountInCents: recurring.amount,
-                          type: isExpense
-                              ? AmountType.expense
-                              : AmountType.income,
-                          useMonospace: true,
-                          style: context.ts(14, fontWeight: FontWeight.bold),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            AmountText(
+                              amountInCents: isPartiallyPaid(recurring)
+                                  ? remainingAmountFor(recurring)
+                                  : recurring.amount,
+                              type: isExpense
+                                  ? AmountType.expense
+                                  : AmountType.income,
+                              useMonospace: true,
+                              style: context.ts(14, fontWeight: FontWeight.bold),
+                            ),
+                            if (isPartiallyPaid(recurring))
+                              Text(
+                                'of ${CurrencyFormatter.formatCompact(recurring.amount)}',
+                                style: context.ts(
+                                  10,
+                                  color: theme.colorScheme.onSurface
+                                      .withValues(alpha: 0.5),
+                                ),
+                              ),
+                          ],
                         ),
                         const SizedBox(width: kSpacing4),
                         TactileSpringContainer(
@@ -1553,6 +1570,47 @@ class _RecurringTransactionListScreenState
                         ),
                       ],
                     ),
+                    // Current-cycle partial payment progress
+                    if (isPartiallyPaid(recurring)) ...[
+                      const SizedBox(height: kSpacing10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Paid ${CurrencyFormatter.formatCompact(recurring.currentPeriodPaid)} of ${CurrencyFormatter.formatCompact(recurring.amount)}',
+                            style: context.ts(
+                              11,
+                              fontWeight: FontWeight.w600,
+                              color: context.appColors.warningColor,
+                            ),
+                          ),
+                          Text(
+                            '${CurrencyFormatter.formatCompact(remainingAmountFor(recurring))} left',
+                            style: context.ts(
+                              11,
+                              fontWeight: FontWeight.w700,
+                              color: context.appColors.warningColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: kSpacing6),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: recurring.amount > 0
+                              ? (recurring.currentPeriodPaid / recurring.amount)
+                                    .clamp(0.0, 1.0)
+                              : 0.0,
+                          minHeight: 4,
+                          backgroundColor: theme.colorScheme.onSurface
+                              .withValues(alpha: 0.08),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            context.appColors.warningColor,
+                          ),
+                        ),
+                      ),
+                    ],
                     // Payment stats (for auto-matched expenses)
                     if (isExpense && recurring.paymentCount > 0) ...[
                       const SizedBox(height: kSpacing10),
@@ -1621,10 +1679,12 @@ class _RecurringTransactionListScreenState
                         ],
                       ),
                     ],
-                    // Mark Paid action for due items
-                    if (isDue) ...[
+                    // Mark Paid action for due or partially-paid active items
+                    if ((isDue || isPartiallyPaid(recurring)) &&
+                        recurring.status == 'active') ...[
                       const SizedBox(height: kSpacing10),
-                      if (isExpense && recurring.paymentCount > 0)
+                      if ((isExpense && recurring.paymentCount > 0) ||
+                          isPartiallyPaid(recurring))
                         Divider(
                           height: 0.5,
                           color: theme.colorScheme.onSurface.withValues(
@@ -1666,7 +1726,13 @@ class _RecurringTransactionListScreenState
                               ),
                               const SizedBox(width: kSpacing6),
                               Text(
-                                isExpense ? 'Mark Paid' : 'Settle Payday',
+                                isPartiallyPaid(recurring)
+                                    ? (isExpense
+                                          ? 'Pay Remaining'
+                                          : 'Settle Remaining')
+                                    : (isExpense
+                                          ? 'Mark Paid'
+                                          : 'Settle Payday'),
                                 style: context.ts(
                                   11,
                                   fontWeight: FontWeight.w700,
@@ -1740,6 +1806,32 @@ class _RecurringTransactionListScreenState
                 ),
               ),
             ],
+          ),
+        ),
+      );
+    }
+
+    if (isPartiallyPaid(recurring)) {
+      badges.add(
+        Container(
+          margin: const EdgeInsets.only(left: kSpacing4),
+          padding: const EdgeInsets.symmetric(
+            horizontal: kSpacing6,
+            vertical: kSpacing2,
+          ),
+          decoration: BoxDecoration(
+            color: context.appColors.warningColor.withValues(
+              alpha: context.appColors.badgeFillAlpha,
+            ),
+            borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+          ),
+          child: Text(
+            'Partial',
+            style: context.ts(
+              10,
+              fontWeight: FontWeight.w700,
+              color: context.appColors.warningColor,
+            ),
           ),
         ),
       );
