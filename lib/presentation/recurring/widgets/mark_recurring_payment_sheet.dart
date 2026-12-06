@@ -17,6 +17,7 @@ import 'package:pesaflow/data/database/database_providers.dart';
 import 'package:pesaflow/data/repositories/recurring_transaction_repository.dart';
 import 'package:pesaflow/presentation/common/widgets/custom_toast.dart';
 import 'package:pesaflow/presentation/common/widgets/spring_sheet_route.dart';
+import 'package:pesaflow/presentation/recurring/utils/recurring_schedule_helpers.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 
 /// Computes the next occurrence date matching [RecurringTransactionDao._advanceDate],
@@ -78,12 +79,16 @@ Future<void> showMarkRecurringPaymentSheet({
   final isIncome = recurring.type.toLowerCase() == 'income';
 
   bool adjustBalance = true;
+  bool completeCycle = false;
   bool isProcessing = false;
   DateTime paymentDate = DateTime.now();
-  int amountCents = recurring.amount;
+  final defaultAmountCents = remainingAmountFor(recurring) > 0
+      ? remainingAmountFor(recurring)
+      : recurring.amount;
+  int amountCents = defaultAmountCents;
   final amountController = TextEditingController(
     text: ThousandsSeparatorInputFormatter.format(
-      (recurring.amount ~/ 100).toString(),
+      (defaultAmountCents ~/ 100).toString(),
     ),
   );
   final categoryDao = ref.read(categoryDaoProvider);
@@ -106,7 +111,18 @@ Future<void> showMarkRecurringPaymentSheet({
     builder: (sheetContext) {
       return StatefulBuilder(
         builder: (context, setSheetState) {
-          final isCustomAmount = amountCents != recurring.amount;
+          final isCustomAmount = amountCents != defaultAmountCents;
+          final isAlreadyPartial = isPartiallyPaid(recurring);
+          final isUnderFullCycle =
+              amountCents > 0 &&
+              (recurring.currentPeriodPaid + amountCents) < recurring.amount;
+          final willCompleteCycle =
+              completeCycle ||
+              (recurring.currentPeriodPaid + amountCents) >= recurring.amount;
+          final isPartialEntry = amountCents > 0 && !willCompleteCycle;
+          final remainingAfter =
+              (recurring.amount - recurring.currentPeriodPaid - amountCents)
+                  .clamp(0, recurring.amount);
           final headerAccent = isIncome
               ? context.appColors.incomeColor
               : theme.colorScheme.primary;
@@ -296,6 +312,75 @@ Future<void> showMarkRecurringPaymentSheet({
                                     ],
                                   ),
                                   const SizedBox(height: kSpacing16),
+                                  if (isAlreadyPartial) ...[
+                                    Container(
+                                      padding: const EdgeInsets.all(kSpacing10),
+                                      decoration: BoxDecoration(
+                                        color: context.appColors.warningColor
+                                            .withValues(alpha: 0.08),
+                                        borderRadius: BorderRadius.circular(
+                                          AppTheme.radiusCompact,
+                                        ),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                'Paid this cycle: ${CurrencyFormatter.formatCents(recurring.currentPeriodPaid)}',
+                                                style: context.ts(
+                                                  11,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: theme
+                                                      .colorScheme
+                                                      .onSurface
+                                                      .withValues(alpha: 0.75),
+                                                ),
+                                              ),
+                                              Text(
+                                                '${CurrencyFormatter.formatCents(defaultAmountCents)} left',
+                                                style: context.ts(
+                                                  11,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: context
+                                                      .appColors
+                                                      .warningColor,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: kSpacing6),
+                                          ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(4),
+                                            child: LinearProgressIndicator(
+                                              value: recurring.amount > 0
+                                                  ? (recurring.currentPeriodPaid /
+                                                            recurring.amount)
+                                                        .clamp(0.0, 1.0)
+                                                  : 0.0,
+                                              minHeight: 5,
+                                              backgroundColor: theme
+                                                  .colorScheme
+                                                  .onSurface
+                                                  .withValues(alpha: 0.08),
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                    context
+                                                        .appColors
+                                                        .warningColor,
+                                                  ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: kSpacing12),
+                                  ],
                                   // ── Timeline Advance Preview ──
                                   Container(
                                     padding: const EdgeInsets.symmetric(
@@ -367,7 +452,9 @@ Future<void> showMarkRecurringPaymentSheet({
                                                 CrossAxisAlignment.end,
                                             children: [
                                               Text(
-                                                'Next Cycle Due',
+                                                isPartialEntry
+                                                    ? 'Remaining Balance'
+                                                    : 'Next Cycle Due',
                                                 style: context.ts(
                                                   10,
                                                   color: theme
@@ -379,7 +466,11 @@ Future<void> showMarkRecurringPaymentSheet({
                                               ),
                                               const SizedBox(height: kSpacing2),
                                               Text(
-                                                projectedNextDate != null
+                                                isPartialEntry
+                                                    ? CurrencyFormatter.formatCents(
+                                                        remainingAfter,
+                                                      )
+                                                    : projectedNextDate != null
                                                     ? dateFmt.format(
                                                         projectedNextDate,
                                                       )
@@ -387,7 +478,11 @@ Future<void> showMarkRecurringPaymentSheet({
                                                 style: context.ts(
                                                   12,
                                                   fontWeight: FontWeight.w700,
-                                                  color: headerAccent,
+                                                  color: isPartialEntry
+                                                      ? context
+                                                            .appColors
+                                                            .warningColor
+                                                      : headerAccent,
                                                 ),
                                               ),
                                             ],
@@ -420,16 +515,16 @@ Future<void> showMarkRecurringPaymentSheet({
                                   GestureDetector(
                                     onTap: () {
                                       PesaHaptics.light();
-                                      amountCents = recurring.amount;
+                                      amountCents = defaultAmountCents;
                                       amountController.text =
                                           ThousandsSeparatorInputFormatter.format(
-                                            (recurring.amount ~/ 100)
+                                            (defaultAmountCents ~/ 100)
                                                 .toString(),
                                           );
                                       setSheetState(() {});
                                     },
                                     child: Text(
-                                      'Reset (${CurrencyFormatter.formatCents(recurring.amount)})',
+                                      'Reset (${CurrencyFormatter.formatCents(defaultAmountCents)})',
                                       style: context.ts(
                                         11,
                                         fontWeight: FontWeight.w600,
@@ -502,6 +597,71 @@ Future<void> showMarkRecurringPaymentSheet({
                                 setSheetState(() {});
                               },
                             ),
+                            if (isUnderFullCycle) ...[
+                              const SizedBox(height: kSpacing12),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: kSpacing14,
+                                  vertical: kSpacing10,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.surfaceContainerHigh,
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusCard,
+                                  ),
+                                  border: Border.all(
+                                    color: context.appColors.warningColor
+                                        .withValues(alpha: 0.3),
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            completeCycle
+                                                ? 'Settle & advance cycle'
+                                                : 'Partial payment',
+                                            style: context.ts(
+                                              13,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          const SizedBox(height: kSpacing2),
+                                          Text(
+                                            completeCycle
+                                                ? 'Advances due date to next cycle even though amount is below ${CurrencyFormatter.formatCents(recurring.amount)}'
+                                                : 'Keeps current cycle open with ${CurrencyFormatter.formatCents(remainingAfter)} remaining',
+                                            style: context.ts(
+                                              11,
+                                              color: theme.colorScheme.onSurface
+                                                  .withValues(alpha: 0.55),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: kSpacing8),
+                                    CupertinoSwitch(
+                                      value: completeCycle,
+                                      activeTrackColor:
+                                          theme.colorScheme.primary,
+                                      onChanged: isProcessing
+                                          ? null
+                                          : (v) {
+                                              PesaHaptics.selection();
+                                              setSheetState(
+                                                () => completeCycle = v,
+                                              );
+                                            },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: kSpacing12),
                             // Payment date picker chip
                             InkWell(
@@ -702,6 +862,7 @@ Future<void> showMarkRecurringPaymentSheet({
                                             deductBalance: adjustBalance,
                                             amountCents: amountCents,
                                             paidAt: paymentDate,
+                                            completeCycle: completeCycle,
                                           );
                                           if (context.mounted) {
                                             context.pop();
@@ -724,9 +885,13 @@ Future<void> showMarkRecurringPaymentSheet({
                                   isProcessing
                                       ? 'Processing…'
                                       : amountCents > 0
-                                      ? (isIncome
-                                            ? 'Confirm Receipt of ${CurrencyFormatter.formatCents(amountCents)}'
-                                            : 'Confirm Payment of ${CurrencyFormatter.formatCents(amountCents)}')
+                                      ? (!willCompleteCycle
+                                            ? (isIncome
+                                                  ? 'Record Partial Receipt of ${CurrencyFormatter.formatCents(amountCents)}'
+                                                  : 'Record Partial Payment of ${CurrencyFormatter.formatCents(amountCents)}')
+                                            : (isIncome
+                                                  ? 'Confirm Receipt of ${CurrencyFormatter.formatCents(amountCents)}'
+                                                  : 'Confirm Payment of ${CurrencyFormatter.formatCents(amountCents)}'))
                                       : 'Enter an amount',
                                 ),
                               ),
@@ -816,6 +981,7 @@ Future<void> _confirmMarkPaid({
   required bool deductBalance,
   required int amountCents,
   required DateTime paidAt,
+  bool completeCycle = false,
 }) async {
   final resolvedTrackerId =
       recurring.trackerId ?? ref.read(activeTrackerIdProvider);
@@ -849,17 +1015,28 @@ Future<void> _confirmMarkPaid({
     amount: amountCents,
     paidAt: paidAt,
     deductBalance: deductBalance,
+    completeCycle: completeCycle,
   );
 
   ref.invalidate(monthlyTotalsProvider);
   ref.invalidate(budgetProgressProvider);
 
+  final isIncome = recurring.type.toLowerCase() == 'income';
+  final isPartial =
+      !completeCycle &&
+      (recurring.currentPeriodPaid + amountCents) < recurring.amount;
+  final remainingAfter =
+      (recurring.amount - recurring.currentPeriodPaid - amountCents).clamp(
+        0,
+        recurring.amount,
+      );
+
   if (context.mounted) {
     CustomToast.show(
       context,
-      message: recurring.type.toLowerCase() == 'income'
-          ? 'Payday settled & recorded'
-          : 'Bill payment recorded',
+      message: isPartial
+          ? 'Partial ${isIncome ? 'receipt' : 'payment'} recorded • ${CurrencyFormatter.formatCents(remainingAfter)} left'
+          : (isIncome ? 'Payday settled & recorded' : 'Bill payment recorded'),
       type: ToastType.success,
     );
   }
