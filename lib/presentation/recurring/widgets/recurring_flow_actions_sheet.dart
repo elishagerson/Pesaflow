@@ -18,6 +18,7 @@ import 'package:pesaflow/presentation/common/widgets/modern_dialog.dart';
 import 'package:pesaflow/presentation/common/widgets/spring_sheet_route.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
 import 'package:pesaflow/presentation/common/widgets/undo_delete.dart';
+import 'package:pesaflow/presentation/recurring/utils/recurring_schedule_helpers.dart';
 import 'package:pesaflow/presentation/recurring/widgets/mark_recurring_payment_sheet.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 
@@ -198,6 +199,46 @@ Future<void> showRecurringFlowActionsSheet({
                           ),
                       ],
                     ),
+                    if (isPartiallyPaid(recurring)) ...[
+                      const SizedBox(height: kSpacing10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Cycle paid: ${CurrencyFormatter.formatCents(recurring.currentPeriodPaid)}',
+                            style: context.ts(
+                              11,
+                              fontWeight: FontWeight.w600,
+                              color: context.appColors.warningColor,
+                            ),
+                          ),
+                          Text(
+                            '${CurrencyFormatter.formatCents(remainingAmountFor(recurring))} left',
+                            style: context.ts(
+                              11,
+                              fontWeight: FontWeight.w700,
+                              color: context.appColors.warningColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: kSpacing6),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: recurring.amount > 0
+                              ? (recurring.currentPeriodPaid / recurring.amount)
+                                    .clamp(0.0, 1.0)
+                              : 0.0,
+                          minHeight: 4,
+                          backgroundColor: theme.colorScheme.onSurface
+                              .withValues(alpha: 0.08),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            context.appColors.warningColor,
+                          ),
+                        ),
+                      ),
+                    ],
                     if (recurring.paymentCount > 0) ...[
                       const SizedBox(height: kSpacing8),
                       Text(
@@ -231,7 +272,13 @@ Future<void> showRecurringFlowActionsSheet({
                     );
                   },
                   icon: const Icon(PesaFlowIcons.success, size: 18),
-                  label: Text(isIncome ? 'Settle Payday' : 'Mark Bill Paid'),
+                  label: Text(
+                    isPartiallyPaid(recurring)
+                        ? (isIncome
+                              ? 'Settle Remaining Payday'
+                              : 'Pay Remaining Balance')
+                        : (isIncome ? 'Settle Payday' : 'Mark Bill Paid'),
+                  ),
                 ),
               ),
               const SizedBox(height: kSpacing12),
