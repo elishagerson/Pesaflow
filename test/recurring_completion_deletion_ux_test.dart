@@ -34,6 +34,7 @@ class _FakeRecurringRepo extends Fake
     required int amount,
     required DateTime paidAt,
     required bool deductBalance,
+    bool completeCycle = false,
   }) async {
     recordedPaymentIds.add(recurringId);
   }
@@ -82,6 +83,7 @@ RecurringTransaction _makeRecurring({
     endDate: endDate,
     status: status,
     totalPaid: 0,
+    currentPeriodPaid: 0,
     paymentCount: 0,
     createdAt: now,
     updatedAt: now,
