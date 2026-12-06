@@ -8,6 +8,7 @@ import 'package:pesaflow/core/utils/currency_formatter.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/presentation/common/widgets/glass_card.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
+import 'package:pesaflow/presentation/recurring/utils/recurring_schedule_helpers.dart';
 import 'package:pesaflow/presentation/recurring/widgets/mark_recurring_payment_sheet.dart';
 import 'package:pesaflow/presentation/state/state_providers.dart';
 
@@ -72,12 +73,15 @@ class RightNowCard extends ConsumerWidget {
     }
 
     for (final due in dueItems.take(3)) {
+      final subtitle = isPartiallyPaid(due)
+          ? '${CurrencyFormatter.formatCents(remainingAmountFor(due))} left of ${CurrencyFormatter.formatCents(due.amount)}'
+          : '${CurrencyFormatter.formatCents(due.amount)} due today';
       items.add(
         _RightNowItem(
           icon: PesaFlowIcons.subscriptions,
           iconColor: context.appColors.expenseColor,
           title: due.description ?? 'Recurring payment',
-          subtitle: '${CurrencyFormatter.formatCents(due.amount)} due today',
+          subtitle: subtitle,
           actionLabel: 'Pay',
           onTap: () => showMarkRecurringPaymentSheet(
             context: context,
