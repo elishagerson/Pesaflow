@@ -7717,6 +7717,18 @@ class $RecurringTransactionsTable extends RecurringTransactions
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _currentPeriodPaidMeta = const VerificationMeta(
+    'currentPeriodPaid',
+  );
+  @override
+  late final GeneratedColumn<int> currentPeriodPaid = GeneratedColumn<int>(
+    'current_period_paid',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _paymentCountMeta = const VerificationMeta(
     'paymentCount',
   );
@@ -7770,6 +7782,7 @@ class $RecurringTransactionsTable extends RecurringTransactions
     merchantKeywords,
     lastPaidAt,
     totalPaid,
+    currentPeriodPaid,
     paymentCount,
     createdAt,
     updatedAt,
@@ -7897,6 +7910,15 @@ class $RecurringTransactionsTable extends RecurringTransactions
         totalPaid.isAcceptableOrUnknown(data['total_paid']!, _totalPaidMeta),
       );
     }
+    if (data.containsKey('current_period_paid')) {
+      context.handle(
+        _currentPeriodPaidMeta,
+        currentPeriodPaid.isAcceptableOrUnknown(
+          data['current_period_paid']!,
+          _currentPeriodPaidMeta,
+        ),
+      );
+    }
     if (data.containsKey('payment_count')) {
       context.handle(
         _paymentCountMeta,
@@ -7987,6 +8009,10 @@ class $RecurringTransactionsTable extends RecurringTransactions
         DriftSqlType.int,
         data['${effectivePrefix}total_paid'],
       )!,
+      currentPeriodPaid: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_period_paid'],
+      )!,
       paymentCount: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}payment_count'],
@@ -8025,6 +8051,7 @@ class RecurringTransaction extends DataClass
   final String? merchantKeywords;
   final DateTime? lastPaidAt;
   final int totalPaid;
+  final int currentPeriodPaid;
   final int paymentCount;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -8044,6 +8071,7 @@ class RecurringTransaction extends DataClass
     this.merchantKeywords,
     this.lastPaidAt,
     required this.totalPaid,
+    required this.currentPeriodPaid,
     required this.paymentCount,
     required this.createdAt,
     required this.updatedAt,
@@ -8078,6 +8106,7 @@ class RecurringTransaction extends DataClass
       map['last_paid_at'] = Variable<DateTime>(lastPaidAt);
     }
     map['total_paid'] = Variable<int>(totalPaid);
+    map['current_period_paid'] = Variable<int>(currentPeriodPaid);
     map['payment_count'] = Variable<int>(paymentCount);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -8113,6 +8142,7 @@ class RecurringTransaction extends DataClass
           ? const Value.absent()
           : Value(lastPaidAt),
       totalPaid: Value(totalPaid),
+      currentPeriodPaid: Value(currentPeriodPaid),
       paymentCount: Value(paymentCount),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
@@ -8140,6 +8170,7 @@ class RecurringTransaction extends DataClass
       merchantKeywords: serializer.fromJson<String?>(json['merchantKeywords']),
       lastPaidAt: serializer.fromJson<DateTime?>(json['lastPaidAt']),
       totalPaid: serializer.fromJson<int>(json['totalPaid']),
+      currentPeriodPaid: serializer.fromJson<int>(json['currentPeriodPaid']),
       paymentCount: serializer.fromJson<int>(json['paymentCount']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -8164,6 +8195,7 @@ class RecurringTransaction extends DataClass
       'merchantKeywords': serializer.toJson<String?>(merchantKeywords),
       'lastPaidAt': serializer.toJson<DateTime?>(lastPaidAt),
       'totalPaid': serializer.toJson<int>(totalPaid),
+      'currentPeriodPaid': serializer.toJson<int>(currentPeriodPaid),
       'paymentCount': serializer.toJson<int>(paymentCount),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -8186,6 +8218,7 @@ class RecurringTransaction extends DataClass
     Value<String?> merchantKeywords = const Value.absent(),
     Value<DateTime?> lastPaidAt = const Value.absent(),
     int? totalPaid,
+    int? currentPeriodPaid,
     int? paymentCount,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -8207,6 +8240,7 @@ class RecurringTransaction extends DataClass
         : this.merchantKeywords,
     lastPaidAt: lastPaidAt.present ? lastPaidAt.value : this.lastPaidAt,
     totalPaid: totalPaid ?? this.totalPaid,
+    currentPeriodPaid: currentPeriodPaid ?? this.currentPeriodPaid,
     paymentCount: paymentCount ?? this.paymentCount,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -8238,6 +8272,9 @@ class RecurringTransaction extends DataClass
           ? data.lastPaidAt.value
           : this.lastPaidAt,
       totalPaid: data.totalPaid.present ? data.totalPaid.value : this.totalPaid,
+      currentPeriodPaid: data.currentPeriodPaid.present
+          ? data.currentPeriodPaid.value
+          : this.currentPeriodPaid,
       paymentCount: data.paymentCount.present
           ? data.paymentCount.value
           : this.paymentCount,
@@ -8264,6 +8301,7 @@ class RecurringTransaction extends DataClass
           ..write('merchantKeywords: $merchantKeywords, ')
           ..write('lastPaidAt: $lastPaidAt, ')
           ..write('totalPaid: $totalPaid, ')
+          ..write('currentPeriodPaid: $currentPeriodPaid, ')
           ..write('paymentCount: $paymentCount, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
@@ -8288,6 +8326,7 @@ class RecurringTransaction extends DataClass
     merchantKeywords,
     lastPaidAt,
     totalPaid,
+    currentPeriodPaid,
     paymentCount,
     createdAt,
     updatedAt,
@@ -8311,6 +8350,7 @@ class RecurringTransaction extends DataClass
           other.merchantKeywords == this.merchantKeywords &&
           other.lastPaidAt == this.lastPaidAt &&
           other.totalPaid == this.totalPaid &&
+          other.currentPeriodPaid == this.currentPeriodPaid &&
           other.paymentCount == this.paymentCount &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
@@ -8333,6 +8373,7 @@ class RecurringTransactionsCompanion
   final Value<String?> merchantKeywords;
   final Value<DateTime?> lastPaidAt;
   final Value<int> totalPaid;
+  final Value<int> currentPeriodPaid;
   final Value<int> paymentCount;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
@@ -8353,6 +8394,7 @@ class RecurringTransactionsCompanion
     this.merchantKeywords = const Value.absent(),
     this.lastPaidAt = const Value.absent(),
     this.totalPaid = const Value.absent(),
+    this.currentPeriodPaid = const Value.absent(),
     this.paymentCount = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -8374,6 +8416,7 @@ class RecurringTransactionsCompanion
     this.merchantKeywords = const Value.absent(),
     this.lastPaidAt = const Value.absent(),
     this.totalPaid = const Value.absent(),
+    this.currentPeriodPaid = const Value.absent(),
     this.paymentCount = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -8400,6 +8443,7 @@ class RecurringTransactionsCompanion
     Expression<String>? merchantKeywords,
     Expression<DateTime>? lastPaidAt,
     Expression<int>? totalPaid,
+    Expression<int>? currentPeriodPaid,
     Expression<int>? paymentCount,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
@@ -8421,6 +8465,7 @@ class RecurringTransactionsCompanion
       if (merchantKeywords != null) 'merchant_keywords': merchantKeywords,
       if (lastPaidAt != null) 'last_paid_at': lastPaidAt,
       if (totalPaid != null) 'total_paid': totalPaid,
+      if (currentPeriodPaid != null) 'current_period_paid': currentPeriodPaid,
       if (paymentCount != null) 'payment_count': paymentCount,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -8444,6 +8489,7 @@ class RecurringTransactionsCompanion
     Value<String?>? merchantKeywords,
     Value<DateTime?>? lastPaidAt,
     Value<int>? totalPaid,
+    Value<int>? currentPeriodPaid,
     Value<int>? paymentCount,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
@@ -8465,6 +8511,7 @@ class RecurringTransactionsCompanion
       merchantKeywords: merchantKeywords ?? this.merchantKeywords,
       lastPaidAt: lastPaidAt ?? this.lastPaidAt,
       totalPaid: totalPaid ?? this.totalPaid,
+      currentPeriodPaid: currentPeriodPaid ?? this.currentPeriodPaid,
       paymentCount: paymentCount ?? this.paymentCount,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -8520,6 +8567,9 @@ class RecurringTransactionsCompanion
     if (totalPaid.present) {
       map['total_paid'] = Variable<int>(totalPaid.value);
     }
+    if (currentPeriodPaid.present) {
+      map['current_period_paid'] = Variable<int>(currentPeriodPaid.value);
+    }
     if (paymentCount.present) {
       map['payment_count'] = Variable<int>(paymentCount.value);
     }
@@ -8553,6 +8603,7 @@ class RecurringTransactionsCompanion
           ..write('merchantKeywords: $merchantKeywords, ')
           ..write('lastPaidAt: $lastPaidAt, ')
           ..write('totalPaid: $totalPaid, ')
+          ..write('currentPeriodPaid: $currentPeriodPaid, ')
           ..write('paymentCount: $paymentCount, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
@@ -12994,6 +13045,7 @@ typedef $$RecurringTransactionsTableCreateCompanionBuilder =
       Value<String?> merchantKeywords,
       Value<DateTime?> lastPaidAt,
       Value<int> totalPaid,
+      Value<int> currentPeriodPaid,
       Value<int> paymentCount,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -13016,6 +13068,7 @@ typedef $$RecurringTransactionsTableUpdateCompanionBuilder =
       Value<String?> merchantKeywords,
       Value<DateTime?> lastPaidAt,
       Value<int> totalPaid,
+      Value<int> currentPeriodPaid,
       Value<int> paymentCount,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
@@ -13103,6 +13156,11 @@ class $$RecurringTransactionsTableFilterComposer
 
   ColumnFilters<int> get totalPaid => $composableBuilder(
     column: $table.totalPaid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get currentPeriodPaid => $composableBuilder(
+    column: $table.currentPeriodPaid,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -13206,6 +13264,11 @@ class $$RecurringTransactionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get currentPeriodPaid => $composableBuilder(
+    column: $table.currentPeriodPaid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get paymentCount => $composableBuilder(
     column: $table.paymentCount,
     builder: (column) => ColumnOrderings(column),
@@ -13286,6 +13349,11 @@ class $$RecurringTransactionsTableAnnotationComposer
   GeneratedColumn<int> get totalPaid =>
       $composableBuilder(column: $table.totalPaid, builder: (column) => column);
 
+  GeneratedColumn<int> get currentPeriodPaid => $composableBuilder(
+    column: $table.currentPeriodPaid,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get paymentCount => $composableBuilder(
     column: $table.paymentCount,
     builder: (column) => column,
@@ -13359,6 +13427,7 @@ class $$RecurringTransactionsTableTableManager
                 Value<String?> merchantKeywords = const Value.absent(),
                 Value<DateTime?> lastPaidAt = const Value.absent(),
                 Value<int> totalPaid = const Value.absent(),
+                Value<int> currentPeriodPaid = const Value.absent(),
                 Value<int> paymentCount = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -13379,6 +13448,7 @@ class $$RecurringTransactionsTableTableManager
                 merchantKeywords: merchantKeywords,
                 lastPaidAt: lastPaidAt,
                 totalPaid: totalPaid,
+                currentPeriodPaid: currentPeriodPaid,
                 paymentCount: paymentCount,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
@@ -13401,6 +13471,7 @@ class $$RecurringTransactionsTableTableManager
                 Value<String?> merchantKeywords = const Value.absent(),
                 Value<DateTime?> lastPaidAt = const Value.absent(),
                 Value<int> totalPaid = const Value.absent(),
+                Value<int> currentPeriodPaid = const Value.absent(),
                 Value<int> paymentCount = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -13421,6 +13492,7 @@ class $$RecurringTransactionsTableTableManager
                 merchantKeywords: merchantKeywords,
                 lastPaidAt: lastPaidAt,
                 totalPaid: totalPaid,
+                currentPeriodPaid: currentPeriodPaid,
                 paymentCount: paymentCount,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
