@@ -29,6 +29,7 @@ RecurringTransaction _bill({
     intervalValue: 1,
     nextDate: nextDate,
     totalPaid: 0,
+    currentPeriodPaid: 0,
     paymentCount: 0,
     createdAt: DateTime(2026, 1, 1),
     updatedAt: DateTime(2026, 1, 1),

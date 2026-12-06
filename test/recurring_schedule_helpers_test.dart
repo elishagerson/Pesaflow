@@ -12,6 +12,7 @@ RecurringTransaction _makeRecurring({
   String status = 'active',
   DateTime? lastPaidAt,
   int totalPaid = 0,
+  int currentPeriodPaid = 0,
   int paymentCount = 0,
 }) {
   final now = DateTime(2026, 11, 21);
@@ -31,6 +32,7 @@ RecurringTransaction _makeRecurring({
     merchantKeywords: null,
     lastPaidAt: lastPaidAt,
     totalPaid: totalPaid,
+    currentPeriodPaid: currentPeriodPaid,
     paymentCount: paymentCount,
     createdAt: now,
     updatedAt: now,
@@ -202,6 +204,53 @@ void main() {
         relativeDayLabel(DateTime(2026, 11, 19), now: today),
         '2d overdue',
       );
+    });
+  });
+
+  group('partial payment schedule helpers', () {
+    test('remainingAmountFor and isPartiallyPaid reflect currentPeriodPaid', () {
+      final full = _rec(id: 'a', amount: 500000, nextDate: today);
+      expect(remainingAmountFor(full), 500000);
+      expect(isPartiallyPaid(full), isFalse);
+
+      final partial = _rec(
+        id: 'b',
+        amount: 500000,
+        nextDate: today,
+        currentPeriodPaid: 200000,
+      );
+      expect(remainingAmountFor(partial), 300000);
+      expect(isPartiallyPaid(partial), isTrue);
+
+      final overpaid = _rec(
+        id: 'c',
+        amount: 500000,
+        nextDate: today,
+        currentPeriodPaid: 600000,
+      );
+      expect(remainingAmountFor(overpaid), 0);
+      expect(isPartiallyPaid(overpaid), isFalse);
+    });
+
+    test('classifyUpcomingBills subtracts currentPeriodPaid from toPayTotalCents and uses currentPeriodPaid for paidThisMonthTotalCents', () {
+      final partialBill = _rec(
+        id: 'rent',
+        amount: 500000,
+        nextDate: today,
+        currentPeriodPaid: 200000,
+        totalPaid: 200000,
+        paymentCount: 1,
+        lastPaidAt: today,
+      );
+
+      final classified = classifyUpcomingBills(
+        [partialBill],
+        nextPayday: today.add(const Duration(days: 6)),
+        now: today,
+      );
+
+      expect(classified.toPayTotalCents, 300000);
+      expect(classified.paidThisMonthTotalCents, 200000);
     });
   });
 }

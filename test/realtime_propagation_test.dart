@@ -521,6 +521,7 @@ void main() {
               nextDate: DateTime.now().subtract(const Duration(days: 1)),
               status: 'active',
               totalPaid: 0,
+              currentPeriodPaid: 0,
               paymentCount: 0,
               createdAt: t0,
               updatedAt: t0,
