@@ -392,7 +392,7 @@ void main() {
       final versionRow = await migratedDb
           .customSelect('PRAGMA user_version')
           .getSingle();
-      expect(versionRow.read<int>('user_version'), 16);
+      expect(versionRow.read<int>('user_version'), 17);
     });
   });
 }
