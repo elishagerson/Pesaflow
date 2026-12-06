@@ -1534,15 +1534,19 @@ class _RecurringTransactionListScreenState
                                   ? AmountType.expense
                                   : AmountType.income,
                               useMonospace: true,
-                              style: context.ts(14, fontWeight: FontWeight.bold),
+                              style: context.ts(
+                                14,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             if (isPartiallyPaid(recurring))
                               Text(
                                 'of ${CurrencyFormatter.formatCompact(recurring.amount)}',
                                 style: context.ts(
                                   10,
-                                  color: theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.5),
+                                  color: theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.5,
+                                  ),
                                 ),
                               ),
                           ],

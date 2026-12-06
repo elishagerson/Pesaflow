@@ -208,36 +208,39 @@ void main() {
   });
 
   group('partial payment schedule helpers', () {
-    test('remainingAmountFor and isPartiallyPaid reflect currentPeriodPaid', () {
-      final full = _makeRecurring(
-        id: 'a',
-        type: 'expense',
-        amount: 500000,
-        nextDate: today,
-      );
-      expect(remainingAmountFor(full), 500000);
-      expect(isPartiallyPaid(full), isFalse);
+    test(
+      'remainingAmountFor and isPartiallyPaid reflect currentPeriodPaid',
+      () {
+        final full = _makeRecurring(
+          id: 'a',
+          type: 'expense',
+          amount: 500000,
+          nextDate: today,
+        );
+        expect(remainingAmountFor(full), 500000);
+        expect(isPartiallyPaid(full), isFalse);
 
-      final partial = _makeRecurring(
-        id: 'b',
-        type: 'expense',
-        amount: 500000,
-        nextDate: today,
-        currentPeriodPaid: 200000,
-      );
-      expect(remainingAmountFor(partial), 300000);
-      expect(isPartiallyPaid(partial), isTrue);
+        final partial = _makeRecurring(
+          id: 'b',
+          type: 'expense',
+          amount: 500000,
+          nextDate: today,
+          currentPeriodPaid: 200000,
+        );
+        expect(remainingAmountFor(partial), 300000);
+        expect(isPartiallyPaid(partial), isTrue);
 
-      final overpaid = _makeRecurring(
-        id: 'c',
-        type: 'expense',
-        amount: 500000,
-        nextDate: today,
-        currentPeriodPaid: 600000,
-      );
-      expect(remainingAmountFor(overpaid), 0);
-      expect(isPartiallyPaid(overpaid), isFalse);
-    });
+        final overpaid = _makeRecurring(
+          id: 'c',
+          type: 'expense',
+          amount: 500000,
+          nextDate: today,
+          currentPeriodPaid: 600000,
+        );
+        expect(remainingAmountFor(overpaid), 0);
+        expect(isPartiallyPaid(overpaid), isFalse);
+      },
+    );
 
     test('classifyUpcomingBills subtracts currentPeriodPaid from toPayTotalCents and uses currentPeriodPaid for paidThisMonthTotalCents', () {
       final partialBill = _makeRecurring(

@@ -368,25 +368,28 @@ void main() {
   });
 
   group('partial payments', () {
-    test('partial payment increments currentPeriodPaid and keeps nextDate', () async {
-      final due = DateTime(2025, 5, 1);
-      final r = makeRecurring(
-        nextDate: due,
-        amount: 5000000, // 50,000 TZS
-        frequency: 'monthly',
-      );
-      await dao.insertRecurringTransaction(r);
+    test(
+      'partial payment increments currentPeriodPaid and keeps nextDate',
+      () async {
+        final due = DateTime(2025, 5, 1);
+        final r = makeRecurring(
+          nextDate: due,
+          amount: 5000000, // 50,000 TZS
+          frequency: 'monthly',
+        );
+        await dao.insertRecurringTransaction(r);
 
-      final ok = await dao.recordPayment(r.id, 2000000, DateTime(2025, 5, 1));
-      expect(ok, isTrue);
+        final ok = await dao.recordPayment(r.id, 2000000, DateTime(2025, 5, 1));
+        expect(ok, isTrue);
 
-      final check = await dao.getById(r.id);
-      expect(check!.currentPeriodPaid, 2000000);
-      expect(check.totalPaid, 2000000);
-      expect(check.paymentCount, 1);
-      expect(check.nextDate, due);
-      expect(check.status, 'active');
-    });
+        final check = await dao.getById(r.id);
+        expect(check!.currentPeriodPaid, 2000000);
+        expect(check.totalPaid, 2000000);
+        expect(check.paymentCount, 1);
+        expect(check.nextDate, due);
+        expect(check.status, 'active');
+      },
+    );
 
     test('completing remaining balance advances nextDate and resets currentPeriodPaid', () async {
       final due = DateTime(2025, 5, 1);
@@ -409,96 +412,108 @@ void main() {
       expect(check.nextDate, DateTime(2025, 6, 1));
     });
 
-    test('allowDuplicateWithinWindow allows back-to-back partial payments', () async {
-      final due = DateTime(2025, 5, 1);
-      final r = makeRecurring(nextDate: due, amount: 5000000);
-      await dao.insertRecurringTransaction(r);
+    test(
+      'allowDuplicateWithinWindow allows back-to-back partial payments',
+      () async {
+        final due = DateTime(2025, 5, 1);
+        final r = makeRecurring(nextDate: due, amount: 5000000);
+        await dao.insertRecurringTransaction(r);
 
-      final now = DateTime(2025, 5, 1, 10, 0);
-      expect(
-        await dao.recordPayment(
+        final now = DateTime(2025, 5, 1, 10, 0);
+        expect(
+          await dao.recordPayment(
+            r.id,
+            2000000,
+            now,
+            allowDuplicateWithinWindow: true,
+          ),
+          isTrue,
+        );
+        expect(
+          await dao.recordPayment(
+            r.id,
+            3000000,
+            now.add(const Duration(minutes: 2)),
+            allowDuplicateWithinWindow: true,
+          ),
+          isTrue,
+        );
+
+        final check = await dao.getById(r.id);
+        expect(check!.currentPeriodPaid, 0);
+        expect(check.totalPaid, 5000000);
+        expect(check.paymentCount, 2);
+        expect(check.nextDate, DateTime(2025, 6, 1));
+      },
+    );
+
+    test(
+      'completeCycle: true advances nextDate even for smaller amount',
+      () async {
+        final due = DateTime(2025, 5, 1);
+        final r = makeRecurring(nextDate: due, amount: 5000000);
+        await dao.insertRecurringTransaction(r);
+
+        final ok = await dao.recordPayment(
           r.id,
-          2000000,
-          now,
-          allowDuplicateWithinWindow: true,
-        ),
-        isTrue,
-      );
-      expect(
+          3500000,
+          due,
+          completeCycle: true,
+        );
+        expect(ok, isTrue);
+
+        final check = await dao.getById(r.id);
+        expect(check!.currentPeriodPaid, 0);
+        expect(check.totalPaid, 3500000);
+        expect(check.nextDate, DateTime(2025, 6, 1));
+      },
+    );
+
+    test(
+      'partial payment on final cycle keeps active until completed',
+      () async {
+        final endDate = DateTime(2025, 7, 15);
+        final due = DateTime(2025, 7, 10);
+        final r = makeRecurring(
+          nextDate: due,
+          endDate: endDate,
+          amount: 5000000,
+        );
+        await dao.insertRecurringTransaction(r);
+
+        await dao.recordPayment(r.id, 2000000, due);
+        var check = await dao.getById(r.id);
+        expect(check!.status, 'active');
+        expect(check.currentPeriodPaid, 2000000);
+
         await dao.recordPayment(
           r.id,
           3000000,
-          now.add(const Duration(minutes: 2)),
-          allowDuplicateWithinWindow: true,
-        ),
-        isTrue,
-      );
+          due.add(const Duration(hours: 2)),
+        );
+        check = await dao.getById(r.id);
+        expect(check!.status, 'cancelled');
+        expect(check.currentPeriodPaid, 0);
+      },
+    );
 
-      final check = await dao.getById(r.id);
-      expect(check!.currentPeriodPaid, 0);
-      expect(check.totalPaid, 5000000);
-      expect(check.paymentCount, 2);
-      expect(check.nextDate, DateTime(2025, 6, 1));
-    });
+    test(
+      'markAsProcessed resets currentPeriodPaid when skipping cycle',
+      () async {
+        final due = DateTime(2025, 5, 1);
+        final r = makeRecurring(
+          nextDate: due,
+          amount: 5000000,
+          currentPeriodPaid: 2000000,
+        );
+        await dao.insertRecurringTransaction(r);
 
-    test('completeCycle: true advances nextDate even for smaller amount', () async {
-      final due = DateTime(2025, 5, 1);
-      final r = makeRecurring(nextDate: due, amount: 5000000);
-      await dao.insertRecurringTransaction(r);
-
-      final ok = await dao.recordPayment(
-        r.id,
-        3500000,
-        due,
-        completeCycle: true,
-      );
-      expect(ok, isTrue);
-
-      final check = await dao.getById(r.id);
-      expect(check!.currentPeriodPaid, 0);
-      expect(check.totalPaid, 3500000);
-      expect(check.nextDate, DateTime(2025, 6, 1));
-    });
-
-    test('partial payment on final cycle keeps active until completed', () async {
-      final endDate = DateTime(2025, 7, 15);
-      final due = DateTime(2025, 7, 10);
-      final r = makeRecurring(
-        nextDate: due,
-        endDate: endDate,
-        amount: 5000000,
-      );
-      await dao.insertRecurringTransaction(r);
-
-      await dao.recordPayment(r.id, 2000000, due);
-      var check = await dao.getById(r.id);
-      expect(check!.status, 'active');
-      expect(check.currentPeriodPaid, 2000000);
-
-      await dao.recordPayment(
-        r.id,
-        3000000,
-        due.add(const Duration(hours: 2)),
-      );
-      check = await dao.getById(r.id);
-      expect(check!.status, 'cancelled');
-      expect(check.currentPeriodPaid, 0);
-    });
-
-    test('markAsProcessed resets currentPeriodPaid when skipping cycle', () async {
-      final due = DateTime(2025, 5, 1);
-      final r = makeRecurring(
-        nextDate: due,
-        amount: 5000000,
-        currentPeriodPaid: 2000000,
-      );
-      await dao.insertRecurringTransaction(r);
-
-      await dao.markAsProcessed(r.id, DateTime(2025, 6, 1));
-      final check = await dao.getById(r.id);
-      expect(check!.currentPeriodPaid, 0);
-      expect(check.nextDate, DateTime(2025, 6, 1));
-    });
+        await dao.markAsProcessed(r.id, DateTime(2025, 6, 1));
+        final check = await dao.getById(r.id);
+        expect(check!.currentPeriodPaid, 0);
+        expect(check.nextDate, DateTime(2025, 6, 1));
+      },
+    );
 
     test('rejects zero or negative payment amount', () async {
       final r = makeRecurring(nextDate: DateTime(2025, 5, 1));

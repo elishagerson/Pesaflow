@@ -355,8 +355,9 @@ Future<void> showMarkRecurringPaymentSheet({
                                           ),
                                           const SizedBox(height: kSpacing6),
                                           ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(4),
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
                                             child: LinearProgressIndicator(
                                               value: recurring.amount > 0
                                                   ? (recurring.currentPeriodPaid /
