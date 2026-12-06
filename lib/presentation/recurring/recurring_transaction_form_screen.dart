@@ -561,6 +561,7 @@ class _RecurringTransactionFormScreenState
             ? null
             : _keywordsController.text.trim(),
         totalPaid: 0,
+        currentPeriodPaid: 0,
         paymentCount: 0,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
