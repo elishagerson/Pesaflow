@@ -34,13 +34,13 @@ abstract final class PesaMarkGeometry {
 
   /// Axis offset of the slash endpoints from the center.
   ///
-  /// The slash's half-length is `radius * slashHalfLengthFactor *
-  /// 0.70710678`; each endpoint sits at 45° to the axes, so its axis
-  /// offset is that half-length divided by `sqrt(2)`.
+  /// The slash's half-length (center to endpoint) is `radius *
+  /// slashHalfLengthFactor`. Each endpoint sits at 45° to the axes, so
+  /// its axis offset is that half-length projected onto an axis, i.e.
+  /// multiplied by `0.70710678`.
   static double _slashOffset(Size size) {
     final radius = ringRadius(size.width);
-    final half = radius * LaunchTokens.slashHalfLengthFactor * 0.70710678;
-    return half * 0.70710678;
+    return radius * LaunchTokens.slashHalfLengthFactor * 0.70710678;
   }
 }
 

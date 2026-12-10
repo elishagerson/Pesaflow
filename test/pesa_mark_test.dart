@@ -11,7 +11,12 @@ void main() {
     expect(start.dy, greaterThan(54));
     expect(end.dx, greaterThan(54));
     expect(end.dy, lessThan(54));
-    expect((end - start).distance, closeTo(36.72 * 0.64 * 1.4142, 0.2));
+    final length = (end - start).distance;
+    expect(length, closeTo(2 * 36.72 * 0.64, 0.2));
+    expect(
+      length,
+      greaterThanOrEqualTo(0.6 * 2 * PesaMarkGeometry.ringRadius(108)),
+    );
   });
 
   testWidgets('renders a decorative mark with no semantics', (tester) async {
