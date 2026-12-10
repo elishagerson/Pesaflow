@@ -350,4 +350,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dismiss => 'Dismiss';
+
+  @override
+  String get splash_starting => 'PesaFlow is starting';
+
+  @override
+  String get splash_stage_opening_ledger => 'Opening your ledger';
+
+  @override
+  String get splash_stage_preparing => 'Preparing your accounts';
+
+  @override
+  String get splash_stage_finishing => 'Almost there';
+
+  @override
+  String get splash_stage_stalled => 'Starting offline';
+
+  @override
+  String get splash_tagline => 'Every shilling, tracked';
 }

@@ -350,4 +350,22 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get dismiss => 'Ondoa';
+
+  @override
+  String get splash_starting => 'PesaFlow inaanza';
+
+  @override
+  String get splash_stage_opening_ledger => 'Inafungua daftari lako';
+
+  @override
+  String get splash_stage_preparing => 'Inatayarisha akaunti zako';
+
+  @override
+  String get splash_stage_finishing => 'Karibu kumaliza';
+
+  @override
+  String get splash_stage_stalled => 'Inaanza nje ya mtandao';
+
+  @override
+  String get splash_tagline => 'Kila shilingi, inafuatiliwa';
 }

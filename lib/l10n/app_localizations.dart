@@ -751,6 +751,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get dismiss;
+
+  /// No description provided for @splash_starting.
+  ///
+  /// In en, this message translates to:
+  /// **'PesaFlow is starting'**
+  String get splash_starting;
+
+  /// No description provided for @splash_stage_opening_ledger.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening your ledger'**
+  String get splash_stage_opening_ledger;
+
+  /// No description provided for @splash_stage_preparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your accounts'**
+  String get splash_stage_preparing;
+
+  /// No description provided for @splash_stage_finishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get splash_stage_finishing;
+
+  /// No description provided for @splash_stage_stalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting offline'**
+  String get splash_stage_stalled;
+
+  /// No description provided for @splash_tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Every shilling, tracked'**
+  String get splash_tagline;
 }
 
 class _AppLocalizationsDelegate

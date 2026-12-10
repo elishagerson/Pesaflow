@@ -143,5 +143,11 @@
   "background_sms_reliability_body": "Keep SMS capture alive on Tecno, Infinix, Xiaomi & Samsung",
   "home": "Home",
   "retry": "Retry",
-  "dismiss": "Dismiss"
+  "dismiss": "Dismiss",
+  "splash_starting": "PesaFlow is starting",
+  "splash_stage_opening_ledger": "Opening your ledger",
+  "splash_stage_preparing": "Preparing your accounts",
+  "splash_stage_finishing": "Almost there",
+  "splash_stage_stalled": "Starting offline",
+  "splash_tagline": "Every shilling, tracked"
 }

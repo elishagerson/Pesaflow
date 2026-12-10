@@ -143,5 +143,11 @@
   "background_sms_reliability_body": "Weka ukamataji wa SMS uendelee kufanya kazi kwenye Tecno, Infinix, Xiaomi na Samsung",
   "home": "Nyumbani",
   "retry": "Jaribu tena",
-  "dismiss": "Ondoa"
+  "dismiss": "Ondoa",
+  "splash_starting": "PesaFlow inaanza",
+  "splash_stage_opening_ledger": "Inafungua daftari lako",
+  "splash_stage_preparing": "Inatayarisha akaunti zako",
+  "splash_stage_finishing": "Karibu kumaliza",
+  "splash_stage_stalled": "Inaanza nje ya mtandao",
+  "splash_tagline": "Kila shilingi, inafuatiliwa"
 }
