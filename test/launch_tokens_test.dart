@@ -1,22 +1,10 @@
 // test/launch_tokens_test.dart
-import 'dart:math' as math;
-
 import 'package:flutter/animation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pesaflow/core/theme/launch_tokens.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 
-double _channel(double c) =>
-    c <= 0.03928 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
-
-double _luminance(Color c) =>
-    0.2126 * _channel(c.r) + 0.7152 * _channel(c.g) + 0.0722 * _channel(c.b);
-
-double _contrast(Color a, Color b) {
-  final la = _luminance(a);
-  final lb = _luminance(b);
-  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
-}
+import './support/contrast.dart';
 
 void main() {
   test('launch palette is pinned', () {
@@ -34,10 +22,10 @@ void main() {
   });
 
   test('mark, cyan and tagline meet contrast on the field', () {
-    expect(_contrast(LaunchTokens.mark, LaunchTokens.field), greaterThan(4.5));
-    expect(_contrast(LaunchTokens.light, LaunchTokens.field), greaterThan(4.5));
+    expect(contrast(LaunchTokens.mark, LaunchTokens.field), greaterThan(4.5));
+    expect(contrast(LaunchTokens.light, LaunchTokens.field), greaterThan(4.5));
     final tagline = Color.alphaBlend(LaunchTokens.tagline, LaunchTokens.field);
-    expect(_contrast(tagline, LaunchTokens.field), greaterThan(4.5));
+    expect(contrast(tagline, LaunchTokens.field), greaterThan(4.5));
   });
 
   test('splash motion values are pinned', () {

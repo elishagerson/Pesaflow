@@ -4,21 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 
-/// Relative luminance per WCAG 2.1.
-double _luminance(Color c) {
-  double channel(double v) =>
-      v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
-  return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
-}
-
-/// WCAG 2.1 contrast ratio, 1.0 to 21.0.
-double _contrast(Color a, Color b) {
-  final la = _luminance(a);
-  final lb = _luminance(b);
-  final hi = math.max(la, lb);
-  final lo = math.min(la, lb);
-  return (hi + 0.05) / (lo + 0.05);
-}
+import './support/contrast.dart';
 
 void main() {
   group('brand accent', () {
@@ -39,21 +25,21 @@ void main() {
 
     test('white on the light accent clears AA for body text', () {
       expect(
-        _contrast(AppTheme.brandOnPrimaryLight, AppTheme.brandPrimaryLight),
+        contrast(AppTheme.brandOnPrimaryLight, AppTheme.brandPrimaryLight),
         greaterThanOrEqualTo(4.5),
       );
     });
 
     test('ink on the lifted dark accent clears AA for body text', () {
       expect(
-        _contrast(AppTheme.brandOnPrimaryDark, AppTheme.brandPrimaryDark),
+        contrast(AppTheme.brandOnPrimaryDark, AppTheme.brandPrimaryDark),
         greaterThanOrEqualTo(4.5),
       );
     });
 
     test('the accent clears AA as text on the dark canvas', () {
       expect(
-        _contrast(AppTheme.brandPrimaryDark, AppTheme.bgDark),
+        contrast(AppTheme.brandPrimaryDark, AppTheme.bgDark),
         greaterThanOrEqualTo(4.5),
         reason:
             'The accent is used for eyebrow labels and active states on the '
@@ -106,8 +92,8 @@ void main() {
       ];
       for (var i = 1; i < ladder.length; i++) {
         expect(
-          _luminance(ladder[i]),
-          greaterThan(_luminance(ladder[i - 1])),
+          luminance(ladder[i]),
+          greaterThan(luminance(ladder[i - 1])),
           reason: 'ladder[$i] must be lighter than ladder[${i - 1}]',
         );
       }
@@ -141,7 +127,7 @@ void main() {
         AppTheme.transferColor,
       ]) {
         expect(
-          _contrast(accent, semantic),
+          contrast(accent, semantic),
           greaterThan(1.4),
           reason: '$semantic is too close to the accent to tell apart',
         );
@@ -150,7 +136,7 @@ void main() {
 
     test('income and expense are distinguishable from each other', () {
       expect(
-        _contrast(AppTheme.incomeColor, AppTheme.expenseColor),
+        contrast(AppTheme.incomeColor, AppTheme.expenseColor),
         greaterThan(1.4),
       );
     });
@@ -197,7 +183,7 @@ void main() {
       for (final hex in AppTheme.goalPalette) {
         final c = parse(hex);
         expect(
-          _luminance(c),
+          luminance(c),
           inInclusiveRange(0.16, 0.26),
           reason: '$hex sits outside the muted luminance band',
         );
@@ -215,12 +201,12 @@ void main() {
         for (final hex in AppTheme.goalPalette) {
           final c = parse(hex);
           expect(
-            _contrast(c, AppTheme.surfaceLight),
+            contrast(c, AppTheme.surfaceLight),
             greaterThanOrEqualTo(3.5),
             reason: '$hex fails on the light card',
           );
           expect(
-            _contrast(c, AppTheme.surfaceHighDark),
+            contrast(c, AppTheme.surfaceHighDark),
             greaterThanOrEqualTo(3.5),
             reason: '$hex fails on the dark card',
           );
