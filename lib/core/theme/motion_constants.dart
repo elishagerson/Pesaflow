@@ -81,6 +81,21 @@ class MotionTokens {
   /// Skeleton shimmer sweep cycle.
   static const Duration durationShimmer = Duration(milliseconds: 1500);
 
+  // ── Splash (First Light) ─────────────────────────────────────────────
+  static const Duration durationSplashMin = Duration(milliseconds: 1200);
+  static const Duration durationSplashHandoff = Duration(milliseconds: 220);
+  static const Duration durationSplashSpin = Duration(milliseconds: 340);
+  static const Duration durationSplashBloom = Duration(milliseconds: 400);
+  static const Duration durationSplashLockup = Duration(milliseconds: 300);
+  static const Duration durationSplashSpecular = Duration(milliseconds: 180);
+  static const Duration durationSplashLoaderMorph = Duration(
+    milliseconds: 1600,
+  );
+  static const Duration durationSplashLoaderResolve = Duration(
+    milliseconds: 180,
+  );
+  static const Curve curveSplashSpin = Curves.easeOutCubic;
+
   // ── Curves ──────────────────────────────────────────────────────────
   // Named curves for consistent easing across the app.
 
