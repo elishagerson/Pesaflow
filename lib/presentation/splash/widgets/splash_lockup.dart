@@ -64,6 +64,26 @@ class SplashLockup extends StatelessWidget {
     );
   }
 
+  /// The specular band for [sweep] in 0..1.
+  ///
+  /// Both ends are transparent so the [ShaderMask] overlays the wordmark's
+  /// brand colours instead of repainting them; only the narrow white band
+  /// lightens the glyphs as it passes.
+  @visibleForTesting
+  static LinearGradient specularGradient(double sweep) {
+    final center = -1.0 + 2.0 * sweep.clamp(0.0, 1.0);
+    return LinearGradient(
+      begin: Alignment(center - 0.15, 0),
+      end: Alignment(center + 0.15, 0),
+      colors: [
+        Colors.transparent,
+        Colors.white.withValues(alpha: 0.9),
+        Colors.transparent,
+      ],
+      stops: const [0.0, 0.5, 1.0],
+    );
+  }
+
   Widget _buildWordmark() {
     final wordmark = Text.rich(
       const TextSpan(
@@ -93,12 +113,7 @@ class SplashLockup extends StatelessWidget {
 
     return ShaderMask(
       blendMode: BlendMode.srcATop,
-      shaderCallback: (bounds) => LinearGradient(
-        begin: Alignment(-2.0 + 3.0 * sweep, 0),
-        end: Alignment(-1.0 + 3.0 * sweep, 0),
-        colors: const [LaunchTokens.mark, Colors.white, LaunchTokens.mark],
-        stops: const [0.0, 0.5, 1.0],
-      ).createShader(bounds),
+      shaderCallback: (bounds) => specularGradient(sweep).createShader(bounds),
       child: wordmark,
     );
   }
@@ -114,7 +129,7 @@ class _Tagline extends StatelessWidget {
     return Text(
       tagline.toUpperCase(),
       key: const Key('splash_tagline'),
-      maxLines: 1,
+      maxLines: 2,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.center,
       style: _slotStyle,
@@ -132,7 +147,7 @@ class _StageLabel extends StatelessWidget {
     return Text(
       label,
       key: const Key('splash_stage'),
-      maxLines: 1,
+      maxLines: 2,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.center,
       style: _slotStyle,
