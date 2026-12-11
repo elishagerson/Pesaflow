@@ -5,6 +5,7 @@ import 'package:pesaflow/core/boot/boot_controller.dart';
 import 'package:pesaflow/l10n/app_localizations.dart';
 import 'package:pesaflow/presentation/splash/pesa_splash.dart';
 import 'package:pesaflow/presentation/splash/widgets/pesa_loader.dart';
+import 'package:pesaflow/presentation/splash/widgets/pesa_mark.dart';
 
 Widget _wrap(Widget child, {bool reduced = false, double scale = 1.0}) {
   return MaterialApp(
@@ -166,5 +167,28 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 1200));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the final mark frame lands at rotation zero', (tester) async {
+    final boot = BootController()..ready();
+    await tester.pumpWidget(
+      _wrap(PesaSplash(bootController: boot, onComplete: () {})),
+    );
+    await tester.pump(const Duration(milliseconds: 1200));
+
+    final mark = tester.widget<PesaMark>(find.byType(PesaMark));
+    expect(mark.rotation, closeTo(0, 1e-6));
+  });
+
+  testWidgets('reduced motion renders the mark without rotation', (
+    tester,
+  ) async {
+    final boot = BootController()..ready();
+    await tester.pumpWidget(
+      _wrap(PesaSplash(bootController: boot, onComplete: () {}), reduced: true),
+    );
+
+    final mark = tester.widget<PesaMark>(find.byType(PesaMark));
+    expect(mark.rotation, 0);
   });
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -206,8 +207,14 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
         final t = _intro.value * _timelineMs;
 
         final ringAlpha = 0.22 + 0.78 * _seg(t, 90, 300);
+        // 1.15 turns, then the residual rotation decays to exactly zero across
+        // the settle window so the app always lands on the mark's true angle.
         final spin =
-            1.15 * MotionTokens.curveSplashSpin.transform(_seg(t, 90, 430));
+            1.15 *
+            2 *
+            math.pi *
+            MotionTokens.curveSplashSpin.transform(_seg(t, 90, 430)) *
+            (1 - _seg(t, 520, 820));
         final preSettleScale = 1.0 - 0.24 * _seg(t, 90, 430);
         final settleScale =
             0.76 + 0.24 * Curves.easeOutBack.transform(_seg(t, 520, 820));
@@ -259,7 +266,7 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
                                         size: LaunchTokens.markSize,
                                         color: LaunchTokens.mark,
                                         ringAlpha: ringAlpha,
-                                        rotation: spin,
+                                        rotation: _reduceMotion ? 0 : spin,
                                         scale: scale,
                                         sweepProgress: sweep,
                                         slashProgress: slash,
