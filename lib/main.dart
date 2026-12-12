@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
 
+import 'package:pesaflow/core/boot/boot_controller.dart';
+import 'package:pesaflow/core/boot/lock_gate.dart';
 import 'package:pesaflow/core/router/app_router.dart';
 import 'package:pesaflow/core/theme/app_theme.dart';
 import 'package:pesaflow/l10n/app_localizations.dart';
@@ -34,7 +36,7 @@ import 'package:pesaflow/services/loan_reminder_service.dart';
 import 'package:pesaflow/services/background_scheduler_service.dart';
 import 'package:pesaflow/services/daily_summary_service.dart';
 import 'package:pesaflow/data/seed/default_data.dart';
-import 'package:pesaflow/presentation/splash/pesa_splash.dart';
+import 'package:pesaflow/presentation/splash/splash_gate.dart';
 
 import 'package:pesaflow/core/utils/spacing.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
@@ -58,10 +60,17 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
   );
   bool _isAuthenticated = false;
 
-  /// Flips once the database is seeded and the entry route is decided. Drives
-  /// the branded splash. A watchdog guarantees it can never trap the user if
-  /// boot stalls on a platform channel.
-  bool _booted = false;
+  /// Owns the boot stage the branded splash renders. A watchdog guarantees it
+  /// can never trap the user if boot stalls on a platform channel.
+  final BootController _bootController = BootController();
+
+  /// Flips only when the splash has finished its handoff. Lock and review
+  /// overlays gate on this so neither can appear over the splash.
+  bool _splashDismissed = false;
+
+  /// Guards the first-run route so it fires at most once.
+  bool _onboardingRouted = false;
+
   Timer? _bootWatchdog;
 
   /// Flips only after the whole boot sequence (seeding, SMS catch-up, all
@@ -77,7 +86,7 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
     WidgetsBinding.instance.addObserver(this);
     HardwareKeyboard.instance.addHandler(_handleKeyEvent);
     _bootWatchdog = Timer(const Duration(seconds: 5), () {
-      if (mounted && !_booted) setState(() => _booted = true);
+      if (mounted && !_bootController.isReady) _bootController.stall();
     });
 
     // Register notification listener method channel handler
@@ -103,22 +112,28 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      _bootController.setStage(BootStage.openingLedger);
       try {
         await ref.read(budgetRepositoryProvider).checkAndCloseExpiredPeriods();
       } catch (_) {
         // Silently handle — budgets may not exist yet
       }
+      if (!mounted) return;
 
       // Seed default data so new users see a non-empty dashboard
+      _bootController.setStage(BootStage.preparing);
       try {
         final db = ref.read(databaseProvider);
         await DefaultSeeder(db).seedIfNeeded();
       } catch (e) {
         developer.log('Default seeding failed: $e', name: 'AppLaunch');
       }
+      if (!mounted) return;
 
       // Single first-run flow: the route-based OnboardingScreen handles
       // account selection, SMS permission, and demo seeding.
+      _bootController.setStage(BootStage.finishing);
       var needsOnboarding = false;
       try {
         needsOnboarding = !await ref
@@ -127,12 +142,12 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
       } catch (e) {
         developer.log('Onboarding check failed: $e', name: 'AppLaunch');
       }
+      if (!mounted) return;
 
-      // Database is seeded and the entry route is decided — the branded
-      // splash has done its job. Everything below this point (permission
-      // prompts, service init) is non-blocking and must not hold the splash.
-      if (mounted) setState(() => _booted = true);
-      if (needsOnboarding) {
+      // The entry route is decided — boot may hand off to the splash.
+      _bootController.ready();
+      if (needsOnboarding && !_onboardingRouted) {
+        _onboardingRouted = true;
         appRouter.go('/onboarding');
         return;
       }
@@ -226,9 +241,6 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
 
       // Check if Notification Access is enabled; if not, prompt once
       await _checkNotificationAccess();
-
-      // Trigger app lock if enabled
-      await _triggerBiometricAuthIfNeeded();
 
       // Boot is fully settled — only now may an SMS review dialog appear.
       if (mounted) setState(() => _readyForReviewPrompt = true);
@@ -364,6 +376,19 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
     }
   }
 
+  /// Called once by [PesaSplash] when its handoff beat lands.
+  ///
+  /// The boot chain does not dismiss the splash; it only reports readiness.
+  /// Biometrics run after the first post-handoff frame so the lock overlay
+  /// never collides with the splash's fade-out.
+  void _onSplashComplete() {
+    if (!mounted || _splashDismissed) return;
+    setState(() => _splashDismissed = true);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _triggerBiometricAuthIfNeeded(),
+    );
+  }
+
   bool _handleKeyEvent(KeyEvent event) {
     if (event is KeyDownEvent) {
       final ctrl =
@@ -385,6 +410,7 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
   @override
   void dispose() {
     _bootWatchdog?.cancel();
+    _bootController.dispose();
     HardwareKeyboard.instance.removeHandler(_handleKeyEvent);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -397,11 +423,13 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
         _isAuthenticated = false;
       });
     } else if (state == AppLifecycleState.resumed) {
+      if (!_splashDismissed) return;
       _triggerBiometricAuthIfNeeded();
     }
   }
 
   Future<void> _triggerBiometricAuthIfNeeded() async {
+    if (!_splashDismissed) return;
     final lockEnabled = ref.read(appLockEnabledProvider).value ?? false;
     if (lockEnabled && !_isAuthenticated) {
       await _authenticate();
@@ -446,7 +474,11 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
     // the brand accent, the finance semantics and the surface ladder are
     // guaranteed to be the values the design system actually specifies.
     final lockEnabled = ref.watch(appLockEnabledProvider).value ?? false;
-    final showLockOverlay = lockEnabled && !_isAuthenticated;
+    final showLockOverlay = shouldShowLockOverlay(
+      splashDismissed: _splashDismissed,
+      lockEnabled: lockEnabled,
+      authenticated: _isAuthenticated,
+    );
     final mode = ref.watch(themeModeProvider);
 
     ref.listen(netWorthProvider, (prev, next) {
@@ -498,106 +530,118 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
             behavior: HitTestBehavior.translucent,
             child: ScrollConfiguration(
               behavior: CupertinoScrollBehavior(),
-              child: Stack(
-                children: [
-                  child ?? const SizedBox.shrink(),
-                  _PendingReviewOverlay(
-                    enabled: _readyForReviewPrompt && !showLockOverlay,
-                  ),
-                  if (showLockOverlay)
-                    Positioned.fill(
-                      child: Container(
-                        color: Colors.black.withValues(alpha: 0.85),
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                          child: Center(
-                            child: SingleChildScrollView(
-                              padding: EdgeInsets.symmetric(
-                                horizontal:
-                                    MediaQuery.sizeOf(context).width < 400
-                                    ? 16
-                                    : 32,
-                                vertical: 32,
-                              ),
-                              child: Card(
-                                color: Colors.white.withValues(alpha: 0.08),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(24),
-                                  side: BorderSide(
-                                    color: Colors.white.withValues(alpha: 0.12),
-                                    width: 1,
-                                  ),
+              child: SplashGate(
+                bootController: _bootController,
+                dismissed: _splashDismissed,
+                onComplete: _onSplashComplete,
+                child: Stack(
+                  children: [
+                    child ?? const SizedBox.shrink(),
+                    _PendingReviewOverlay(
+                      enabled:
+                          _splashDismissed &&
+                          _readyForReviewPrompt &&
+                          !showLockOverlay,
+                    ),
+                    if (showLockOverlay)
+                      Positioned.fill(
+                        child: Container(
+                          color: Colors.black.withValues(alpha: 0.85),
+                          child: BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                            child: Center(
+                              child: SingleChildScrollView(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal:
+                                      MediaQuery.sizeOf(context).width < 400
+                                      ? 16
+                                      : 32,
+                                  vertical: 32,
                                 ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(kSpacing32),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Semantics(
-                                        label: 'App locked',
-                                        child: Container(
-                                          padding: const EdgeInsets.all(
-                                            kSpacing16,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: const Color(0xFF3C4550)
-                                                .withValues(alpha: 0.15),
-                                            borderRadius: BorderRadius.circular(
-                                              AppTheme.squircleRadius(80),
+                                child: Card(
+                                  color: Colors.white.withValues(alpha: 0.08),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(24),
+                                    side: BorderSide(
+                                      color: Colors.white.withValues(
+                                        alpha: 0.12,
+                                      ),
+                                      width: 1,
+                                    ),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(kSpacing32),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Semantics(
+                                          label: 'App locked',
+                                          child: Container(
+                                            padding: const EdgeInsets.all(
+                                              kSpacing16,
                                             ),
-                                          ),
-                                          child: const Icon(
-                                            PesaFlowIcons.lock,
-                                            color: Color(0xFF3C4550),
-                                            size: 48,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(height: kSpacing24),
-                                      Text(
-                                        context.l10n.app_locked_title,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleLarge!
-                                            .copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white,
+                                            decoration: BoxDecoration(
+                                              color: const Color(0xFF3C4550)
+                                                  .withValues(alpha: 0.15),
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                    AppTheme.squircleRadius(80),
+                                                  ),
                                             ),
-                                      ),
-                                      const SizedBox(height: kSpacing8),
-                                      Text(
-                                        context.l10n.auth_required_message,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall!
-                                            .copyWith(color: Colors.grey[400]),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      const SizedBox(height: kSpacing32),
-                                      FilledButton.icon(
-                                        onPressed: _authenticate,
-                                        icon: const Icon(
-                                          PesaFlowIcons.biometric,
-                                        ),
-                                        label: Text(context.l10n.unlock_app),
-                                        style: FilledButton.styleFrom(
-                                          backgroundColor: const Color(
-                                            0xFF3C4550,
-                                          ),
-                                          foregroundColor: Colors.white,
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 24,
-                                            vertical: 14,
-                                          ),
-                                          minimumSize: const Size(200, 48),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              16,
+                                            child: const Icon(
+                                              PesaFlowIcons.lock,
+                                              color: Color(0xFF3C4550),
+                                              size: 48,
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
+                                        const SizedBox(height: kSpacing24),
+                                        Text(
+                                          context.l10n.app_locked_title,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleLarge!
+                                              .copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.white,
+                                              ),
+                                        ),
+                                        const SizedBox(height: kSpacing8),
+                                        Text(
+                                          context.l10n.auth_required_message,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall!
+                                              .copyWith(
+                                                color: Colors.grey[400],
+                                              ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        const SizedBox(height: kSpacing32),
+                                        FilledButton.icon(
+                                          onPressed: _authenticate,
+                                          icon: const Icon(
+                                            PesaFlowIcons.biometric,
+                                          ),
+                                          label: Text(context.l10n.unlock_app),
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: const Color(
+                                              0xFF3C4550,
+                                            ),
+                                            foregroundColor: Colors.white,
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 24,
+                                              vertical: 14,
+                                            ),
+                                            minimumSize: const Size(200, 48),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(16),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -605,51 +649,33 @@ class _PesaFlowAppState extends ConsumerState<PesaFlowApp>
                           ),
                         ),
                       ),
-                    ),
-                  AnimatedSwitcher(
-                    duration: MotionTokens.durationDismiss,
-                    reverseDuration: MotionTokens.durationExit,
-                    switchInCurve: MotionTokens.curveEntrance,
-                    switchOutCurve: MotionTokens.curveExit,
-                    transitionBuilder: (child, animation) {
-                      return FadeTransition(
-                        opacity: animation,
-                        child: ScaleTransition(
-                          scale: Tween<double>(
-                            begin: 0.96,
-                            end: 1.0,
-                          ).animate(animation),
-                          child: child,
-                        ),
-                      );
-                    },
-                    child: ref.watch(paletteVisibilityProvider)
-                        ? const CommandPalette(key: ValueKey('command_palette'))
-                        : const SizedBox.shrink(key: ValueKey('empty_palette')),
-                  ),
-                  // The branded splash lives outside `builder` so it covers
-                  // the router itself — including the first frame of the
-                  // dashboard, which would otherwise flash on a cold start.
-                  IgnorePointer(
-                    ignoring: _booted,
-                    child: AnimatedSwitcher(
-                      duration: MotionTokens.durationSlow,
+                    AnimatedSwitcher(
+                      duration: MotionTokens.durationDismiss,
+                      reverseDuration: MotionTokens.durationExit,
+                      switchInCurve: MotionTokens.curveEntrance,
                       switchOutCurve: MotionTokens.curveExit,
-                      transitionBuilder: (child, animation) =>
-                          FadeTransition(opacity: animation, child: child),
-                      child: _booted
-                          ? const SizedBox.shrink(key: ValueKey('splash_gone'))
-                          : PesaSplash(
-                              key: const ValueKey('splash'),
-                              onComplete: () {
-                                if (mounted) {
-                                  setState(() => _booted = true);
-                                }
-                              },
+                      transitionBuilder: (child, animation) {
+                        return FadeTransition(
+                          opacity: animation,
+                          child: ScaleTransition(
+                            scale: Tween<double>(
+                              begin: 0.96,
+                              end: 1.0,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: ref.watch(paletteVisibilityProvider)
+                          ? const CommandPalette(
+                              key: ValueKey('command_palette'),
+                            )
+                          : const SizedBox.shrink(
+                              key: ValueKey('empty_palette'),
                             ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
