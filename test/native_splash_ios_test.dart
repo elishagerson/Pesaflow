@@ -65,12 +65,15 @@ void main() {
     expect(pdf, contains('/CA 0.22'));
 
     // Ring geometry from android/app/src/main/res/drawable/splash_mark.xml:
-    // centre (54,54), radius 36.72, four cubic segments with controls at
-    // 36.72 +/- 20.2799 and the extreme points at 17.28 / 90.72.
+    // centre (54,54), radius 36.72. Pin the complete path, not fragments, so a
+    // byte-length-preserving mutation of any control point or endpoint fails.
+    expect(stream, startsWith('q\n'));
+    expect(stream, contains('\n/GS1 gs\n'));
     expect(stream, contains('54 17.28 m'));
-    expect(stream, contains('90.72'));
-    expect(stream, contains('74.2799'));
-    expect(stream, contains('33.7201'));
+    expect(stream, contains('74.2799 17.28 90.72 33.7201 90.72 54 c'));
+    expect(stream, contains('90.72 74.2799 74.2799 90.72 54 90.72 c'));
+    expect(stream, contains('33.7201 90.72 17.28 74.2799 17.28 54 c'));
+    expect(stream, contains('17.28 33.7201 33.7201 17.28 54 17.28 c'));
 
     // Structurally clean stream length: the declared /Length must equal the
     // real number of bytes between `stream\n` and `endstream`, including the
