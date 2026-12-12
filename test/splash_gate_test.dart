@@ -36,11 +36,14 @@ void main() {
     expect(find.text('app'), findsOneWidget);
 
     // PesaSplash completes after 1200ms and invokes onComplete, which flips
-    // the gate to dismissed. Let the 220ms handoff fade settle fully before
-    // asserting the splash is gone.
+    // the gate to dismissed and starts the 220ms handoff fade.
     await tester.pump(const Duration(milliseconds: 1200));
     await tester.pump();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(PesaSplash), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 150));
+    await tester.pump();
     expect(find.byType(PesaSplash), findsNothing);
     expect(find.text('app'), findsOneWidget);
   });
