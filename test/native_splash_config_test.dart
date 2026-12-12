@@ -36,5 +36,25 @@ void main() {
     expect(xml, contains('windowSplashScreenBackground'));
     expect(xml, contains('@drawable/splash_transparent'));
     expect(xml, contains('windowSplashScreenIconBackgroundColor'));
+    expect(xml, contains('android:windowBackground'));
+    expect(xml, contains('@color/splash_background'));
+  });
+
+  test('splash_mark is the ring-only 108dp vector at 22% white', () {
+    final xml = _read('android/app/src/main/res/drawable/splash_mark.xml');
+    expect(xml, contains('android:width="108dp"'));
+    expect(xml, contains('android:height="108dp"'));
+    expect(
+      xml,
+      contains(
+        'android:pathData="M54,17.28 A36.72,36.72 0 1,1 54,90.72 A36.72,36.72 0 1,1 54,17.28"',
+      ),
+    );
+    expect(xml, contains('android:strokeColor="#F8FAFC"'));
+    expect(xml, contains('android:strokeAlpha="0.22"'));
+    expect(xml, contains('android:strokeWidth="4.5"'));
+    expect(xml, contains('android:strokeLineCap="round"'));
+    expect(xml, isNot(contains('@mipmap/launcher_icon')));
+    expect(xml, isNot(contains('android:fillColor="#')));
   });
 }
