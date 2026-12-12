@@ -221,6 +221,9 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
         final scale = t < 520 ? preSettleScale : settleScale;
         final slash = _seg(t, 300, 430);
         final sweep = _seg(t, 90, 430);
+        // The sweep travels 90–430ms then fades out by 620ms. Reduced motion
+        // never shows it, so the static lockup renders a clean ring.
+        final sweepOpacity = _reduceMotion ? 0.0 : 1 - _seg(t, 430, 620);
         final bloom = _bloomAt(t);
         final wordIn = MotionTokens.curveEntrance.transform(_seg(t, 700, 1000));
         final tagline = _seg(t, 820, 1000);
@@ -271,6 +274,7 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
                                         sweepProgress: sweep,
                                         slashProgress: slash,
                                         glow: bloom,
+                                        sweepOpacity: sweepOpacity,
                                       ),
                               ),
                             ),

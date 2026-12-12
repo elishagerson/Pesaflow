@@ -59,6 +59,7 @@ class PesaMark extends StatelessWidget {
     this.sweepProgress = 0.0,
     this.slashProgress = 0.0,
     this.glow = 0.0,
+    this.sweepOpacity = 1.0,
   });
 
   /// Edge length of the mark's box.
@@ -85,6 +86,10 @@ class PesaMark extends StatelessWidget {
   /// Glow strength in 0..1.
   final double glow;
 
+  /// Opacity of the sweep highlight in 0..1. Use to fade the sweep after it
+  /// completes or to hide it entirely (e.g. reduced motion).
+  final double sweepOpacity;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -101,6 +106,7 @@ class PesaMark extends StatelessWidget {
             sweepProgress: sweepProgress,
             slashProgress: slashProgress,
             glow: glow,
+            sweepOpacity: sweepOpacity,
           ),
         ),
       ),
@@ -117,6 +123,7 @@ class _PesaMarkPainter extends CustomPainter {
   final double sweepProgress;
   final double slashProgress;
   final double glow;
+  final double sweepOpacity;
 
   const _PesaMarkPainter({
     required this.size,
@@ -127,6 +134,7 @@ class _PesaMarkPainter extends CustomPainter {
     required this.sweepProgress,
     required this.slashProgress,
     required this.glow,
+    required this.sweepOpacity,
   });
 
   @override
@@ -150,17 +158,23 @@ class _PesaMarkPainter extends CustomPainter {
     canvas.drawCircle(Offset.zero, radius, ringPaint);
 
     // Sweep: a 55° window that starts at -pi/2 + 2*pi*sweepProgress.
-    final sweepPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 5.5
-      ..color = Colors.white.withValues(alpha: 0.85 * ringAlpha);
-    canvas.drawArc(
-      Rect.fromCircle(center: Offset.zero, radius: radius),
-      -math.pi / 2 + 2 * math.pi * sweepProgress,
-      (55 * math.pi) / 180,
-      false,
-      sweepPaint,
-    );
+    // Drawn only while it has visible opacity (faded out after the sweep, and
+    // hidden entirely for reduced motion).
+    if (sweepProgress > 0 && sweepOpacity > 0) {
+      final sweepPaint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5.5
+        ..color = Colors.white.withValues(
+          alpha: 0.85 * ringAlpha * sweepOpacity,
+        );
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset.zero, radius: radius),
+        -math.pi / 2 + 2 * math.pi * sweepProgress,
+        (55 * math.pi) / 180,
+        false,
+        sweepPaint,
+      );
+    }
 
     // Glow: two wider rings, no MaskFilter blur.
     if (glow > 0) {
@@ -203,5 +217,6 @@ class _PesaMarkPainter extends CustomPainter {
       old.scale != scale ||
       old.sweepProgress != sweepProgress ||
       old.slashProgress != slashProgress ||
-      old.glow != glow;
+      old.glow != glow ||
+      old.sweepOpacity != sweepOpacity;
 }

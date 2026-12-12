@@ -145,6 +145,7 @@ void main() {
     expect(haptics, hasLength(1));
     await tester.pump(const Duration(milliseconds: 380));
     await tester.pump();
+    expect(haptics, hasLength(1));
   });
 
   testWidgets('announces one live starting label and excludes the art', (
@@ -178,6 +179,7 @@ void main() {
 
     final mark = tester.widget<PesaMark>(find.byType(PesaMark));
     expect(mark.rotation, closeTo(0, 1e-6));
+    expect(mark.sweepOpacity, 0);
   });
 
   testWidgets('reduced motion renders the mark without rotation', (
@@ -190,5 +192,31 @@ void main() {
 
     final mark = tester.widget<PesaMark>(find.byType(PesaMark));
     expect(mark.rotation, 0);
+    expect(mark.sweepOpacity, 0);
+  });
+
+  testWidgets('reduced motion slow boot shows a static loader and hands off', (
+    tester,
+  ) async {
+    final boot = BootController();
+    var completed = 0;
+    await tester.pumpWidget(
+      _wrap(
+        PesaSplash(bootController: boot, onComplete: () => completed++),
+        reduced: true,
+      ),
+    );
+
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump();
+    expect(find.byType(PesaLoader), findsOneWidget);
+    final loader = tester.widget<PesaLoader>(find.byType(PesaLoader));
+    expect(loader.reduceMotion, isTrue);
+
+    boot.ready();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 180));
+    await tester.pump();
+    expect(completed, 1);
   });
 }
