@@ -303,7 +303,7 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
                   '$count active loans taken in the last 3 months. Consider slowing down.',
                   style: context.ts(
                     11,
-                    color: onSurface.withValues(alpha: 0.65),
+                    color: context.appColors.textMedium,
                   ),
                 ),
               ],

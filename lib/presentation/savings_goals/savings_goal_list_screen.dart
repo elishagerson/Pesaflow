@@ -281,7 +281,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
             style: context.ts(
               10,
               fontWeight: FontWeight.w700,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+              color: context.appColors.textMedium,
             ),
           ),
         ),
@@ -441,7 +441,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                         style: context.ts(
                           18,
                           fontWeight: FontWeight.w700,
-                          color: onSurface.withValues(alpha: 0.8),
+                          color: context.appColors.textMedium,
                         ),
                       ),
                     ),
@@ -735,7 +735,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                                   style: context.ts(
                                     15,
                                     fontWeight: FontWeight.w700,
-                                    color: onSurface.withValues(alpha: 0.75),
+                                    color: context.appColors.textMedium,
                                   ),
                                 ),
                               ),
@@ -896,7 +896,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                                   style: context.ts(
                                     12,
                                     fontWeight: FontWeight.w600,
-                                    color: onSurface.withValues(alpha: 0.75),
+                                    color: context.appColors.textMedium,
                                   ),
                                 ),
                               ],
@@ -978,7 +978,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                       11,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
-                      color: onSurface.withValues(alpha: 0.65),
+                      color: context.appColors.textMedium,
                     ),
                   ),
                 ],
@@ -1129,7 +1129,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                     'Funding ~${CurrencyFormatter.formatCents(totalMonthlyCommitment)} each month keeps all ${activeGoals.length} active goals on schedule.',
                     style: context.ts(
                       11,
-                      color: onSurface.withValues(alpha: 0.65),
+                      color: context.appColors.textMedium,
                     ),
                   ),
                 ),

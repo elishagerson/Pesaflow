@@ -402,8 +402,7 @@ class _SpendingHeatmapCardState extends ConsumerState<SpendingHeatmapCard> {
                                   '${DateFormat('d MMM').format(_selectedDate!)}: ${CurrencyFormatter.formatCents(_selectedAmount ?? 0)}',
                                   style: context.ts(
                                     11,
-                                    color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.7),
+                                    color: context.appColors.textMedium,
                                     fontWeight: FontWeight.w600,
                                   ),
                                   key: ValueKey(_selectedDate),
@@ -412,8 +411,7 @@ class _SpendingHeatmapCardState extends ConsumerState<SpendingHeatmapCard> {
                                   'Tap cell for details',
                                   style: context.ts(
                                     10,
-                                    color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.35),
+                                    color: context.appColors.textLow,
                                     fontStyle: FontStyle.italic,
                                   ),
                                 ),

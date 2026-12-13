@@ -207,7 +207,7 @@ class SavingsReminder extends ConsumerWidget {
                   style: context.ts(
                     13,
                     fontWeight: FontWeight.w500,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.78),
+                    color: context.appColors.textMedium,
                   ),
                 ),
               ),
