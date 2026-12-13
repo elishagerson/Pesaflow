@@ -784,9 +784,7 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                     loading: () => const SizedBox(
                                       height: 48,
                                       child: Center(
-                                        child: PesaSpinner(
-                                          size: 20,
-                                        ),
+                                        child: PesaSpinner(size: 20),
                                       ),
                                     ),
                                     error: (e, _) => ErrorState(
@@ -1489,7 +1487,8 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                             height: 20,
                                             child: PesaSpinner(
                                               size: 20,
-                                              color: context.appColors.onBgColor,
+                                              color:
+                                                  context.appColors.onBgColor,
                                             ),
                                           )
                                         : Text(

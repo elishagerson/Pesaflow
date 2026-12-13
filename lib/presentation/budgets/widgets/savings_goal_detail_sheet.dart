@@ -713,13 +713,12 @@ class _SavingsGoalDetailSheetState
                                                 key: const ValueKey('loading'),
                                                 width: 22,
                                                 height: 22,
-                                                child:
-                                                    PesaSpinner(
-                                                      size: 22,
-                                                      color: context
-                                                          .appColors
-                                                          .onBgColor,
-                                                    ),
+                                                child: PesaSpinner(
+                                                  size: 22,
+                                                  color: context
+                                                      .appColors
+                                                      .onBgColor,
+                                                ),
                                               )
                                             : Row(
                                                 key: const ValueKey('label'),

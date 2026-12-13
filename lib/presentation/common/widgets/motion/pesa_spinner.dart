@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 /// A small, rotating-ring spinner for button, field, and key waits.
@@ -91,7 +92,8 @@ class _PesaSpinnerState extends State<PesaSpinner>
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = widget.color ?? Theme.of(context).colorScheme.primary;
+    final effectiveColor =
+        widget.color ?? Theme.of(context).colorScheme.primary;
     final strokeWidth = widget.strokeWidth ?? (widget.size / 10);
 
     return SizedBox(
@@ -114,10 +116,7 @@ class _PesaSpinnerState extends State<PesaSpinner>
 }
 
 class _PesaSpinnerPainter extends CustomPainter {
-  const _PesaSpinnerPainter({
-    required this.color,
-    required this.strokeWidth,
-  });
+  const _PesaSpinnerPainter({required this.color, required this.strokeWidth});
 
   final Color color;
   final double strokeWidth;

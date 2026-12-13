@@ -727,10 +727,7 @@ Future<void> showQuickDepositSheet(
                           ? const SizedBox(
                               width: 18,
                               height: 18,
-                              child: PesaSpinner(
-                                size: 18,
-                                color: Colors.white,
-                              ),
+                              child: PesaSpinner(size: 18, color: Colors.white),
                             )
                           : Text(
                               cents > 0
