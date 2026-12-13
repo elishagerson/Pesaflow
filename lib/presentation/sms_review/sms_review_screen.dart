@@ -9,6 +9,7 @@ import 'package:pesaflow/core/utils/color_helpers.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
 import 'package:pesaflow/core/utils/scroll_helpers.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
+import 'package:pesaflow/presentation/common/widgets/motion/pesa_loader.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/data/database/daos/transaction_dao.dart';
@@ -1300,8 +1301,8 @@ class _SmsReviewScreenState extends ConsumerState<SmsReviewScreen> {
                     ],
                   );
                 },
-                loading: () => const Center(
-                  child: CircularProgressIndicator(strokeWidth: 3),
+                loading: () => Center(
+                  child: PesaLoader(size: 44),
                 ),
                 error: (err, _) => ErrorState(
                   title: 'Failed to load reviews',

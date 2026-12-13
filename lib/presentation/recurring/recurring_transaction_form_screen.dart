@@ -15,6 +15,7 @@ import 'package:pesaflow/core/utils/currency_formatter.dart';
 import 'package:pesaflow/core/utils/thousands_separator_input_formatter.dart';
 import 'package:pesaflow/core/utils/haptics.dart';
 import 'package:pesaflow/presentation/common/widgets/motion/haptic_pattern.dart';
+import 'package:pesaflow/presentation/common/widgets/motion/pesa_loader.dart';
 import 'package:pesaflow/core/utils/icon_helpers.dart';
 import 'package:pesaflow/core/utils/pesaflow_icons.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
@@ -2068,10 +2069,16 @@ class _RecurringTransactionFormScreenState
             border: Border.all(color: context.appColors.hairline, width: 1.0),
           ),
           child: _isLoadingHistory
-              ? const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(kSpacing16),
-                    child: CircularProgressIndicator.adaptive(),
+              ? Semantics(
+                  label: context.l10n.loading,
+                  child: Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(kSpacing16),
+                      child: PesaLoader(
+                        size: 44,
+                        reduceMotion: context.isReducedMotion,
+                      ),
+                    ),
                   ),
                 )
               : _paymentHistory.isEmpty

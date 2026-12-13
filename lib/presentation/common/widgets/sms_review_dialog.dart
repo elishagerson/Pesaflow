@@ -14,6 +14,8 @@ import 'package:pesaflow/domain/sms/pending_review_notifier.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 
 import 'package:pesaflow/core/utils/spacing.dart';
+import 'package:pesaflow/presentation/common/widgets/empty_state.dart';
+import 'package:pesaflow/presentation/common/widgets/motion/pesa_loader.dart';
 import 'package:pesaflow/presentation/common/widgets/undo_delete.dart';
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
 import 'package:pesaflow/presentation/common/widgets/glass_card.dart';
@@ -219,12 +221,24 @@ class _SmsReviewDialogState extends ConsumerState<SmsReviewDialog> {
                     setState(() => _searchQuery = v.toLowerCase()),
               ),
               const SizedBox(height: kSpacing8),
-              if (categories.isEmpty)
-                const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(kSpacing16),
-                    child: CircularProgressIndicator(strokeWidth: 2),
+              if (categoriesAsync.isLoading)
+                Semantics(
+                  label: context.l10n.loading,
+                  liveRegion: true,
+                  child: Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(kSpacing16),
+                      child: PesaLoader(
+                        size: 44,
+                        reduceMotion: context.isReducedMotion,
+                      ),
+                    ),
                   ),
+                )
+              else if (categories.isEmpty)
+                EmptyState(
+                  icon: PesaFlowIcons.category,
+                  title: context.l10n.noCategories,
                 )
               else
                 SizedBox(

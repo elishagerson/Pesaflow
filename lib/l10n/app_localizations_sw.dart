@@ -371,4 +371,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get loading => 'Inapakia';
+
+  @override
+  String get noCategories => 'Hakuna makundi';
 }

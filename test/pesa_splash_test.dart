@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pesaflow/core/boot/boot_controller.dart';
 import 'package:pesaflow/l10n/app_localizations.dart';
 import 'package:pesaflow/presentation/splash/pesa_splash.dart';
-import 'package:pesaflow/presentation/splash/widgets/pesa_loader.dart';
+import 'package:pesaflow/presentation/common/widgets/motion/pesa_loader.dart';
 import 'package:pesaflow/presentation/splash/widgets/pesa_mark.dart';
 
 Widget _wrap(Widget child, {bool reduced = false, double scale = 1.0}) {

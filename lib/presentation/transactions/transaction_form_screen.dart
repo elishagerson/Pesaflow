@@ -3,6 +3,7 @@ import 'package:pesaflow/presentation/common/widgets/ios_date_picker_sheet.dart'
 import 'package:pesaflow/presentation/common/widgets/tactile_spring_container.dart';
 import 'package:pesaflow/presentation/common/widgets/pesa_segmented_control.dart';
 import 'package:pesaflow/presentation/common/widgets/custom_toast.dart';
+import 'package:pesaflow/presentation/common/widgets/motion/pesa_loader.dart';
 import 'package:pesaflow/presentation/common/widgets/add_category_dialog.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -726,7 +727,15 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                   },
                 );
               },
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => Semantics(
+                label: context.l10n.loading,
+                child: Center(
+                  child: PesaLoader(
+                    size: 44,
+                    reduceMotion: context.isReducedMotion,
+                  ),
+                ),
+              ),
               error: (e, _) => Center(
                 child: ErrorState(title: 'Could not load data', message: '$e'),
               ),
@@ -928,7 +937,15 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                 // TOP HALF: Display & Context
                 Expanded(
                   child: _isLoadingExisting
-                      ? const Center(child: CircularProgressIndicator())
+                      ? Semantics(
+                          label: context.l10n.loading,
+                          child: Center(
+                            child: PesaLoader(
+                              size: 44,
+                              reduceMotion: context.isReducedMotion,
+                            ),
+                          ),
+                        )
                       : Column(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [

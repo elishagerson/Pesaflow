@@ -371,4 +371,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loading => 'Loading';
+
+  @override
+  String get noCategories => 'No categories';
 }
