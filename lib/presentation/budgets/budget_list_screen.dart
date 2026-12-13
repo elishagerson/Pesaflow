@@ -468,7 +468,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                           style: context.ts(
                             11,
                             fontWeight: FontWeight.w700,
-                            color: onSurface.withValues(alpha: 0.9),
+                            color: context.appColors.textMedium,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -532,7 +532,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                         style: context.ts(
                           11,
                           fontWeight: FontWeight.w600,
-                          color: onSurface.withValues(alpha: 0.7),
+                          color: context.appColors.textMedium,
                         ),
                       ),
                       const SizedBox(width: kSpacing2),
@@ -632,7 +632,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                     style: context.ts(
                       18,
                       fontWeight: FontWeight.w700,
-                      color: onSurface.withValues(alpha: 0.8),
+                      color: context.appColors.textMedium,
                     ),
                   ),
                   const SizedBox(height: kSpacing2),
@@ -730,7 +730,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                     style: context.ts(
                       11,
                       fontWeight: FontWeight.w600,
-                      color: onSurface.withValues(alpha: 0.65),
+                      color: context.appColors.textMedium,
                     ),
                   ),
                 ],
@@ -1294,7 +1294,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                                 style: context.ts(
                                   11,
                                   fontWeight: FontWeight.w500,
-                                  color: onSurface.withValues(alpha: 0.7),
+                                  color: context.appColors.textMedium,
                                 ),
                               ),
                               const SizedBox(width: kSpacing4),
@@ -1542,7 +1542,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                                 style: context.ts(
                                   12,
                                   fontWeight: FontWeight.w700,
-                                  color: onSurface.withValues(alpha: 0.7),
+                                  color: context.appColors.textMedium,
                                 ),
                               ),
                             ],
@@ -1910,7 +1910,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                                 style: context.ts(
                                   18,
                                   fontWeight: FontWeight.w700,
-                                  color: onSurface.withValues(alpha: 0.8),
+                                  color: context.appColors.textMedium,
                                 ),
                               ),
                             ],

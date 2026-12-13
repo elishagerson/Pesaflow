@@ -12,7 +12,6 @@ class InsightCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final color = data.color;
 
     return Semantics(
@@ -57,7 +56,7 @@ class InsightCard extends StatelessWidget {
                 data.subtitle,
                 style: context.ts(
                   13,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                  color: context.appColors.textMedium,
                 ),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
