@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pesaflow/presentation/splash/widgets/pesa_loader.dart';
+import 'package:pesaflow/presentation/common/widgets/motion/pesa_loader.dart';
 
 void main() {
   test('the three profiles have the intended silhouettes', () {
