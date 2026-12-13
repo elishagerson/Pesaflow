@@ -1698,7 +1698,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                           : FontWeight.w400,
                       color: date != null
                           ? onSurface
-                          : onSurface.withValues(alpha: 0.5),
+                          : context.appColors.textLow,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

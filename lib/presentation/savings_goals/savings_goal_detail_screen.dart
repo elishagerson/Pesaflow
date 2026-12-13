@@ -1102,8 +1102,7 @@ class _SavingsGoalDetailScreenState
                                     'of ${CurrencyFormatter.formatCents(goal.targetAmount)}',
                                     style: context.ts(
                                       13,
-                                      color: context.appColors.onBgColor
-                                          .withValues(alpha: 0.4),
+                                      color: context.appColors.textLow,
                                     ),
                                   ),
                                 ],
@@ -1261,8 +1260,7 @@ class _SavingsGoalDetailScreenState
                                     'No contributions yet. Tap Deposit to get started.',
                                     style: context.ts(
                                       13,
-                                      color: context.appColors.onBgColor
-                                          .withValues(alpha: 0.35),
+                                      color: context.appColors.textLow,
                                     ),
                                   ),
                                 ),
@@ -1550,7 +1548,7 @@ class _SavingsGoalDetailScreenState
             fontWeight: FontWeight.w600,
             color: isCustomColor
                 ? accentColor
-                : theme.colorScheme.onSurface.withValues(alpha: 0.75),
+                : context.appColors.textMedium,
           ),
         ),
       ),
@@ -1586,7 +1584,7 @@ class _GoalStatCard extends StatelessWidget {
               label,
               style: context.ts(
                 10,
-                color: context.appColors.onBgColor.withValues(alpha: 0.4),
+                color: context.appColors.textLow,
               ),
             ),
             const SizedBox(height: kSpacing4),

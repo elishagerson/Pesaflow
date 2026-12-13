@@ -554,7 +554,7 @@ class _RecurringTransactionListScreenState
                     theme,
                     '${paused.length}',
                     'Paused',
-                    onSurface.withValues(alpha: 0.6),
+                    context.appColors.textMedium,
                   ),
                 if (dueIds.isNotEmpty)
                   _statPill(

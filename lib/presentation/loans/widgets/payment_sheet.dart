@@ -365,7 +365,7 @@ class QuickAmountChip extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                   color: isActive
                       ? context.appColors.incomeColor
-                      : onSurface.withValues(alpha: 0.7),
+                      : context.appColors.textMedium,
                 ),
               ),
               const SizedBox(height: kSpacing2),
