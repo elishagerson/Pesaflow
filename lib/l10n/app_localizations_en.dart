@@ -368,4 +368,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splash_tagline => 'Every shilling, tracked';
+
+  @override
+  String get loading => 'Loading';
 }

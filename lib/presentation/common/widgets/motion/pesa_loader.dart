@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pesaflow/core/theme/launch_tokens.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 
-/// The silhouettes the PesaFlow loader morphs between.
+/// The silhouettes the PesaLoader morphs between.
 enum PesaLoaderShape { ring, burst, square }
 
 /// Radial profiles for the [PesaLoaderShape]s.
@@ -72,26 +72,38 @@ abstract final class PesaLoaderShapes {
   }
 }
 
-/// A decorative, shape-morphing loader for the PesaFlow splash.
+/// A decorative, shape-morphing loader for PesaFlow.
 ///
 /// The silhouette drifts between a ring, a burst and a rounded square while
-/// slowly rotating. Purely decorative — it carries no semantics.
+/// slowly rotating. Purely decorative — it carries no semantics; callers that
+/// need an announced loader wrap it in [Semantics] with a localized label and
+/// optionally [liveRegion].
+///
+/// The stroke width scales with [size] (4.5px at the 72px splash default,
+/// ~2.75px at 44px in-app). The default color resolves to
+/// [ThemeData.colorScheme.primary] so the loader reads on any surface; pass
+/// [LaunchTokens.mark] for the dark splash field.
+///
+/// Honor reduced motion by passing `reduceMotion: context.isReducedMotion`,
+/// or leave `reduceMotion` null so the loader follows
+/// [MediaQuery.disableAnimations].
 class PesaLoader extends StatefulWidget {
-  const PesaLoader({
-    super.key,
-    this.size = 72,
-    this.color = LaunchTokens.mark,
-    this.reduceMotion = false,
-  });
-
   /// Edge length of the loader's box, in logical pixels.
   final double size;
 
-  /// Color of the loader's stroke.
-  final Color color;
+  /// Stroke color. Defaults to [ThemeData.colorScheme.primary].
+  final Color? color;
 
-  /// When true, the loader freezes on its resting ring shape.
-  final bool reduceMotion;
+  /// When true, the loader freezes on its resting ring shape. When null
+  /// (the default), the loader follows [MediaQuery.disableAnimations].
+  final bool? reduceMotion;
+
+  const PesaLoader({
+    super.key,
+    this.size = 72,
+    this.color,
+    this.reduceMotion,
+  });
 
   @override
   State<PesaLoader> createState() => _PesaLoaderState();
@@ -101,6 +113,11 @@ class _PesaLoaderState extends State<PesaLoader>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
+  /// Whether the reduced-motion decision has already been applied. The
+  /// decision needs a BuildContext (MediaQuery), so it is deferred from
+  /// initState to didChangeDependencies.
+  bool _motionApplied = false;
+
   @override
   void initState() {
     super.initState();
@@ -108,7 +125,19 @@ class _PesaLoaderState extends State<PesaLoader>
       vsync: this,
       duration: MotionTokens.durationSplashLoaderMorph,
     );
-    if (!widget.reduceMotion) {
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_motionApplied) return;
+    _motionApplied = true;
+    final reduceMotion =
+        widget.reduceMotion ?? MediaQuery.of(context).disableAnimations;
+    if (reduceMotion) {
+      _controller.stop();
+      _controller.value = 0;
+    } else {
       _controller.repeat();
     }
   }
@@ -117,7 +146,9 @@ class _PesaLoaderState extends State<PesaLoader>
   void didUpdateWidget(covariant PesaLoader oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.reduceMotion != oldWidget.reduceMotion) {
-      if (widget.reduceMotion) {
+      final reduceMotion =
+          widget.reduceMotion ?? MediaQuery.of(context).disableAnimations;
+      if (reduceMotion) {
         _controller.stop();
         _controller.value = 0;
       } else {
@@ -134,6 +165,9 @@ class _PesaLoaderState extends State<PesaLoader>
 
   @override
   Widget build(BuildContext context) {
+    final effectiveColor = widget.color ?? Theme.of(context).colorScheme.primary;
+    final strokeWidth = widget.size * LaunchTokens.markStroke / 72;
+
     return SizedBox(
       width: widget.size,
       height: widget.size,
@@ -143,8 +177,9 @@ class _PesaLoaderState extends State<PesaLoader>
             size: Size.square(widget.size),
             painter: _PesaLoaderPainter(
               progress: _controller,
-              color: widget.color,
+              color: effectiveColor,
               edge: widget.size,
+              strokeWidth: strokeWidth,
             ),
           ),
         ),
@@ -158,11 +193,13 @@ class _PesaLoaderPainter extends CustomPainter {
     required this.progress,
     required this.color,
     required this.edge,
+    required this.strokeWidth,
   }) : super(repaint: progress);
 
   final Animation<double> progress;
   final Color color;
   final double edge;
+  final double strokeWidth;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -188,7 +225,7 @@ class _PesaLoaderPainter extends CustomPainter {
 
     final paint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = LaunchTokens.markStroke
+      ..strokeWidth = strokeWidth
       ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round
       ..color = color;
@@ -197,5 +234,5 @@ class _PesaLoaderPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PesaLoaderPainter old) =>
-      old.color != color || old.edge != edge;
+      old.color != color || old.edge != edge || old.strokeWidth != strokeWidth;
 }

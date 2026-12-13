@@ -368,4 +368,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get splash_tagline => 'Kila shilingi, inafuatiliwa';
+
+  @override
+  String get loading => 'Inapakia';
 }
