@@ -166,9 +166,9 @@ class ModernNumpad extends StatelessWidget {
                           ? SizedBox(
                               height: 24,
                               width: 24,
-                              child: CircularProgressIndicator(
+                              child: PesaSpinner(
+                                size: 24,
                                 color: theme.colorScheme.onPrimary,
-                                strokeWidth: 2,
                               ),
                             )
                           : Icon(

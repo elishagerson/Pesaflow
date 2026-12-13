@@ -1486,10 +1486,9 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                             key: const ValueKey('loading'),
                                             width: 20,
                                             height: 20,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                              color:
-                                                  context.appColors.onBgColor,
+                                            child: PesaSpinner(
+                                              size: 20,
+                                              color: context.appColors.onBgColor,
                                             ),
                                           )
                                         : Text(

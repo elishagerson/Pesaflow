@@ -487,8 +487,8 @@ void showOfflinePaymentSheet(BuildContext context, WidgetRef ref, Loan loan) {
                                     ? SizedBox(
                                         width: 20,
                                         height: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
+                                        child: PesaSpinner(
+                                          size: 20,
                                           color: theme.colorScheme.onPrimary,
                                         ),
                                       )

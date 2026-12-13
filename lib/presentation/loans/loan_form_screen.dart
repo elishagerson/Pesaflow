@@ -704,8 +704,8 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                                     key: const ValueKey('loading'),
                                     height: 20,
                                     width: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
+                                    child: PesaSpinner(
+                                      size: 20,
                                       color: theme.colorScheme.onPrimary,
                                     ),
                                   )

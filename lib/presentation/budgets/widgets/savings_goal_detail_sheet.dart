@@ -713,8 +713,8 @@ class _SavingsGoalDetailSheetState
                                                 width: 22,
                                                 height: 22,
                                                 child:
-                                                    CircularProgressIndicator(
-                                                      strokeWidth: 2.5,
+                                                    PesaSpinner(
+                                                      size: 22,
                                                       color: context
                                                           .appColors
                                                           .onBgColor,
