@@ -537,7 +537,7 @@ class _CategoryChip extends StatelessWidget {
     final theme = Theme.of(context);
     final onSurface = theme.colorScheme.onSurface;
     final bg = color ?? onSurface.withValues(alpha: 0.06);
-    final fg = textColor ?? onSurface.withValues(alpha: 0.62);
+    final fg = textColor ?? context.appColors.textMedium;
 
     return GestureDetector(
       onTap: onTap,

@@ -307,10 +307,10 @@ class _CountdownCalendarCard extends StatelessWidget {
                   bgColor = incomeColor.withValues(alpha: 0.22);
                   fontWeight = FontWeight.w700;
                 } else if (isPast) {
-                  textColor = onSurface.withValues(alpha: 0.32);
+                  textColor = context.appColors.textLow;
                   fontWeight = FontWeight.w500;
                 } else {
-                  textColor = onSurface.withValues(alpha: 0.45);
+                  textColor = context.appColors.textLow;
                   fontWeight = FontWeight.w500;
                 }
 
