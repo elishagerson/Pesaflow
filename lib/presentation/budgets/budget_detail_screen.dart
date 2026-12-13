@@ -1713,10 +1713,7 @@ class _LegendRow extends StatelessWidget {
                   const SizedBox(width: kSpacing4),
                   Text(
                     item.label,
-                    style: context.ts(
-                      10,
-                      color: context.appColors.textLow,
-                    ),
+                    style: context.ts(10, color: context.appColors.textLow),
                   ),
                 ],
               ),

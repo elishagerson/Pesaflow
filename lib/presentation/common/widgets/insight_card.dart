@@ -54,10 +54,7 @@ class InsightCard extends StatelessWidget {
               const SizedBox(height: kSpacing8),
               Text(
                 data.subtitle,
-                style: context.ts(
-                  13,
-                  color: context.appColors.textMedium,
-                ),
+                style: context.ts(13, color: context.appColors.textMedium),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
               ),
