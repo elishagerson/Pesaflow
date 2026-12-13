@@ -479,8 +479,7 @@ class _BudgetDetailScreenState extends ConsumerState<BudgetDetailScreen> {
                                       : 'overspent',
                                   style: context.ts(
                                     13,
-                                    color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.5),
+                                    color: context.appColors.textLow,
                                   ),
                                 ),
                               ],
@@ -528,8 +527,7 @@ class _BudgetDetailScreenState extends ConsumerState<BudgetDetailScreen> {
                                         'Safe to spend today',
                                         style: context.ts(
                                           12,
-                                          color: theme.colorScheme.onSurface
-                                              .withValues(alpha: 0.6),
+                                          color: context.appColors.textMedium,
                                         ),
                                       ),
                                       const SizedBox(height: kSpacing2),
@@ -558,8 +556,7 @@ class _BudgetDetailScreenState extends ConsumerState<BudgetDetailScreen> {
                                     '${status.daysLeft} days left',
                                     style: context.ts(
                                       11,
-                                      color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.4),
+                                      color: context.appColors.textLow,
                                     ),
                                   ),
                               ],
@@ -1718,8 +1715,7 @@ class _LegendRow extends StatelessWidget {
                     item.label,
                     style: context.ts(
                       10,
-                      color: Theme.of(context).colorScheme.onSurface
-                          .withValues(alpha: 0.45),
+                      color: context.appColors.textLow,
                     ),
                   ),
                 ],

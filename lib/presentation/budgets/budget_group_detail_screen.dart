@@ -170,8 +170,7 @@ class BudgetGroupDetailScreen extends ConsumerWidget {
                                   '${(group.percentage * 100).round()}% of income',
                                   style: context.ts(
                                     12,
-                                    color: context.appColors.onBgColor
-                                        .withValues(alpha: 0.5),
+                                    color: context.appColors.textLow,
                                   ),
                                 ),
                               ],
