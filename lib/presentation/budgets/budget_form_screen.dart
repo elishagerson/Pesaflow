@@ -783,8 +783,8 @@ class _BudgetFormScreenState extends ConsumerState<BudgetFormScreen> {
                                     loading: () => const SizedBox(
                                       height: 48,
                                       child: Center(
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
+                                        child: PesaSpinner(
+                                          size: 20,
                                         ),
                                       ),
                                     ),
