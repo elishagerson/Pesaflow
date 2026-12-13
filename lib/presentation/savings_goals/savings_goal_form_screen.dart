@@ -1140,8 +1140,8 @@ class _SavingsGoalFormScreenState extends ConsumerState<SavingsGoalFormScreen> {
                                     ? SizedBox(
                                         height: 20,
                                         width: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
+                                        child: PesaSpinner(
+                                          size: 20,
                                           color:
                                               ThemeData.estimateBrightnessForColor(
                                                     themeCol,

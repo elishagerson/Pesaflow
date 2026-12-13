@@ -726,8 +726,8 @@ Future<void> showQuickDepositSheet(
                           ? const SizedBox(
                               width: 18,
                               height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
+                              child: PesaSpinner(
+                                size: 18,
                                 color: Colors.white,
                               ),
                             )

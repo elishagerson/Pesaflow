@@ -2308,7 +2308,7 @@ class _RecurringTransactionFormScreenState
             },
             loading: () => const SizedBox(
               height: 48,
-              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+              child: Center(child: PesaSpinner(size: 20)),
             ),
             error: (e, _) => Text(
               'Error loading accounts: $e',
@@ -2413,7 +2413,7 @@ class _RecurringTransactionFormScreenState
             },
             loading: () => const SizedBox(
               height: 48,
-              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+              child: Center(child: PesaSpinner(size: 20)),
             ),
             error: (e, _) => Text(
               'Error loading categories: $e',
@@ -2749,8 +2749,8 @@ class _RecurringTransactionFormScreenState
                   child: SizedBox(
                     width: 22,
                     height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
+                    child: PesaSpinner(
+                      size: 22,
                       color: theme.colorScheme.onPrimary,
                     ),
                   ),
