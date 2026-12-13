@@ -149,5 +149,6 @@
   "splash_stage_preparing": "Preparing your accounts",
   "splash_stage_finishing": "Almost there",
   "splash_stage_stalled": "Starting offline",
-  "splash_tagline": "Every shilling, tracked"
+  "splash_tagline": "Every shilling, tracked",
+  "loading": "Loading"
 }
