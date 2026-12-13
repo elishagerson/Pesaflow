@@ -8,7 +8,7 @@ import 'package:pesaflow/core/theme/launch_tokens.dart';
 import 'package:pesaflow/core/theme/motion_constants.dart';
 import 'package:pesaflow/core/utils/context_extensions.dart';
 import 'package:pesaflow/core/utils/spacing.dart';
-import 'package:pesaflow/presentation/splash/widgets/pesa_loader.dart';
+import 'package:pesaflow/presentation/common/widgets/motion/pesa_loader.dart';
 import 'package:pesaflow/presentation/splash/widgets/pesa_mark.dart';
 import 'package:pesaflow/presentation/splash/widgets/splash_lockup.dart';
 
