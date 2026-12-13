@@ -301,10 +301,7 @@ class _LoanListScreenState extends ConsumerState<LoanListScreen> {
                 const SizedBox(height: kSpacing2),
                 Text(
                   '$count active loans taken in the last 3 months. Consider slowing down.',
-                  style: context.ts(
-                    11,
-                    color: context.appColors.textMedium,
-                  ),
+                  style: context.ts(11, color: context.appColors.textMedium),
                 ),
               ],
             ),

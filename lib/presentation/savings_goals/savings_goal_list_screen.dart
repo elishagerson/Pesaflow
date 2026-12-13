@@ -1127,10 +1127,7 @@ class _SavingsGoalListScreenState extends ConsumerState<SavingsGoalListScreen> {
                 Expanded(
                   child: Text(
                     'Funding ~${CurrencyFormatter.formatCents(totalMonthlyCommitment)} each month keeps all ${activeGoals.length} active goals on schedule.',
-                    style: context.ts(
-                      11,
-                      color: context.appColors.textMedium,
-                    ),
+                    style: context.ts(11, color: context.appColors.textMedium),
                   ),
                 ),
               ],

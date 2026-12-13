@@ -1546,9 +1546,7 @@ class _SavingsGoalDetailScreenState
           style: context.ts(
             11,
             fontWeight: FontWeight.w600,
-            color: isCustomColor
-                ? accentColor
-                : context.appColors.textMedium,
+            color: isCustomColor ? accentColor : context.appColors.textMedium,
           ),
         ),
       ),
@@ -1582,10 +1580,7 @@ class _GoalStatCard extends StatelessWidget {
           children: [
             Text(
               label,
-              style: context.ts(
-                10,
-                color: context.appColors.textLow,
-              ),
+              style: context.ts(10, color: context.appColors.textLow),
             ),
             const SizedBox(height: kSpacing4),
             FittedBox(
