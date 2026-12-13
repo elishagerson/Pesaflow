@@ -40,6 +40,17 @@ void main() {
     expect(xml, contains('@color/splash_background'));
   });
 
+  test('android adaptive icon background matches the brand field', () {
+    expect(
+      _read('pubspec.yaml'),
+      contains('adaptive_icon_background: "#0B1622"'),
+    );
+    expect(
+      _read('android/app/src/main/res/values/colors.xml'),
+      contains('<color name="ic_launcher_background">#0B1622</color>'),
+    );
+  });
+
   test('splash_mark is the ring-only 108dp vector at 22% white', () {
     final xml = _read('android/app/src/main/res/drawable/splash_mark.xml');
     expect(xml, contains('android:width="108dp"'));
