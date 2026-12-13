@@ -513,7 +513,7 @@ class BudgetGroupDetailScreen extends ConsumerWidget {
           Expanded(
             child: Text(
               '${CurrencyFormatter.formatCents(unallocated)} unallocated in this group',
-              style: context.ts(12, color: onSurface.withValues(alpha: 0.7)),
+              style: context.ts(12, color: context.appColors.textMedium),
             ),
           ),
         ],

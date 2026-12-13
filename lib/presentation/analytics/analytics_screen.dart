@@ -715,8 +715,7 @@ class _TopSpendingCategoriesCard extends ConsumerWidget {
                                     style: context.ts(
                                       8,
                                       fontWeight: FontWeight.w700,
-                                      color: theme.colorScheme.onSurface
-                                          .withValues(alpha: 0.4),
+                                      color: context.appColors.textLow,
                                       letterSpacing: 1.0,
                                     ),
                                   ),
@@ -886,7 +885,7 @@ class _TrendsTab extends ConsumerWidget {
             12,
             color: isSelected
                 ? theme.colorScheme.onPrimary
-                : theme.colorScheme.onSurface.withValues(alpha: 0.62),
+                : context.appColors.textMedium,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
           ),
         ),
