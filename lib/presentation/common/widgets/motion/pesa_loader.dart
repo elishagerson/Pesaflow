@@ -98,12 +98,7 @@ class PesaLoader extends StatefulWidget {
   /// (the default), the loader follows [MediaQuery.disableAnimations].
   final bool? reduceMotion;
 
-  const PesaLoader({
-    super.key,
-    this.size = 72,
-    this.color,
-    this.reduceMotion,
-  });
+  const PesaLoader({super.key, this.size = 72, this.color, this.reduceMotion});
 
   @override
   State<PesaLoader> createState() => _PesaLoaderState();
@@ -165,7 +160,8 @@ class _PesaLoaderState extends State<PesaLoader>
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = widget.color ?? Theme.of(context).colorScheme.primary;
+    final effectiveColor =
+        widget.color ?? Theme.of(context).colorScheme.primary;
     final strokeWidth = widget.size * LaunchTokens.markStroke / 72;
 
     return SizedBox(

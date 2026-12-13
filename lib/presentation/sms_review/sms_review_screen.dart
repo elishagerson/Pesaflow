@@ -1301,9 +1301,7 @@ class _SmsReviewScreenState extends ConsumerState<SmsReviewScreen> {
                     ],
                   );
                 },
-                loading: () => Center(
-                  child: PesaLoader(size: 44),
-                ),
+                loading: () => Center(child: PesaLoader(size: 44)),
                 error: (err, _) => ErrorState(
                   title: 'Failed to load reviews',
                   message: err.toString(),
