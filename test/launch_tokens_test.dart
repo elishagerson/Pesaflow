@@ -34,15 +34,18 @@ void main() {
       MotionTokens.durationSplashHandoff,
       const Duration(milliseconds: 220),
     );
-    expect(MotionTokens.durationSplashSpin, const Duration(milliseconds: 340));
+    expect(
+      MotionTokens.durationSplashTrace,
+      const Duration(milliseconds: 560),
+    );
+    expect(
+      MotionTokens.durationSplashSlash,
+      const Duration(milliseconds: 200),
+    );
     expect(MotionTokens.durationSplashBloom, const Duration(milliseconds: 400));
     expect(
       MotionTokens.durationSplashLockup,
       const Duration(milliseconds: 300),
-    );
-    expect(
-      MotionTokens.durationSplashSpecular,
-      const Duration(milliseconds: 180),
     );
     expect(
       MotionTokens.durationSplashLoaderMorph,
@@ -52,6 +55,6 @@ void main() {
       MotionTokens.durationSplashLoaderResolve,
       const Duration(milliseconds: 180),
     );
-    expect(MotionTokens.curveSplashSpin, Curves.easeOutCubic);
+    expect(MotionTokens.curveSplashTrace, Curves.easeOutCubic);
   });
 }
