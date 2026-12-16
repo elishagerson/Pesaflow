@@ -12,7 +12,6 @@ void main() {
           body: SplashLockup(
             wordmarkOpacity: 1,
             taglineOpacity: 1,
-            specularProgress: 0,
             tagline: 'EVERY SHILLING, TRACKED',
           ),
         ),
@@ -36,7 +35,6 @@ void main() {
           body: SplashLockup(
             wordmarkOpacity: 1,
             taglineOpacity: 1,
-            specularProgress: 0,
             tagline: 'EVERY SHILLING, TRACKED',
             stageLabel: 'Opening your ledger',
           ),
@@ -64,7 +62,6 @@ void main() {
                 child: SplashLockup(
                   wordmarkOpacity: 1,
                   taglineOpacity: 1,
-                  specularProgress: 0.5,
                   tagline: 'EVERY SHILLING, TRACKED',
                   stageLabel: label,
                 ),
@@ -86,18 +83,6 @@ void main() {
     expect(size.height, lessThanOrEqualTo(28.0));
   });
 
-  test('specular sweep overlays with a narrow transparent-edged band', () {
-    final gradient = SplashLockup.specularGradient(0.5);
-
-    expect(gradient.colors.first, Colors.transparent);
-    expect(gradient.colors.last, Colors.transparent);
-    expect(gradient.colors[1], Colors.white.withValues(alpha: 0.9));
-
-    final begin = gradient.begin as Alignment;
-    final end = gradient.end as Alignment;
-    expect(end.x - begin.x, closeTo(0.3, 1e-9));
-  });
-
   testWidgets('handles 1.3x text without overflow', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -107,7 +92,6 @@ void main() {
             body: SplashLockup(
               wordmarkOpacity: 1,
               taglineOpacity: 1,
-              specularProgress: 0.5,
               tagline: 'EVERY SHILLING, TRACKED',
             ),
           ),
