@@ -11,7 +11,6 @@ void main() {
       expect(l.splash_stage_preparing, isNotEmpty);
       expect(l.splash_stage_finishing, isNotEmpty);
       expect(l.splash_stage_stalled, isNotEmpty);
-      expect(l.splash_tagline, isNotEmpty);
     }
   });
 }

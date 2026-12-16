@@ -15,11 +15,11 @@ String _contentStream(String pdf) {
 }
 
 void main() {
-  test('iOS launch screen uses the navy field and SplashMark', () {
+  test('iOS launch screen uses the slate field and SplashMark', () {
     final xml = _read('ios/Runner/Base.lproj/LaunchScreen.storyboard');
-    expect(xml, contains('red="0.0431372549"'));
-    expect(xml, contains('green="0.0862745098"'));
-    expect(xml, contains('blue="0.1333333333"'));
+    expect(xml, contains('red="0.0666666667"'));
+    expect(xml, contains('green="0.0784313725"'));
+    expect(xml, contains('blue="0.1019607843"'));
     expect(xml, contains('image="SplashMark"'));
     expect(xml, contains('preserves-vector-representation="YES"'));
     expect(xml, isNot(contains('image="LaunchImage"')));

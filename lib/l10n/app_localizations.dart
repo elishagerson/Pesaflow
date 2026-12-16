@@ -782,12 +782,6 @@ abstract class AppLocalizations {
   /// **'Starting offline'**
   String get splash_stage_stalled;
 
-  /// No description provided for @splash_tagline.
-  ///
-  /// In en, this message translates to:
-  /// **'Every shilling, tracked'**
-  String get splash_tagline;
-
   /// No description provided for @loading.
   ///
   /// In en, this message translates to:

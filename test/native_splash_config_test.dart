@@ -6,14 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 String _read(String path) => File(path).readAsStringSync();
 
 void main() {
-  test('android launch field is brand navy in both themes', () {
+  test('android launch field is the slate surface in both themes', () {
     expect(
       _read('android/app/src/main/res/values/colors.xml'),
-      contains('#0B1622'),
+      contains('#11141A'),
     );
     expect(
       _read('android/app/src/main/res/values-night/colors.xml'),
-      contains('#0B1622'),
+      contains('#11141A'),
     );
   });
 
@@ -43,11 +43,11 @@ void main() {
   test('android adaptive icon background matches the brand field', () {
     expect(
       _read('pubspec.yaml'),
-      contains('adaptive_icon_background: "#0B1622"'),
+      contains('adaptive_icon_background: "#11141A"'),
     );
     expect(
       _read('android/app/src/main/res/values/colors.xml'),
-      contains('<color name="ic_launcher_background">#0B1622</color>'),
+      contains('<color name="ic_launcher_background">#11141A</color>'),
     );
   });
 

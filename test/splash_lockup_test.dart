@@ -1,86 +1,66 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pesaflow/core/theme/launch_tokens.dart';
 import 'package:pesaflow/presentation/splash/widgets/splash_lockup.dart';
 
 void main() {
-  testWidgets('renders the icon lockup with cyan pesa and white flow', (
+  testWidgets('renders the wordmark in the two slate brand tones', (
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: SplashLockup(
-            wordmarkOpacity: 1,
-            taglineOpacity: 1,
-            tagline: 'EVERY SHILLING, TRACKED',
-          ),
-        ),
-      ),
+      const MaterialApp(home: Scaffold(body: SplashLockup(wordmarkOpacity: 1))),
     );
 
     final text = tester.widget<Text>(find.byKey(const Key('splash_wordmark')));
     final span = text.textSpan! as TextSpan;
     expect(span.children, hasLength(2));
-    expect((span.children![0] as TextSpan).text, 'pesa');
-    expect((span.children![1] as TextSpan).text, 'flow');
-    expect(find.byKey(const Key('splash_tagline')), findsOneWidget);
+    final pesa = span.children![0] as TextSpan;
+    final flow = span.children![1] as TextSpan;
+    expect(pesa.text, 'pesa');
+    expect(flow.text, 'flow');
+    expect(pesa.style!.color, LaunchTokens.light);
+    expect(flow.style!.color, LaunchTokens.mark);
   });
 
-  testWidgets('stage label replaces the tagline without layout shift', (
-    tester,
-  ) async {
+  testWidgets('nothing sits beneath the wordmark', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: SplashLockup(
-            wordmarkOpacity: 1,
-            taglineOpacity: 1,
-            tagline: 'EVERY SHILLING, TRACKED',
-            stageLabel: 'Opening your ledger',
-          ),
-        ),
-      ),
+      const MaterialApp(home: Scaffold(body: SplashLockup(wordmarkOpacity: 1))),
     );
 
-    expect(find.byKey(const Key('splash_tagline')), findsNothing);
-    expect(find.text('Opening your ledger'), findsOneWidget);
+    // The lockup is the wordmark and nothing else: no tagline, no stage label.
+    expect(find.byType(Text), findsOneWidget);
   });
 
-  testWidgets('long stage labels wrap to two lines at 1.3x without clipping', (
-    tester,
-  ) async {
-    const label =
-        'Preparing your accounts, budgets, and savings goals for the month';
+  testWidgets('rises eight pixels as it fades in', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
-          child: const Scaffold(
-            body: Center(
-              child: SizedBox(
-                width: 320,
-                child: SplashLockup(
-                  wordmarkOpacity: 1,
-                  taglineOpacity: 1,
-                  tagline: 'EVERY SHILLING, TRACKED',
-                  stageLabel: label,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+      const MaterialApp(home: Scaffold(body: SplashLockup(wordmarkOpacity: 0))),
     );
+    final hidden = tester
+        .widget<Transform>(
+          find.ancestor(
+            of: find.byKey(const Key('splash_wordmark')),
+            matching: find.byType(Transform),
+          ),
+        )
+        .transform
+        .getTranslation()
+        .y;
+    expect(hidden, closeTo(8, 1e-6));
 
-    expect(tester.takeException(), isNull);
-
-    final stage = tester.widget<Text>(find.byKey(const Key('splash_stage')));
-    expect(stage.maxLines, 2);
-    expect(stage.overflow, TextOverflow.ellipsis);
-
-    final size = tester.getSize(find.byKey(const Key('splash_stage')));
-    expect(size.height, greaterThan(13.0));
-    expect(size.height, lessThanOrEqualTo(28.0));
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: SplashLockup(wordmarkOpacity: 1))),
+    );
+    final shown = tester
+        .widget<Transform>(
+          find.ancestor(
+            of: find.byKey(const Key('splash_wordmark')),
+            matching: find.byType(Transform),
+          ),
+        )
+        .transform
+        .getTranslation()
+        .y;
+    expect(shown, closeTo(0, 1e-6));
   });
 
   testWidgets('handles 1.3x text without overflow', (tester) async {
@@ -88,13 +68,7 @@ void main() {
       MaterialApp(
         home: MediaQuery(
           data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
-          child: const Scaffold(
-            body: SplashLockup(
-              wordmarkOpacity: 1,
-              taglineOpacity: 1,
-              tagline: 'EVERY SHILLING, TRACKED',
-            ),
-          ),
+          child: const Scaffold(body: SplashLockup(wordmarkOpacity: 1)),
         ),
       ),
     );

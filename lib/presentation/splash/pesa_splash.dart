@@ -113,8 +113,8 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
 
   void _onBootChanged() {
     if (!mounted) return;
-    // The stage label lives behind the splash's single live region, so a
-    // stage change must rebuild the lockup even when the loader is already up.
+    // The stage lives behind the splash's single live region, so a stage change
+    // must rebuild the frame even when the loader is already up.
     if (_showLoader && !_done) setState(() {});
     _evaluate();
   }
@@ -219,7 +219,6 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
         );
         final bloom = _bloomAt(t);
         final wordIn = MotionTokens.curveEntrance.transform(_seg(t, 780, 1040));
-        final tagline = _seg(t, 980, 1160);
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.light.copyWith(
@@ -269,12 +268,6 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
                             const SizedBox(height: kSpacing20),
                             SplashLockup(
                               wordmarkOpacity: _showLoader ? 0.6 : wordIn,
-                              taglineOpacity: tagline,
-                              tagline: context.l10n.splash_tagline
-                                  .toUpperCase(),
-                              stageLabel: _showLoader
-                                  ? _stageLabel(context)
-                                  : null,
                             ),
                           ],
                         ),

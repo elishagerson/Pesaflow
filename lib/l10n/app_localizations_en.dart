@@ -367,9 +367,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splash_stage_stalled => 'Starting offline';
 
   @override
-  String get splash_tagline => 'Every shilling, tracked';
-
-  @override
   String get loading => 'Loading';
 
   @override

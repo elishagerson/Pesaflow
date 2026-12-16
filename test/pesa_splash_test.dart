@@ -39,6 +39,7 @@ void main() {
   testWidgets('slow boot shows the loader then resolves when ready', (
     tester,
   ) async {
+    final handle = tester.ensureSemantics();
     final boot = BootController();
     var completed = 0;
     await tester.pumpWidget(
@@ -48,16 +49,20 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1200));
     await tester.pump();
     expect(find.byType(PesaLoader), findsOneWidget);
-    expect(find.text('Opening your ledger'), findsOneWidget);
+    // The stage is announced, never printed.
+    expect(find.bySemanticsLabel('Opening your ledger'), findsOneWidget);
+    expect(find.text('Opening your ledger'), findsNothing);
 
     boot.ready();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 180));
     await tester.pump();
     expect(completed, 1);
+    handle.dispose();
   });
 
   testWidgets('watchdog stall hands off after 500ms', (tester) async {
+    final handle = tester.ensureSemantics();
     final boot = BootController();
     var completed = 0;
     await tester.pumpWidget(
@@ -67,10 +72,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1200));
     boot.stall();
     await tester.pump();
-    expect(find.text('Starting offline'), findsOneWidget);
+    expect(find.bySemanticsLabel('Starting offline'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump();
     expect(completed, 1);
+    handle.dispose();
   });
 
   testWidgets('late ready after stall does not shorten the stalled handoff', (
