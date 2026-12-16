@@ -75,12 +75,19 @@ class ProviderMatcher {
       final upperBody = body.toUpperCase();
 
       // Bank-specific keywords are already transaction indicators — safe to route.
+      // The care number and the "Teleza Kidigitali na Mshiko Fasta" sign-off are
+      // unique to NMB, and are the only NMB markers in card and airtime alerts
+      // (which never say "NMB" or "akaunti inayoishia").
       if (upperBody.contains('NMB KARIBU') ||
           upperBody.contains('NMB:') ||
           upperBody.contains('KIMETUMWA') ||
           upperBody.contains('KIMEWEKWA') ||
           upperBody.contains('TUMEKUTOA') ||
-          upperBody.contains('AKAUNTI INAYOISHIA')) {
+          upperBody.contains('AKAUNTI INAYOISHIA') ||
+          upperBody.contains('0800002002') ||
+          upperBody.contains('MSHIKOFASTA') ||
+          upperBody.contains('MSHIKO FASTA') ||
+          upperBody.contains('TELEZA KIDI')) {
         return 'NMB_Bank';
       }
       if (upperBody.contains('CRDB:')) {

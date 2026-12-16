@@ -223,6 +223,57 @@ class NmbBankParser implements SmsParser {
         );
       }
 
+      // 3d. Card purchase — "umelipa ... kwa kadi inayoishia 9444 kwa <merchant>"
+      // "Ndugu ELISHA GERSON NDUNDULU, umelipa TZS 30,000.00 kwa kadi inayoishia 9444 kwa NJOMBE FILLING STATION NJOMBE TZ, tarehe 15-DEC-2026 20:12:01. Kumb:101PPRD2634900ZO. Maulizo:0800002002"
+      match = RegExp(
+        r'umelipa\s+(?:TSH|TZS)\s*([\d,]+(?:\.\d+)?)\s+kwa\s+kadi\s+inayoishia\s+\d+\s+kwa\s+(.+?)(?:,\s*tarehe|\s+tarehe|\.\s*Kumb|\.$|$)',
+        caseSensitive: false,
+      ).firstMatch(text);
+      if (match != null) {
+        final amt = parseAmount(match.group(1) ?? '');
+        if (amt <= 0) return null;
+        final merchant = (match.group(2) ?? '').trim();
+        final ref = _extractReference(text);
+        final bal = _extractBalance(text);
+
+        return SmsParsed(
+          amount: amt,
+          type: 'expense',
+          senderOrRecipient: merchant,
+          reference: ref,
+          provider: 'NMB_Bank',
+          balanceAfter: bal,
+          timestamp: timestamp,
+          rawSmsBody: text,
+          feeAmount: _extractFee(text),
+        );
+      }
+
+      // 3e. Airtime purchase (English) — "purchased airtime of TZS 1,000 to <phone>"
+      // "Ref: 610TPUP2635000Gd. You have successfully purchased airtime of TZS 1,000 to 255675259341. Date: 16-12-2026 09:57:40. Teleza kidigatali na MshikoFasta"
+      match = RegExp(
+        r'purchased\s+airtime\s+of\s+(?:TSH|TZS)\s*([\d,]+(?:\.\d+)?)\s+to\s+(\+?\d{9,13})',
+        caseSensitive: false,
+      ).firstMatch(text);
+      if (match != null) {
+        final amt = parseAmount(match.group(1) ?? '');
+        if (amt <= 0) return null;
+        final recipient = (match.group(2) ?? '').trim();
+        final ref = _extractReference(text);
+        final bal = _extractBalance(text);
+
+        return SmsParsed(
+          amount: amt,
+          type: 'airtime',
+          senderOrRecipient: recipient,
+          reference: ref,
+          provider: 'NMB_Bank',
+          balanceAfter: bal,
+          timestamp: timestamp,
+          rawSmsBody: text,
+        );
+      }
+
       // ── Fallback: old format patterns (may still be used by some NMB channels) ──
 
       // 4. Old Debit — "Tumekutoa"

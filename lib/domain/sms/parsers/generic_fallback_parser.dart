@@ -111,6 +111,8 @@ class GenericFallbackParser implements SmsParser {
       'umetuma',
       'sent',
       'paid',
+      'umelipa',
+      'malipo',
       'payment to',
       'payment successful',
       'deducted',
@@ -118,6 +120,7 @@ class GenericFallbackParser implements SmsParser {
       'withdrawal',
       'withdraw',
       'airtime',
+      'kadi',
       'tumekutoa',
     ];
 
@@ -146,7 +149,7 @@ class GenericFallbackParser implements SmsParser {
   static String? _extractAnyReference(String text) {
     // Pattern 1: Explicit labelled reference (English + Swahili)
     final labelledRegex = RegExp(
-      r'(?:Rej|Ref|TxnID|TxnId|Transaction|Kumbukumbu|Marejeleo|Rejeleo|Namba)[:\s]+([A-Za-z0-9]+)',
+      r'(?:Rej|Ref|TxnID|TxnId|Transaction|Kumbukumbu|Kumb|Marejeleo|Rejeleo|Namba)[:\s]+([A-Za-z0-9]+)',
       caseSensitive: false,
     );
     final labelledMatch = labelledRegex.firstMatch(text);

@@ -977,6 +977,35 @@ final List<SmsCorpusEntry> smsCorpus = [
     ),
   ),
 
+  // Card purchase: "umelipa ... kwa kadi inayoishia". No "NMB" marker in the
+  // body, no account clause — only the NMB care number identifies the sender.
+  SmsCorpusEntry(
+    label: 'nmb_card_purchase_numeric_sender',
+    sender: '15200',
+    body: 'Ndugu ELISHA GERSON NDUNDULU, umelipa TZS 30,000.00 kwa kadi inayoishia 9444 kwa NJOMBE FILLING STATION NJOMBE TZ, tarehe 15-DEC-2026 20:12:01. Kumb:101PPRD2634900ZO. Maulizo:0800002002',
+    timestamp: DateTime(2026, 12, 15, 20, 12, 1),
+    expect: SmsExpectation(
+      amount: 3000000,
+      type: 'expense',
+      senderOrRecipient: 'NJOMBE FILLING STATION NJOMBE TZ',
+      reference: 'NMB-101PPRD2634900ZO',
+    ),
+  ),
+
+  // English airtime purchase. Fully English except the "MshikoFasta" sign-off.
+  SmsCorpusEntry(
+    label: 'nmb_airtime_purchase_numeric_sender',
+    sender: '15200',
+    body: 'Ref: 610TPUP2635000Gd. You have successfully purchased airtime of TZS 1,000 to 255675259341. Date: 16-12-2026 09:57:40. Teleza kidigatali na MshikoFasta',
+    timestamp: DateTime(2026, 12, 16, 9, 57, 40),
+    expect: SmsExpectation(
+      amount: 100000,
+      type: 'airtime',
+      senderOrRecipient: '255675259341',
+      reference: 'NMB-610TPUP2635000Gd',
+    ),
+  ),
+
   // Real-world NMB templates (provided by user, June 2026)
   SmsCorpusEntry(
     label: 'nmb_debit_kimetumwa',

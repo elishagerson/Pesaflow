@@ -55,6 +55,31 @@ void main() {
       expect(ProviderMatcher.matchProvider('SelcomPesa'), 'SelcomPesa_TZ');
     });
 
+    test(
+      'body-fallback: NMB card alert from a numeric shortcode routes to NMB',
+      () {
+        // "kadi inayoishia" (card ending) and the NMB care number identify the
+        // sender; the message never says "NMB" or "akaunti inayoishia".
+        final result = ProviderMatcher.matchProvider(
+          '15200',
+          body: 'Ndugu ELISHA GERSON NDUNDULU, umelipa TZS 30,000.00 kwa kadi inayoishia 9444 kwa NJOMBE FILLING STATION NJOMBE TZ, tarehe 15-DEC-2026 20:12:01. Kumb:101PPRD2634900ZO. Maulizo:0800002002',
+        );
+        expect(result, 'NMB_Bank');
+      },
+    );
+
+    test(
+      'body-fallback: NMB airtime alert from a numeric shortcode routes to NMB',
+      () {
+        // Fully English, no NMB marker except the "MshikoFasta" sign-off.
+        final result = ProviderMatcher.matchProvider(
+          '15200',
+          body: 'Ref: 610TPUP2635000Gd. You have successfully purchased airtime of TZS 1,000 to 255675259341. Date: 16-12-2026 09:57:40. Teleza kidigatali na MshikoFasta',
+        );
+        expect(result, 'NMB_Bank');
+      },
+    );
+
     test('body-fallback cross-provider: Tigo SMS mentioning M-Pesa recipient routes to Tigo', () {
       // A Tigo SMS sent from a numeric shortcode, body mentions "M-Pesa" as
       // the recipient — should NOT route to M-Pesa_TZ.
@@ -826,6 +851,32 @@ void main() {
       expect(result.balanceAfter, 124900000);
     });
 
+    test('parses card purchase (umelipa kwa kadi)', () {
+      const sms =
+          'Ndugu ELISHA GERSON NDUNDULU, umelipa TZS 30,000.00 kwa kadi inayoishia 9444 kwa NJOMBE FILLING STATION NJOMBE TZ, tarehe 15-DEC-2026 20:12:01. Kumb:101PPRD2634900ZO. Maulizo:0800002002';
+      final result = parser.parse(sms, now);
+
+      expect(result, isNotNull);
+      expect(result!.type, 'expense');
+      expect(result.amount, 3000000);
+      expect(result.senderOrRecipient, 'NJOMBE FILLING STATION NJOMBE TZ');
+      expect(result.reference, 'NMB-101PPRD2634900ZO');
+      expect(result.provider, 'NMB_Bank');
+    });
+
+    test('parses English airtime purchase', () {
+      const sms =
+          'Ref: 610TPUP2635000Gd. You have successfully purchased airtime of TZS 1,000 to 255675259341. Date: 16-12-2026 09:57:40. Teleza kidigatali na MshikoFasta';
+      final result = parser.parse(sms, now);
+
+      expect(result, isNotNull);
+      expect(result!.type, 'airtime');
+      expect(result.amount, 100000);
+      expect(result.senderOrRecipient, '255675259341');
+      expect(result.reference, 'NMB-610TPUP2635000Gd');
+      expect(result.provider, 'NMB_Bank');
+    });
+
     test('parses credit (umepokea kutoka kwa variant)', () {
       const sms =
           'Ndugu ELISHA GERSON NDUNDULU, umepokea TZS 5,000,000.00 kwenye akaunti inayoishia 1222 kutoka kwa ALEX SAMWEL MAPUNDA, 27-AUG-2026 17:29:15. Kumb: 610FTIT262391237. NMB Karibu Yako.';
@@ -1074,6 +1125,21 @@ void main() {
             .parse(promoWithLink, now),
         isNull,
       );
+    });
+
+    test('generic fallback handles a card purchase with a Kumb: reference', () {
+      // Neither "umelipa" nor the short "Kumb:" label was recognised before:
+      // the type lookup found no keyword and the reference lookup only knew
+      // "Kumbukumbu", so the message was rejected twice over.
+      const sms =
+          'Umelipa TZS 30,000.00 kwa kadi inayoishia 9444 kwa NJOMBE FILLING STATION, tarehe 15-DEC-2026. Kumb:101PPRD2634900ZO';
+      final result = const GenericFallbackParser(provider: 'NMB_Bank')
+          .parse(sms, now);
+
+      expect(result, isNotNull);
+      expect(result!.type, 'expense');
+      expect(result.amount, 3000000);
+      expect(result.reference, '101PPRD2634900ZO');
     });
 
     test('M-Pesa parser handles large amounts correctly', () {
