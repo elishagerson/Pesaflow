@@ -170,7 +170,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the final mark frame lands at rotation zero', (tester) async {
+  testWidgets('the final mark frame lands on the complete mark', (
+    tester,
+  ) async {
     final boot = BootController()..ready();
     await tester.pumpWidget(
       _wrap(PesaSplash(bootController: boot, onComplete: () {})),
@@ -178,11 +180,25 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1200));
 
     final mark = tester.widget<PesaMark>(find.byType(PesaMark));
-    expect(mark.rotation, closeTo(0, 1e-6));
-    expect(mark.sweepOpacity, 0);
+    expect(mark.ringDraw, 1);
+    expect(mark.slashProgress, 1);
+    expect(mark.scale, closeTo(1, 1e-6));
   });
 
-  testWidgets('reduced motion renders the mark without rotation', (
+  testWidgets('the ring is still being inked mid-beat', (tester) async {
+    final boot = BootController()..ready();
+    await tester.pumpWidget(
+      _wrap(PesaSplash(bootController: boot, onComplete: () {})),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+
+    final mark = tester.widget<PesaMark>(find.byType(PesaMark));
+    expect(mark.ringDraw, greaterThan(0));
+    expect(mark.ringDraw, lessThan(1));
+    expect(mark.slashProgress, 0);
+  });
+
+  testWidgets('reduced motion renders the complete mark at rest', (
     tester,
   ) async {
     final boot = BootController()..ready();
@@ -191,8 +207,9 @@ void main() {
     );
 
     final mark = tester.widget<PesaMark>(find.byType(PesaMark));
-    expect(mark.rotation, 0);
-    expect(mark.sweepOpacity, 0);
+    expect(mark.ringDraw, 1);
+    expect(mark.slashProgress, 1);
+    expect(mark.scale, 1);
   });
 
   testWidgets('reduced motion slow boot shows a static loader and hands off', (
