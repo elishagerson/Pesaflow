@@ -34,14 +34,8 @@ void main() {
       MotionTokens.durationSplashHandoff,
       const Duration(milliseconds: 220),
     );
-    expect(
-      MotionTokens.durationSplashTrace,
-      const Duration(milliseconds: 560),
-    );
-    expect(
-      MotionTokens.durationSplashSlash,
-      const Duration(milliseconds: 200),
-    );
+    expect(MotionTokens.durationSplashTrace, const Duration(milliseconds: 560));
+    expect(MotionTokens.durationSplashSlash, const Duration(milliseconds: 200));
     expect(MotionTokens.durationSplashBloom, const Duration(milliseconds: 400));
     expect(
       MotionTokens.durationSplashLockup,

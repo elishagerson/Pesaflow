@@ -209,10 +209,14 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
 
         // One traced revolution: the ring inks from 12 o'clock, clockwise,
         // and the mark settles from 0.97 to its true size over the same beat.
-        final trace = MotionTokens.curveSplashTrace.transform(_seg(t, 140, 700));
+        final trace = MotionTokens.curveSplashTrace.transform(
+          _seg(t, 140, 700),
+        );
         final scale = 0.97 + 0.03 * trace;
         // The slash follows the closed ring with one stroke of its own.
-        final slash = MotionTokens.curveSplashTrace.transform(_seg(t, 620, 820));
+        final slash = MotionTokens.curveSplashTrace.transform(
+          _seg(t, 620, 820),
+        );
         final bloom = _bloomAt(t);
         final wordIn = MotionTokens.curveEntrance.transform(_seg(t, 780, 1040));
         final tagline = _seg(t, 980, 1160);
