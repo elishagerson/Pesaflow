@@ -13,7 +13,6 @@ class SplashLockup extends StatelessWidget {
     super.key,
     required this.wordmarkOpacity,
     required this.taglineOpacity,
-    required this.specularProgress,
     required this.tagline,
     this.stageLabel,
   });
@@ -24,9 +23,6 @@ class SplashLockup extends StatelessWidget {
   /// Opacity of the tagline/stage slot, driven by the splash timeline.
   final double taglineOpacity;
 
-  /// Progress of the specular sweep across the wordmark, 0..1.
-  final double specularProgress;
-
   /// The tagline shown while no stage is in flight.
   final String tagline;
 
@@ -36,17 +32,23 @@ class SplashLockup extends StatelessWidget {
   /// Height reserved for the tagline/stage line, in logical pixels.
   static const double _slotHeight = 28;
 
+  /// How far the wordmark rises as it fades in, in logical pixels.
+  static const double _riseDistance = 8;
+
   @override
   Widget build(BuildContext context) {
     final stage = stageLabel;
+    final wordmark = wordmarkOpacity.clamp(0.0, 1.0);
 
     return ExcludeSemantics(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Opacity(
-            opacity: wordmarkOpacity.clamp(0.0, 1.0),
-            child: _buildWordmark(),
+          // The wordmark rises into place with its fade, so the entrance is a
+          // single gesture rather than a fade plus a separate highlight.
+          Transform.translate(
+            offset: Offset(0, _riseDistance * (1 - wordmark)),
+            child: Opacity(opacity: wordmark, child: _buildWordmark()),
           ),
           SizedBox(
             height: _slotHeight,
@@ -64,29 +66,9 @@ class SplashLockup extends StatelessWidget {
     );
   }
 
-  /// The specular band for [sweep] in 0..1.
-  ///
-  /// Both ends are transparent so the [ShaderMask] overlays the wordmark's
-  /// brand colours instead of repainting them; only the narrow white band
-  /// lightens the glyphs as it passes.
-  @visibleForTesting
-  static LinearGradient specularGradient(double sweep) {
-    final center = -1.0 + 2.0 * sweep.clamp(0.0, 1.0);
-    return LinearGradient(
-      begin: Alignment(center - 0.15, 0),
-      end: Alignment(center + 0.15, 0),
-      colors: [
-        Colors.transparent,
-        Colors.white.withValues(alpha: 0.9),
-        Colors.transparent,
-      ],
-      stops: const [0.0, 0.5, 1.0],
-    );
-  }
-
   Widget _buildWordmark() {
-    final wordmark = Text.rich(
-      const TextSpan(
+    return const Text.rich(
+      TextSpan(
         style: TextStyle(
           fontFamily: AppTheme.fontText,
           fontSize: 34,
@@ -105,16 +87,7 @@ class SplashLockup extends StatelessWidget {
           ),
         ],
       ),
-      key: const Key('splash_wordmark'),
-    );
-
-    final sweep = specularProgress.clamp(0.0, 1.0);
-    if (sweep <= 0 || sweep >= 1) return wordmark;
-
-    return ShaderMask(
-      blendMode: BlendMode.srcATop,
-      shaderCallback: (bounds) => specularGradient(sweep).createShader(bounds),
-      child: wordmark,
+      key: Key('splash_wordmark'),
     );
   }
 }

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -14,11 +13,14 @@ import 'package:pesaflow/presentation/splash/widgets/splash_lockup.dart';
 
 /// The cold-start moment, coupled to [BootController].
 ///
-/// A single 1200ms brand beat draws and settles the mark, blooms the field,
-/// locks in the wordmark and sweeps its specular highlight. At the end of the
-/// beat the splash hands over to boot: a ready app completes immediately, a
-/// slow boot shows the morphing loader with the current stage, and a watchdog
-/// stall holds for 500ms before handing off offline.
+/// A single 1200ms brand beat draws the mark: the ring inks once, clockwise
+/// from 12 o'clock (140–700ms), the slash follows as one stroke (620–820ms)
+/// and the light gathers behind it, then the wordmark rises into place
+/// (780–1040ms). Each element moves once; nothing reverses, bounces or
+/// shimmers. At the end of the beat the splash hands over to boot: a ready app
+/// completes immediately, a slow boot shows the morphing loader with the
+/// current stage, and a watchdog stall holds for 500ms before handing off
+/// offline.
 ///
 /// Reduced motion collapses the beat to a static lockup, skips haptics and
 /// completes after a 500ms hold. The splash owns the live-region semantics for
@@ -40,11 +42,6 @@ class PesaSplash extends StatefulWidget {
 class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
   static const double _timelineMs = 1200;
   static const double _hapticAtMs = 820;
-
-  static final TweenSequence<double> _bloomSequence = TweenSequence<double>([
-    TweenSequenceItem(tween: Tween(begin: 0.0, end: 0.50), weight: 1),
-    TweenSequenceItem(tween: Tween(begin: 0.50, end: 0.15), weight: 1),
-  ]);
 
   late final AnimationController _intro;
 
@@ -190,13 +187,17 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
     }
   }
 
-  /// The bloom: `TweenSequence` 0 → 0.50 (220–420ms) → 0.15 (420–620ms),
-  /// held at zero before and 0.15 after. Reduced motion never blooms.
+  /// The bloom: dark until the ring closes, then light gathers behind the mark
+  /// and peaks as the slash lands (600–780ms), settling to a quiet 0.10 hold by
+  /// 1000ms. One rise, one fall. Reduced motion never blooms.
   double _bloomAt(double t) {
     if (_reduceMotion) return 0;
-    if (t <= 220) return 0;
-    if (t >= 620) return 0.15;
-    return _bloomSequence.transform(_seg(t, 220, 620));
+    if (t <= 600) return 0;
+    if (t >= 1000) return 0.10;
+    if (t < 780) {
+      return 0.38 * Curves.easeOutSine.transform(_seg(t, 600, 780));
+    }
+    return 0.38 - 0.28 * Curves.easeInOutSine.transform(_seg(t, 780, 1000));
   }
 
   @override
@@ -206,28 +207,15 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
       builder: (context, _) {
         final t = _intro.value * _timelineMs;
 
-        final ringAlpha = 0.22 + 0.78 * _seg(t, 90, 300);
-        // 1.15 turns, then the residual rotation decays to exactly zero across
-        // the settle window so the app always lands on the mark's true angle.
-        final spin =
-            1.15 *
-            2 *
-            math.pi *
-            MotionTokens.curveSplashSpin.transform(_seg(t, 90, 430)) *
-            (1 - _seg(t, 520, 820));
-        final preSettleScale = 1.0 - 0.24 * _seg(t, 90, 430);
-        final settleScale =
-            0.76 + 0.24 * Curves.easeOutBack.transform(_seg(t, 520, 820));
-        final scale = t < 520 ? preSettleScale : settleScale;
-        final slash = _seg(t, 300, 430);
-        final sweep = _seg(t, 90, 430);
-        // The sweep travels 90–430ms then fades out by 620ms. Reduced motion
-        // never shows it, so the static lockup renders a clean ring.
-        final sweepOpacity = _reduceMotion ? 0.0 : 1 - _seg(t, 430, 620);
+        // One traced revolution: the ring inks from 12 o'clock, clockwise,
+        // and the mark settles from 0.97 to its true size over the same beat.
+        final trace = MotionTokens.curveSplashTrace.transform(_seg(t, 140, 700));
+        final scale = 0.97 + 0.03 * trace;
+        // The slash follows the closed ring with one stroke of its own.
+        final slash = MotionTokens.curveSplashTrace.transform(_seg(t, 620, 820));
         final bloom = _bloomAt(t);
-        final wordIn = MotionTokens.curveEntrance.transform(_seg(t, 700, 1000));
-        final tagline = _seg(t, 820, 1000);
-        final specular = _seg(t, 900, 1080);
+        final wordIn = MotionTokens.curveEntrance.transform(_seg(t, 780, 1040));
+        final tagline = _seg(t, 980, 1160);
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.light.copyWith(
@@ -268,13 +256,9 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
                                         key: const ValueKey('splash_mark'),
                                         size: LaunchTokens.markSize,
                                         color: LaunchTokens.mark,
-                                        ringAlpha: ringAlpha,
-                                        rotation: _reduceMotion ? 0 : spin,
                                         scale: scale,
-                                        sweepProgress: sweep,
+                                        ringDraw: trace,
                                         slashProgress: slash,
-                                        glow: bloom,
-                                        sweepOpacity: sweepOpacity,
                                       ),
                               ),
                             ),
@@ -282,7 +266,6 @@ class _PesaSplashState extends State<PesaSplash> with TickerProviderStateMixin {
                             SplashLockup(
                               wordmarkOpacity: _showLoader ? 0.6 : wordIn,
                               taglineOpacity: tagline,
-                              specularProgress: specular,
                               tagline: context.l10n.splash_tagline
                                   .toUpperCase(),
                               stageLabel: _showLoader

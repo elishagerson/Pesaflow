@@ -84,17 +84,21 @@ class MotionTokens {
   // ── Splash (First Light) ─────────────────────────────────────────────
   static const Duration durationSplashMin = Duration(milliseconds: 1200);
   static const Duration durationSplashHandoff = Duration(milliseconds: 220);
-  static const Duration durationSplashSpin = Duration(milliseconds: 340);
+
+  /// One traced revolution of the mark's ring.
+  static const Duration durationSplashTrace = Duration(milliseconds: 560);
+
+  /// The slash's single stroke.
+  static const Duration durationSplashSlash = Duration(milliseconds: 200);
   static const Duration durationSplashBloom = Duration(milliseconds: 400);
   static const Duration durationSplashLockup = Duration(milliseconds: 300);
-  static const Duration durationSplashSpecular = Duration(milliseconds: 180);
   static const Duration durationSplashLoaderMorph = Duration(
     milliseconds: 1600,
   );
   static const Duration durationSplashLoaderResolve = Duration(
     milliseconds: 180,
   );
-  static const Curve curveSplashSpin = Curves.easeOutCubic;
+  static const Curve curveSplashTrace = Curves.easeOutCubic;
 
   // ── Curves ──────────────────────────────────────────────────────────
   // Named curves for consistent easing across the app.
