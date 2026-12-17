@@ -98,6 +98,7 @@ class GenericFallbackParser implements SmsParser {
     // Removed 'credit' and 'deposit' — too generic, match promo text.
     const incomeWords = [
       'umepokea',
+      'umeweka',
       'umepewa',
       'zimewekwa',
       'received',

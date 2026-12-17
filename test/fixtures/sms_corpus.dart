@@ -1006,6 +1006,20 @@ final List<SmsCorpusEntry> smsCorpus = [
     ),
   ),
 
+  // Deposit: "umeweka" variant with double spaces, no "yako", comma date.
+  SmsCorpusEntry(
+    label: 'nmb_deposit_umeweka_numeric_sender',
+    sender: '15200',
+    body: 'Ndugu ELISHA  NDUNDULU, umeweka TZS 2210000.00  kwenye akaunti inayoishia 1222, 2026-12-17 13:38:19. Kumb: 602AGPS2635100Dy. NMB Karibu Yako.',
+    timestamp: DateTime(2026, 12, 17, 13, 38, 19),
+    expect: SmsExpectation(
+      amount: 221000000,
+      type: 'income',
+      senderOrRecipient: 'Deposit',
+      reference: 'NMB-602AGPS2635100Dy',
+    ),
+  ),
+
   // Real-world NMB templates (provided by user, June 2026)
   SmsCorpusEntry(
     label: 'nmb_debit_kimetumwa',

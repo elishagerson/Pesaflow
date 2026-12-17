@@ -223,7 +223,31 @@ class NmbBankParser implements SmsParser {
         );
       }
 
-      // 3d. Card purchase — "umelipa ... kwa kadi inayoishia 9444 kwa <merchant>"
+      // 3d. Credit (income) — "umeweka" variant (cash/cheque deposit)
+      // "Ndugu ELISHA  NDUNDULU, umeweka TZS 2210000.00  kwenye akaunti inayoishia 1222, 2026-12-17 13:38:19. Kumb: 602AGPS2635100Dy. NMB Karibu Yako."
+      match = RegExp(
+        r'umeweka\s+(?:TSH|TZS)\s*([\d,]+(?:\.\d+)?)\s+kwenye\s+akaunti\s+inayoishia\s+(?:na\s+)?\d+',
+        caseSensitive: false,
+      ).firstMatch(text);
+      if (match != null) {
+        final amt = parseAmount(match.group(1) ?? '');
+        if (amt <= 0) return null;
+        final ref = _extractReference(text);
+        final bal = _extractBalance(text);
+
+        return SmsParsed(
+          amount: amt,
+          type: 'income',
+          senderOrRecipient: 'Deposit',
+          reference: ref,
+          provider: 'NMB_Bank',
+          balanceAfter: bal,
+          timestamp: timestamp,
+          rawSmsBody: text,
+        );
+      }
+
+      // 3e. Card purchase — "umelipa ... kwa kadi inayoishia 9444 kwa <merchant>"
       // "Ndugu ELISHA GERSON NDUNDULU, umelipa TZS 30,000.00 kwa kadi inayoishia 9444 kwa NJOMBE FILLING STATION NJOMBE TZ, tarehe 15-DEC-2026 20:12:01. Kumb:101PPRD2634900ZO. Maulizo:0800002002"
       match = RegExp(
         r'umelipa\s+(?:TSH|TZS)\s*([\d,]+(?:\.\d+)?)\s+kwa\s+kadi\s+inayoishia\s+\d+\s+kwa\s+(.+?)(?:,\s*tarehe|\s+tarehe|\.\s*Kumb|\.$|$)',
@@ -249,7 +273,7 @@ class NmbBankParser implements SmsParser {
         );
       }
 
-      // 3e. Airtime purchase (English) — "purchased airtime of TZS 1,000 to <phone>"
+      // 3f. Airtime purchase (English) — "purchased airtime of TZS 1,000 to <phone>"
       // "Ref: 610TPUP2635000Gd. You have successfully purchased airtime of TZS 1,000 to 255675259341. Date: 16-12-2026 09:57:40. Teleza kidigatali na MshikoFasta"
       match = RegExp(
         r'purchased\s+airtime\s+of\s+(?:TSH|TZS)\s*([\d,]+(?:\.\d+)?)\s+to\s+(\+?\d{9,13})',

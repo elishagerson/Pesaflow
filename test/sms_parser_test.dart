@@ -877,6 +877,21 @@ void main() {
       expect(result.provider, 'NMB_Bank');
     });
 
+    test('parses deposit (umeweka variant, double spaces)', () {
+      // Real NMB alert: "umeweka" (not "kimewekwa"), no "yako", and a comma
+      // before the date. Double spaces appear after the name and the amount.
+      const sms =
+          'Ndugu ELISHA  NDUNDULU, umeweka TZS 2210000.00  kwenye akaunti inayoishia 1222, 2026-12-17 13:38:19. Kumb: 602AGPS2635100Dy. NMB Karibu Yako.';
+      final result = parser.parse(sms, now);
+
+      expect(result, isNotNull);
+      expect(result!.type, 'income');
+      expect(result.amount, 221000000);
+      expect(result.senderOrRecipient, 'Deposit');
+      expect(result.reference, 'NMB-602AGPS2635100Dy');
+      expect(result.provider, 'NMB_Bank');
+    });
+
     test('parses credit (umepokea kutoka kwa variant)', () {
       const sms =
           'Ndugu ELISHA GERSON NDUNDULU, umepokea TZS 5,000,000.00 kwenye akaunti inayoishia 1222 kutoka kwa ALEX SAMWEL MAPUNDA, 27-AUG-2026 17:29:15. Kumb: 610FTIT262391237. NMB Karibu Yako.';
@@ -1140,6 +1155,18 @@ void main() {
       expect(result!.type, 'expense');
       expect(result.amount, 3000000);
       expect(result.reference, '101PPRD2634900ZO');
+    });
+
+    test('generic fallback handles an umeweka deposit', () {
+      const sms =
+          'Ndugu ELISHA  NDUNDULU, umeweka TZS 2210000.00  kwenye akaunti inayoishia 1222, 2026-12-17 13:38:19. Kumb: 602AGPS2635100Dy. NMB Karibu Yako.';
+      final result = const GenericFallbackParser(provider: 'NMB_Bank')
+          .parse(sms, now);
+
+      expect(result, isNotNull);
+      expect(result!.type, 'income');
+      expect(result.amount, 221000000);
+      expect(result.reference, '602AGPS2635100Dy');
     });
 
     test('M-Pesa parser handles large amounts correctly', () {
