@@ -93,7 +93,7 @@ class _IosTabBarState extends State<IosTabBar> {
         height: height,
         child: GlassCard(
           frosted: true,
-          borderRadius: AppTheme.radiusHero,
+          borderRadius: AppTheme.radiusButton,
           backgroundColor: navBgColor,
           elevation: CardElevation.medium,
           child: Padding(
@@ -143,7 +143,7 @@ class _IosTabBarState extends State<IosTabBar> {
                         alpha: context.appColors.badgeFillAlpha,
                       )
                     : null,
-                borderRadius: BorderRadius.circular(AppTheme.radiusInput),
+                borderRadius: BorderRadius.circular(AppTheme.radiusHero),
                 border: isSelected
                     ? Border.all(
                         color: context.appColors.brandColor.withValues(
