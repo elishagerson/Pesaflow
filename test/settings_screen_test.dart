@@ -73,7 +73,6 @@ void main() {
         ),
         currencyShowDecimalsProvider.overrideWith((ref) => Stream.value(true)),
         smsAutoDeduplicationProvider.overrideWith((ref) => Stream.value(true)),
-        autoBudgetEnabledProvider.overrideWith((ref) => Stream.value(false)),
         themeModeProvider.overrideWith(() => MockThemeModeNotifier()),
       ],
       child: MaterialApp(
@@ -132,12 +131,12 @@ void main() {
         expect(find.text('Recurring & Bills'), findsOneWidget);
 
         // Automation & preferences rows
-        expect(find.text('Auto-Budget on Income'), findsOneWidget);
+        expect(find.text('Auto-Budget on Income'), findsNothing);
         expect(find.text('SMS Auto-Deduplication'), findsOneWidget);
         expect(find.text('App Theme'), findsOneWidget);
         expect(find.text('Show Decimals'), findsOneWidget);
         expect(find.text('Biometric App Lock'), findsOneWidget);
-        expect(find.text('Offline Privacy Guarantee'), findsOneWidget);
+        expect(find.text('Offline Privacy Guarantee'), findsNothing);
 
         // Data rows
         expect(find.text('Export Monthly Statement'), findsOneWidget);
