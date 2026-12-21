@@ -761,33 +761,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     IosToggleRow(
                       leading: _buildSquircleIcon(
                         context: context,
-                        icon: PesaFlowIcons.budgets,
-                        color: context.appColors.incomeColor,
-                      ),
-                      title: Text(context.l10n.auto_budget_on_income),
-                      subtitle: const Text(
-                        'Automatically allocate 50/30/20 budgets on deposits',
-                      ),
-                      value:
-                          ref.watch(autoBudgetEnabledProvider).value ?? false,
-                      onChanged: (val) async {
-                        PesaHaptics.light();
-                        await ref
-                            .read(settingsRepositoryProvider)
-                            .setSetting('auto_budget_enabled', val.toString());
-                        if (val) {
-                          if (!context.mounted) return;
-                          CustomToast.show(
-                            context,
-                            message: 'Auto-budget enabled — 50/30/20 split',
-                            type: ToastType.success,
-                          );
-                        }
-                      },
-                    ),
-                    IosToggleRow(
-                      leading: _buildSquircleIcon(
-                        context: context,
                         icon: PesaFlowIcons.sms,
                         color: theme.colorScheme.primary,
                       ),
@@ -954,39 +927,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             .read(settingsRepositoryProvider)
                             .setSetting('lock_screen_balance', val.toString());
                       },
-                    ),
-                    IosListRow(
-                      leading: _buildSquircleIcon(
-                        context: context,
-                        icon: PesaFlowIcons.security,
-                        color: context.appColors.incomeColor,
-                      ),
-                      title: Text(context.l10n.offline_privacy_guarantee),
-                      subtitle: const Text(
-                        '100% on-device storage. Zero cloud transfers.',
-                      ),
-                      trailing: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: kSpacing8,
-                          vertical: kSpacing2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: context.appColors.incomeColor.withValues(
-                            alpha: 0.12,
-                          ),
-                          borderRadius: BorderRadius.circular(
-                            AppTheme.radiusPill,
-                          ),
-                        ),
-                        child: Text(
-                          'Local',
-                          style: context.ts(
-                            11,
-                            fontWeight: FontWeight.w600,
-                            color: context.appColors.incomeColor,
-                          ),
-                        ),
-                      ),
                     ),
                   ],
                 ),
